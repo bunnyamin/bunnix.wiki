@@ -21,10 +21,19 @@
    * [wireless](wireless)
 6. adjust system clock
    * [timedatectl](systemd#timedatectl)
-7. [pacman](pacman)
-   * Select pacman [mirrorlist](pacman#mirrorlist)
+7. Select pacman [mirrorlist](pacman#mirrorlist)
 8. Change root: `arch-chroot /mnt`.
 9. [pacstrap](#pacstrap)
+
+## pacman
+### mirrorlist
+
+mirrorlist directory `/etc/pacman.d/mirrorlist`
+
+download mirrorlist `curl -o /etc/pacman.d/mirrorlist https://www.archlinux.org/mirrorlist/?country=all&protocol=https&ip_version=4&ip_version=6`
+
+* **NOTE** The subdomain `www` is required.
+* **NOTE** The trailing `/` after mirrorlist is required.
 
 ## pacstrap
 Assign `-d` to allow installation to a non-mountpoint directory.
