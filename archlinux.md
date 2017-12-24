@@ -7,7 +7,7 @@
 
 ## general setup
 
-1. [load keymap for keyboard](keyboard)
+1. [load keymap for keyboard](keyboard#load-keymap)
 2. verify [boot mode](boot.md#uefi): BIOS or UEFI
 3. [partition](partition.md) devices
 4. [mount](mount.md) devices
