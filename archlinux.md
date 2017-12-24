@@ -21,7 +21,7 @@
    * [wireless](wireless)
 6. adjust system clock
    * [timedatectl](systemd#timedatectl)
-7. Select pacman [mirrorlist](pacman#mirrorlist)
+7. Select pacman [mirrorlist](#mirrorlist)
 8. Change root: `arch-chroot /mnt`.
 9. [pacstrap](#pacstrap)
 
