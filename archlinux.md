@@ -38,7 +38,7 @@ download mirrorlist `curl -o /etc/pacman.d/mirrorlist https://www.archlinux.org/
 ## pacstrap
 Assign `-d` to allow installation to a non-mountpoint directory.
 
-`pacstrap /root <package 1> <package 2> <package 2> ...`
+`pacstrap /root <package 1> <package 2> <package 3> ...`
 * base package `base`
 * AUR build tools `base-devel`
 * diskless NFS `mkinitcpio-nfs-utils nfs-utils`
@@ -46,13 +46,6 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | error | remedy |
 | ----- | ------ |
 | [package]: signature from "[developer] <developer>" is unknown trust | update archlinux certificates `# pacman -Sy archlinux-keyring`
-
-
-
-
-
-
-
 
 # basic configuration
 | file | configure |
