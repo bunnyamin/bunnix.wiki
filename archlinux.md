@@ -27,7 +27,7 @@
 
 ## pacstrap
 * install [base package](pacstrap#base-package)
-* install [base NFS package](pacstrap#diskless-nfs)
+* install [NFS package](pacstrap#diskless-nfs)
 * NBD: chroot into OS then install mkinitcpio-nbd
   * `pacman -U mkinitcpio-nbd-0.4-1-any.pkg.tar.xz`
 
