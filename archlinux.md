@@ -24,12 +24,26 @@
 7. [pacman](pacman)
    * Select pacman [mirrorlist](pacman#mirrorlist)
 8. Change root: `arch-chroot /mnt`.
+9. [pacstrap](#pacstrap)
 
 ## pacstrap
-* install [base package](pacstrap#base-package)
-* install [NFS package](pacstrap#diskless-nfs)
-* NBD: chroot into OS then install mkinitcpio-nbd
-  * `pacman -U mkinitcpio-nbd-0.4-1-any.pkg.tar.xz`
+Assign `-d` to allow installation to a non-mountpoint directory.
+
+`pacstrap /root <package 1> <package 2> <package 2> ...`
+* base package `base`
+* AUR build tools `base-devel`
+* diskless NFS `mkinitcpio-nfs-utils nfs-utils`
+
+| error | remedy |
+| ----- | ------ |
+| [package]: signature from "[developer] <developer>" is unknown trust | update archlinux certificates `# pacman -Sy archlinux-keyring`
+
+
+
+
+
+
+
 
 # basic configuration
 | file | configure |
@@ -71,8 +85,8 @@ nftables | Netfilter tables userspace tools, for example, ip forwarding and fire
 | efibootmgr | For Extensible Firmware Interface (EFI) management.
 | intel-ucode | Microcode update files for Intel CPUs.
 # diskless configuration
-| path | description |
-| ---- | ----------- |
+| file  | configure |
+| ---- | -------- |
 
 ## package
 ### network
