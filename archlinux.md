@@ -5,7 +5,7 @@
 * Decide on Instruction Set Architecture: **i686**, **x86_64**, [Multilib](https://wiki.archlinux.org/index.php/multilib).
 * If connection requires login, make sure to note all required credentials.
 
-## general setup
+## setup
 
 1. [load keymap for keyboard](keyboard#load-keymap)
 2. verify [boot mode](boot#uefi): BIOS or UEFI
