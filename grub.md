@@ -42,4 +42,4 @@ On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi
 | ----- | ----- |
 | `source_dir doesn't exist. Please specify --target or --directory` | When `--install=i386-pc` on a system where EFI is enabled, or `--install=x86_64-efi` on a system where EFI is not enabled.
 
-# Configuration file (BIOS, UEFI and Netboot)
+# configuration file (BIOS, UEFI and Netboot)
