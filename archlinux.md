@@ -25,7 +25,8 @@
 8. [pacstrap](#pacstrap)
 9. Change root: `arch-chroot /mnt`.
 10. Before reboot:
-* 
+    * If the internet connection will be lost after reboot, install all minimum necessary packages.
+    * [user](user)
 
 ## pacman
 ### mirrorlist
@@ -63,7 +64,6 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | `/etc/mkinitcpio.conf` | ...
 | `/etc/vconsole.conf` | Add keyboard [keymap](keyboard#load-keymap).
 ## package
-If the internet connection will be lost after reboot, install all minimum necessary packages.
 ### network
 | package | description
 | ------- | -----------
