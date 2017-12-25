@@ -21,4 +21,4 @@ Requires
 A client/server implementation of the TFTP protocol that implements RFCs 1350, 2090, 2347, 2348, and 2349.
 
 Permanently initialize ATFTP on boot `systemctl enable atftp`.
-## [/etc/conf.d/atftpd](../blob/master/atftp)
+## [/etc/conf.d/atftpd](../blob/master/atftpd)
