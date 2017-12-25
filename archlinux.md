@@ -102,6 +102,6 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | `/etc/mkinitcpio.conf` | ...
 | `/etc/vconsole.conf` | Add keyboard [keymap](keyboard#load-keymap).
 
-## diskless configuration
+## diskless
 | file  | configure |
 | ---- | -------- |
