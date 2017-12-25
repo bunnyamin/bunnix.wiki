@@ -1,6 +1,6 @@
 # TFTP (Trivial File Transfer Protocol)
 ## directory
-The TFTP directory
+The TFTP directory, for example, `/srv/tftp`,
 * `chmod -R 644 /srv/tftp`
 * `chown -R nobody:nobody /srv/tftp`
 
