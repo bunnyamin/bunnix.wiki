@@ -24,6 +24,8 @@
 7. Select pacman [mirrorlist](#mirrorlist)
 8. [pacstrap](#pacstrap)
 9. Change root: `arch-chroot /mnt`.
+10. Before reboot:
+* 
 
 ## pacman
 ### mirrorlist
@@ -96,6 +98,6 @@ If the internet connection will be lost after reboot, install all minimum necess
 ### network
 | package | description
 | ------- | -----------
-| `mkinitcpio-nfs-utils` | Necessary for NFS client.
-| `nfs-utils` | Necessary for NFS server and client.
-| `nbd` | Necessary for the server and the client mkinitcpio hook `nbd`.
+| `mkinitcpio-nfs-utils` | ipconfig and nfsmount tools for NFS root support in mkinitcpio. Necessary for NFS client.
+| `nfs-utils` | Support programs for Network File Systems. Necessary for NFS server and client.
+| `nbd` | Tools for network block devices, allowing you to use remote block devices over TCP/IP. Necessary for the server and the client mkinitcpio hook `nbd`.
