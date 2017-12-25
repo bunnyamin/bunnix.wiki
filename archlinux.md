@@ -47,7 +47,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 `pacstrap /root <package 1> <package 2> <package 3> ...`
 * base package `base`
 * AUR build tools `base-devel`
-* diskless NFS `mkinitcpio-nfs-utils nfs-utils`
+* install [packages](#package) necessary for [configuration](#configuration)
 
 | error | remedy |
 | ----- | ------ |
@@ -57,16 +57,16 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ### network
 | package | description
 | ------- | -----------
-| core/wpa_supplicant | A utility providing key negotiation for WPA wireless networks.
-| core/iw | nl80211 based CLI configuration utility for wireless devices.
-| ethtool | Utility for controlling network drivers and hardware.
-| dhclient | A standalone DHCP client from the dhcp package.
-| netcat | To verify ports; GNU (gnu-netcat) or BSD (openbsd-netcat).
-| nmap | Utility for network discovery and security auditing.
-| openssh | Free version of the SSH connectivity tools.
-| arp-scan | A tool that uses ARP to discover and fingerprint IP hosts on the local network.
-| ldns | Fast DNS library supporting recent RFCs.
-| nftables | Netfilter tables userspace tools, for example, ip forwarding and firewall.
+| `core/wpa_supplicant` | A utility providing key negotiation for WPA wireless networks.
+| `core/iw` | nl80211 based CLI configuration utility for wireless devices.
+| `ethtool` | Utility for controlling network drivers and hardware.
+| `dhclient` | A standalone DHCP client from the dhcp package.
+| `netcat` | To verify ports; GNU (gnu-netcat) or BSD (openbsd-netcat).
+| `nmap` | Utility for network discovery and security auditing.
+| `openssh` | Free version of the SSH connectivity tools.
+| `arp-scan` | A tool that uses ARP to discover and fingerprint IP hosts on the local network.
+| `ldns` | Fast DNS library supporting recent RFCs.
+| `nftables` | Netfilter tables userspace tools, for example, ip forwarding and firewall.
 ### diskless
 | package | description
 | ------- | -----------
@@ -76,15 +76,15 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ### miscellaneous
 | package | description
 | ------- | -----------
-| arch-install-scripts | Scripts to aid in installing Arch Linux.
-| cryptsetup | Userspace setup tool for transparent encryption of block devices using dm-crypt.
-| parted | A program for creating, destroying, resizing, checking and copying partitions.
-| gptfdisk | A text-mode partitioning tool that works on GUID Partition Table (GPT) disks.
-| lvm2 | Logical Volume Manager 2 utilities.
-| grub | GNU GRand Unified Bootloader (2).
-| dosfstools | DOS filesystem utilities, for example, FAT support.
-| efibootmgr | Tool to modify UEFI Firmware Boot Manager Variables.
-| intel-ucode | Microcode update files for Intel CPUs.
+| `arch-install-scripts` | Scripts to aid in installing Arch Linux.
+| `cryptsetup` | Userspace setup tool for transparent encryption of block devices using dm-crypt.
+| `parted` | A program for creating, destroying, resizing, checking and copying partitions.
+| `gptfdisk` | A text-mode partitioning tool that works on GUID Partition Table (GPT) disks.
+| `lvm2` | Logical Volume Manager 2 utilities.
+| `grub` | GNU GRand Unified Bootloader (2).
+| `dosfstools` | DOS filesystem utilities, for example, FAT support.
+| `efibootmgr` | Tool to modify UEFI Firmware Boot Manager Variables.
+| `intel-ucode` | Microcode update files for Intel CPUs.
 
 # configuration
 ## basic
