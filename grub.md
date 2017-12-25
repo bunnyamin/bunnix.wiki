@@ -43,8 +43,12 @@ On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi
 | `source_dir doesn't exist. Please specify --target or --directory` | When `--install=i386-pc` on a system where EFI is enabled, or `--install=x86_64-efi` on a system where EFI is not enabled.
 
 # configuration file (BIOS, UEFI and Netboot)
-## custom
-## default
+## [/boot/grub/grub.cfg](../blob/master/grub/output.cfg)
+### LVM
+If the root filesystem is on a LV, ensure the kernel parameter `root` points to the mapped LV name: `root = /dev/mapper/<lvg-lv-name>`. This should be handled by GRUB automatically, however, there seems to be a bug; GRUB refuses to use the UUID and instead uses the `/dev/mapper` path even if `GRUB_DISABLE_LINUX_UUID=false` or commented out.
+
+## /etc/grub.d/40_custom
+## [/etc/default/grub](../blob/master/grub/default)
 ### LUKS
 * systemd `GRUB_CMDLINE_LINUX="luks.uuid=<uuid> luks.name=x luks.options=discard rw"`
     * The luks.uuid could be prefixed with `rd` like `rd.luks.uuid`, which saves the UUID only during `initrd`.
