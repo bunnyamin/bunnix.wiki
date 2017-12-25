@@ -25,21 +25,27 @@ UEFI boot search paths
 Copy and rename `grubx64.efi`
 * `cp /boot/EFI/grub/grubx64.efi /boot/EFI/boot/bootx64.efi`
 
+| error | cause |
+| ----- | ----- |
+| `source_dir doesn't exist. Please specify --target or --directory` | When `--install=x86_64-efi` on a system where EFI is not enabled.
+
 ## MBR
 The computer must be in BIOS boot mode [(that is, not in UEFI boot mode)](boot#uefi) when installing *GRUB* for *BIOS legacy*. The file system could be for example `ext2`.
 
 `grub-install --debug --target=i386-pc --boot-directory=/boot/bios --recheck /dev/sda`
 * **NOTE** The device is not, for example, `/dev/sda1` or `/dev/sda2`.
-## netboot
-On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi`. The directory structure could be for example `/srv/tftp/netboot/grub`.
 
-    # grub-mknetdir --debug --net-directory=/srv/tftp --subdir=netboot/grub ->
+| error | cause |
+| ----- | ----- |
+| `source_dir doesn't exist. Please specify --target or --directory` | When `--install=i386-pc` on a system where EFI is enabled.
+
+## netboot
+On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi`. The directory structure could be for example `/srv/tftp/netboot/grub`, where `/srv/tftp/` is the root directory provided by tftp and `netboot/grub` the grub directory.
+
+    # grub-mknetdir --debug --net-directory=/srv/tftp --subdir=netboot/grub
     Netboot directory for i386-pc created. Configure your DHCP server to point to /srv/tftp/netboot/grub/i386-pc/core.0
     Netboot directory for i386-efi created. Configure your DHCP server to point to /srv/tftp/netboot/grub/i386-efi/core.efi
     Netboot directory for x86_64-efi created. Configure your DHCP server to point to /srv/tftp/netboot/grub/x86_64-efi/core.efi
-| error | cause |
-| ----- | ----- |
-| `source_dir doesn't exist. Please specify --target or --directory` | When `--install=i386-pc` on a system where EFI is enabled, or `--install=x86_64-efi` on a system where EFI is not enabled.
 
 # configuration file (BIOS, UEFI and Netboot)
 ## [/boot/grub/grub.cfg](../blob/master/grub/output.cfg)
@@ -51,6 +57,7 @@ If the root filesystem is on a LV, ensure the kernel parameter `root` points to 
 
 ## /etc/grub.d/40_custom
 ## [/etc/default/grub](../blob/master/grub/default)
+Available modules are found in the GRUB [installed](#install) subfolder `i386-pc` and `x86_64-efi`.
 ### LUKS
 * systemd `GRUB_CMDLINE_LINUX="luks.uuid=<uuid> luks.name=x luks.options=discard rw"`
     * The luks.uuid could be prefixed with `rd` like `rd.luks.uuid`, which saves the UUID only during `initrd`.
