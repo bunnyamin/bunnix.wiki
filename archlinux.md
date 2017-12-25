@@ -26,7 +26,7 @@
 9. change root `arch-chroot /mnt`
 10. [configure](#configuration) installation
     * [basic](#basic)
-    * [diskless](#diskless-1)
+    * [diskless](#diskless-nodeworkstationsystem)
 11. before reboot:
     * If the internet connection will be lost after reboot, install all minimum necessary [packages](#package).
     * configure [user](user)
@@ -105,7 +105,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/portable.conf) | (base) | Edit the `/etc/mkinitcpio.conf`.
 | `/etc/vconsole.conf` | (base) | Add keyboard [keymap](keyboard#load-keymap).
 
-## diskless
+## [diskless node/workstation](https://en.wikipedia.org/wiki/Diskless_node)/[system](https://wiki.archlinux.org/index.php/Diskless_system)
 | file  | package | configure |
 | ---- | ------- | -------- |
 | [/etc/conf.d/atftpd](../blob/master/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Configure the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
