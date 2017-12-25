@@ -63,3 +63,15 @@ If the root filesystem is on a LV, ensure the kernel parameter `root` points to 
 | ----- | ----- | ------
 | `Failed to connect to lvmetad [file, directory, socket]` | The error message alerts the user that the LVM cache will not be used and a new scan will be performed. This should not affect `grub-mkconfig`. Problem occurs due to running `grub-mkconfig` in `chroot`. | The warning could be silenced by setting `use_lvmetad=1` to `use_lvmetad=0` in `/etc/lvm/lvm.conf`.
 
+# prompt
+## boot
+### manually load Linux
+
+    grub> ls -l
+    grub> set root=(hd0,5)
+    grub> linux ($root)/boot/vmlinuz root=/dev/sda1
+    grub> initrd ($root)/boot/initramfs-linux.img
+    grub> boot
+
+    # When booted successfully, to permanently assign the linux and initrd  values:
+    grub> update-grub
