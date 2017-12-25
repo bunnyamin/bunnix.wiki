@@ -44,6 +44,9 @@ On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi
 
 # configuration file (BIOS, UEFI and Netboot)
 ## [/boot/grub/grub.cfg](../blob/master/grub/output.cfg)
+### Intel Ucode
+If using an Intel CPU and patching it with `intel-ucode.img`, ensure that it is the first parameter in `initrd`: `initrd /boot/intel-ucode.img`.
+
 ### LVM
 If the root filesystem is on a LV, ensure the kernel parameter `root` points to the mapped LV name: `root = /dev/mapper/<lvg-lv-name>`. This should be handled by GRUB automatically, however, there seems to be a bug; GRUB refuses to use the UUID and instead uses the `/dev/mapper` path even if `GRUB_DISABLE_LINUX_UUID=false` or commented out.
 
