@@ -2,3 +2,44 @@
 GRUB could in some context refer to the old *GRUB 1* or the new *GRUB 2*. The new version could be called *GRUB* or *GRUB2* while the old version could be called *GRUB legacy*. Make sure the intended GRUB version is installed.
 
 GRUB could be installed with the `i386-pc` modules for `BIOS boot`, or the `x86_64-efi` for the `EFI boot`. Make sure the correct version is or both are installed.
+
+# partition
+UEFI requires `GPT`, which BIOS can handle, while BIOS require `MBR`, which UEFI cannot handle.
+The partition for BIOS should come after the partition for `MBR`, that is, the BIOS partition must be the second partition, although it has been observed that it is not necessary.
+
+| size | format | flag | label | description
+| ---- | ------ | --- | ----- | -----------
+| `1 MiB`   | `unformatted` | `bios_grub (ef02)` |      | BIOS boot partition for GRUB on GPT.
+| `512 MiB` | `FAT32`       | `boot (ef00)`      | ESP  | ESP boot partition for UEFI.
+
+# install
+## EFI
+The computer must be in [UEFI boot mode](boot#uefi) when installing *GRUB* for *EFI*. The file system must be `vfat` or `fat32`.
+
+`grub-install --debug --target=x86_64-efi --efi-directory=/boot/esp --removable --recheck --bootloader-id=grub`
+* **NOTE** Not required to provide a device, for example, `/dev/sda`.
+
+UEFI boot search paths
+* `\EFI\grub\grubx64.efi`
+* `\EFI\boot\bootx64.efi`
+
+Copy and rename `grubx64.efi`
+* `cp /boot/EFI/grub/grubx64.efi /boot/EFI/boot/bootx64.efi`
+
+## MBR
+The computer must be in BIOS boot mode [(that is, not in UEFI boot mode)](boot#uefi) when installing *GRUB* for *BIOS legacy*. The file system could be for example `ext2`.
+
+`grub-install --debug --target=i386-pc --boot-directory=/boot/bios --recheck /dev/sda`
+* **NOTE** The device is not, for example, `/dev/sda1` or `/dev/sda2`.
+## netboot
+On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi`. The directory structure could be for example `/srv/tftp/netboot/grub`.
+
+    # grub-mknetdir --debug --net-directory=/srv/tftp --subdir=netboot/grub ->
+    Netboot directory for i386-pc created. Configure your DHCP server to point to /srv/tftp/netboot/grub/i386-pc/core.0
+    Netboot directory for i386-efi created. Configure your DHCP server to point to /srv/tftp/netboot/grub/i386-efi/core.efi
+    Netboot directory for x86_64-efi created. Configure your DHCP server to point to /srv/tftp/netboot/grub/x86_64-efi/core.efi
+| error | cause |
+| ----- | ----- |
+| `source_dir doesn't exist. Please specify --target or --directory` | When `--install=i386-pc` on a system where EFI is enabled, or `--install=x86_64-efi` on a system where EFI is not enabled.
+
+# Configuration file (BIOS, UEFI and Netboot)
