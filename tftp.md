@@ -2,9 +2,8 @@
 ## directory
 The TFTP directory, for example `/srv/tftp`, is the root path for [DHCPD](dhcpd).
 
-Requires
-* permission `chmod -R 644 /srv/tftp`, at least `644`.
-* ownership `chown -R nobody:nobody /srv/tftp` or 
+* Permission `chmod -R 644 /srv/tftp`, requires at least `644`.
+* Ownership `chown -R nobody:nobody /srv/tftp` or change the user-group, for example [ATFTP](#atftp) `--user x --group y`.
 
 
 | test | example
