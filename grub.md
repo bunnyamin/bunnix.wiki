@@ -47,7 +47,7 @@ On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi
 ## default
 ### LUKS
 * systemd `GRUB_CMDLINE_LINUX="luks.uuid=<uuid> luks.name=x luks.options=discard rw"`
-    * The luks.uuid could be prefixed with `rd` like `rd.luks.uuid`, which saves the UUID only during initrd.
+    * The luks.uuid could be prefixed with `rd` like `rd.luks.uuid`, which saves the UUID only during `initrd`.
     * The `luks.name=x` serves the same function as `udev :x`, which is, the name of the `/dev/mapper` given to the device after decryption.
 * udev `GRUB_CMDLINE_LINUX="cryptodevice=/dev/by-uuid/<uuid>:x rw"`
     * The `:x` serves the same function as systemd `luks.name=x`, which is, the name of the `/dev/mapper` given to the device after decryption.
