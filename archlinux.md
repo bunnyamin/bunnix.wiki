@@ -71,6 +71,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | package | description
 | ------- | -----------
 | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Client/server implementation of the TFTP protocol that implements RFCs 1350, 2090, 2347, 2348, and 2349.
+| [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | A DHCP server, client, and relay agent.
 | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | mkinitcpio hook to boot from a Network Block Device (NBD).
 | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | ipconfig and nfsmount tools for NFS root support in mkinitcpio. Necessary for NFS client.
 | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Tools for network block devices, allowing you to use remote block devices over TCP/IP. Necessary for the server and the client mkinitcpio hook `nbd`.
@@ -108,9 +109,9 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | file  | package | configure |
 | ---- | ------- | -------- |
 | [/etc/conf.d/atftpd](../blob/master/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Configure the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
-| [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nbd.conf) | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | Edit the `/etc/mkinitcpio.conf`.
-| [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | Edit the `/etc/mkinitcpio.conf`.
-
+| [/etc/dhcpd.conf](../blob/master/dhcpd.conf) | [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | [DHCPD](dhcpd)
+| [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nbd.conf) | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | If `root` is served over [NBD](nbd).
+| [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs).
 
 ## PXE
 | file  | package | configure |
