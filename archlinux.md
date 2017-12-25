@@ -26,7 +26,7 @@
 9. change root `arch-chroot /mnt`
 10. [configure](#configuration) installation
     * [basic](#basic)
-    * [diskless](#diskless)
+    * [diskless](#diskless-1)
 11. before reboot:
     * If the internet connection will be lost after reboot, install all minimum necessary [packages](#package).
     * configure [user](user)
