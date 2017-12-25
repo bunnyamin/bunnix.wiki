@@ -43,3 +43,10 @@ On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi
 | `source_dir doesn't exist. Please specify --target or --directory` | When `--install=i386-pc` on a system where EFI is enabled, or `--install=x86_64-efi` on a system where EFI is not enabled.
 
 # configuration file (BIOS, UEFI and Netboot)
+## custom
+## default
+## grub-mkconfig
+| error | cause | remedy
+| ----- | ----- | ------
+| `Failed to connect to lvmetad [file, directory, socket]` | The error message alerts the user that the LVM cache will not be used and a new scan will be performed. This should not affect `grub-mkconfig`. Problem occurs due to running `grub-mkconfig` in `chroot`. | The warning could be silenced by setting `use_lvmetad=1` to `use_lvmetad=0` in `/etc/lvm/lvm.conf`.
+
