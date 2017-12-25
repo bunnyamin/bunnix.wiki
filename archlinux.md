@@ -113,6 +113,6 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nbd.conf) | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | If `root` is served over [NBD](nbd). (Not tested.)
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs).
 
-## PXE
+## [PXE](pxe)
 | file  | package | configure |
 | ---- | ------- | -------- |
