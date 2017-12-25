@@ -5,7 +5,6 @@ GRUB could be installed with the `i386-pc` modules for `BIOS boot`, or the `x86_
 
 # partition
 UEFI requires `GPT`, which BIOS can handle, while BIOS require `MBR`, which UEFI cannot handle.
-The partition for BIOS should come after the partition for `MBR`, that is, the BIOS partition must be the second partition, although it has been observed that it is not necessary.
 
 | size | format | flag | label | description
 | ---- | ------ | --- | ----- | -----------
