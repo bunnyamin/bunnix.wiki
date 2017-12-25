@@ -15,15 +15,15 @@
    * Example of recommended mount order:
       * `# mount /dev/<device> /mnt`
       * `# mount /dev/<device> /mnt/boot`
-      * `# swapon /dev/<device>'`
+      * `# swapon /dev/<device>`
       * Mount or activate other devices.
 5. connect to the Internet
    * [wireless](wireless)
 6. adjust system clock
    * [timedatectl](systemd#timedatectl)
 7. Select pacman [mirrorlist](#mirrorlist)
-8. Change root: `arch-chroot /mnt`.
-9. [pacstrap](#pacstrap)
+8. [pacstrap](#pacstrap)
+9. Change root: `arch-chroot /mnt`.
 
 ## pacman
 ### mirrorlist
@@ -51,9 +51,9 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | file | configure |
 | ---- | --------- |
 | `/etc/adjtime` | Adjust the hardware clock from the system clock with the assumption that the hardware clock is in UTC: `# hwclock --systohc --utc`.
-| `/etc/default/grub` | If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`
-| `/etc/fstab` | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where -U to use UUID or -L to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab).
-| `/etc/hostname` | Edit file in a text editor; add `<hostname>`. Alternatively use [systemd](systemd) `# hostnamectl set-hostname <hostname>`.
+| `/etc/default/grub` | If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`.
+| `/etc/fstab` | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where `-U` to use UUID or `-L` to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab).
+| `/etc/hostname` | Edit file in a text editor; add `<hostname>`. Alternatively, use [systemd](systemd) `# hostnamectl set-hostname <hostname>`.
 | `/etc/hosts` | Edit file in a text editor: `127.0.1.1 <hostname>.localdomain <hostname>`.
 | `/etc/localtime` | A syslink from the [Time Zone Database](https://www.iana.org/time-zones) database to localtime: `$ ln -s /usr/share/zoneinfo/<region>/<city> /etc/localtime`.
 | `/etc/locale.conf` | Add locale, for example, `LANG=en_US.UTF-8`.
@@ -61,31 +61,33 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | `/etc/mkinitcpio.conf` | ...
 | `/etc/vconsole.conf` | Add keyboard [keymap](keyboard#load-keymap).
 ## package
+If the internet connection will be lost after reboot, install all minimum necessary packages.
 ### network
 | package | description
 | ------- | -----------
-| core/wpa_supplicant | Needed to connect to WPA2.
-| core/iw | Interface to wireless device.
-| ethtool | Utility for controlling network drivers and | hardware.
+| core/wpa_supplicant | A utility providing key negotiation for WPA wireless networks.
+| core/iw | nl80211 based CLI configuration utility for wireless devices.
+| ethtool | Utility for controlling network drivers and hardware.
 | dhclient | A standalone DHCP client from the dhcp package.
 | netcat | To verify ports; GNU (gnu-netcat) or BSD (openbsd-netcat).
 | nmap | Utility for network discovery and security auditing.
-| openssh | Utility for SSH connectivity.
+| openssh | Free version of the SSH connectivity tools.
 | arp-scan | A tool that uses ARP to discover and fingerprint IP hosts on the local network.
-| ldns | Utility for DNS.
-nftables | Netfilter tables userspace tools, for example, ip forwarding and firewall.
+| ldns | Fast DNS library supporting recent RFCs.
+| nftables | Netfilter tables userspace tools, for example, ip forwarding and firewall.
 ### miscellaneous
 | package | description
 | ------- | -----------
 | arch-install-scripts | Scripts to aid in installing Arch Linux.
-| cryptsetup | For LUKS management.
-| parted | For partition management.
-| gptfdisk | For partition management.
-| lvm2 | For LVM management.
-| grub | For boot loader management.
-| dosfstools | For FAT support.
-| efibootmgr | For Extensible Firmware Interface (EFI) management.
+| cryptsetup | Userspace setup tool for transparent encryption of block devices using dm-crypt.
+| parted | A program for creating, destroying, resizing, checking and copying partitions.
+| gptfdisk | A text-mode partitioning tool that works on GUID Partition Table (GPT) disks.
+| lvm2 | Logical Volume Manager 2 utilities.
+| grub | GNU GRand Unified Bootloader (2).
+| dosfstools | DOS filesystem utilities, for example, FAT support.
+| efibootmgr | Tool to modify UEFI Firmware Boot Manager Variables.
 | intel-ucode | Microcode update files for Intel CPUs.
+
 # diskless configuration
 | file  | configure |
 | ---- | -------- |
