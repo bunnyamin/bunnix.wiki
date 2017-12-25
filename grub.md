@@ -73,5 +73,5 @@ If the root filesystem is on a LV, ensure the kernel parameter `root` points to 
     grub> initrd ($root)/boot/initramfs-linux.img
     grub> boot
 
-    # When booted successfully, to permanently assign the linux and initrd  values:
-    grub> update-grub
+    # When booted successfully, to permanently assign the linux and initrd values
+    ...
