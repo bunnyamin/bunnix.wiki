@@ -3,8 +3,7 @@
 The TFTP directory, for example `/srv/tftp`, is the root path for [DHCPD](dhcpd).
 
 * Permission `chmod -R 644 /srv/tftp`, requires at least `644`.
-* Ownership `chown -R nobody:nobody /srv/tftp` or change the user-group, for example [ATFTP](#atftp) `--user x --group y`.
-
+* Ownership `chown -R nobody:nobody /srv/tftp` or change the user-group, for example [ATFTP](#atftp-advanced-trivial-file-transfer-protocol-server) `--user x --group y`.
 
 | test | example
 | ---- | -------
@@ -17,7 +16,7 @@ The TFTP directory, for example `/srv/tftp`, is the root path for [DHCPD](dhcpd)
 | `GRUB: File not found` | Change the permission for file to or above `644`.
 
 # ATFTP (Advanced Trivial File Transfer Protocol) [server]
-A client/server implementation of the TFTP protocol that implements RFCs 1350, 2090, 2347, 2348, and 2349.
+A client/server implementation of the TFTP protocol that implements RFCs [1350](https://tools.ietf.org/html/rfc1350), [2090](https://tools.ietf.org/html/rfc2090), [2347](https://tools.ietf.org/html/rfc2347), [2348](https://tools.ietf.org/html/rfc2348), [2349](https://tools.ietf.org/html/rfc2349).
 
 Permanently initialize ATFTP on boot `systemctl enable atftp`.
 ## [/etc/conf.d/atftpd](../blob/master/atftpd)
