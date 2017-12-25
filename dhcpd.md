@@ -11,4 +11,4 @@
 ## [/etc/dhcpd.conf](../blob/master/dhcpd.conf)
 | parameter | example | comment
 | --------- | ------- | -------
-| filename | `filename "/netboot/grub/x86_64-efi/bootx64.efi"` | The root directory is the provided path to [TFTP](tftp).
+| filename | `filename "/netboot/grub/x86_64-efi/bootx64.efi"` | The root directory is the provided path to [TFTP](tftp#directory).
