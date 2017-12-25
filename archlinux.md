@@ -70,7 +70,8 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ### diskless
 | package | description
 | ------- | -----------
-| [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Client/server implementation of the TFTP protocol that implements RFCs 1350, 2090, 2347, 2348, and 2349.
+| [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Client/server implementation of the TFTP protocol that implements RFCs [1350](https://tools.ietf.org/html/rfc1350), [2090](https://tools.ietf.org/html/rfc2090), [2347](https://tools.ietf.org/html/rfc2347), [2348](https://tools.ietf.org/html/rfc2348), and [2349](https://tools.ietf.org/html/rfc2349).
+
 | [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | A DHCP server, client, and relay agent.
 | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | mkinitcpio hook to boot from a Network Block Device (NBD).
 | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | ipconfig and nfsmount tools for NFS root support in mkinitcpio. Necessary for NFS client.
