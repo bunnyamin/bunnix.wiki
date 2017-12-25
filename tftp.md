@@ -1,10 +1,11 @@
 # TFTP (Trivial File Transfer Protocol)
 ## directory
-The TFTP directory, for example, `/srv/tftp`,
-* `chmod -R 644 /srv/tftp`
-* `chown -R nobody:nobody /srv/tftp`
+The TFTP directory, for example `/srv/tftp`, is the root path for [DHCPD](dhcpd).
 
-The TFTP directory is the root path for [DHCPD](dhcpd).
+Requires
+* permission `chmod -R 644 /srv/tftp`, at least `644`.
+* ownership `chown -R nobody:nobody /srv/tftp` or 
+
 
 | test | example
 | ---- | -------
@@ -20,4 +21,4 @@ The TFTP directory is the root path for [DHCPD](dhcpd).
 A client/server implementation of the TFTP protocol that implements RFCs 1350, 2090, 2347, 2348, and 2349.
 
 Permanently initialize ATFTP on boot `systemctl enable atftp`.
-
+## [/etc/conf.d/atftpd](../blob/master/atftp)
