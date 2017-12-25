@@ -57,34 +57,34 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ### network
 | package | description
 | ------- | -----------
-| `core/wpa_supplicant` | A utility providing key negotiation for WPA wireless networks.
-| `core/iw` | nl80211 based CLI configuration utility for wireless devices.
-| `ethtool` | Utility for controlling network drivers and hardware.
-| `dhclient` | A standalone DHCP client from the dhcp package.
-| `netcat` | To verify ports; GNU (gnu-netcat) or BSD (openbsd-netcat).
-| `nmap` | Utility for network discovery and security auditing.
-| `openssh` | Free version of the SSH connectivity tools.
-| `arp-scan` | A tool that uses ARP to discover and fingerprint IP hosts on the local network.
-| `ldns` | Fast DNS library supporting recent RFCs.
-| `nftables` | Netfilter tables userspace tools, for example, ip forwarding and firewall.
+| [core/wpa_supplicant](https://www.archlinux.org/packages/core/x86_64/wpa_supplicant/) | A utility providing key negotiation for WPA wireless networks.
+| [core/iw](https://www.archlinux.org/packages/core/x86_64/iw/) | nl80211 based CLI configuration utility for wireless devices.
+| [ethtool](https://www.archlinux.org/packages/extra/x86_64/ethtool/) | Utility for controlling network drivers and hardware.
+| [dhclient](https://www.archlinux.org/packages/extra/x86_64/dhclient/) | A standalone DHCP client from the dhcp package.
+| `netcat` | To verify ports; GNU ([gnu-netcat](https://www.archlinux.org/packages/extra/x86_64/gnu-netcat/)) or BSD ([openbsd-netcat](https://www.archlinux.org/packages/community/x86_64/openbsd-netcat/)).
+| [nmap](https://www.archlinux.org/packages/extra/x86_64/nmap/) | Utility for network discovery and security auditing.
+| [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Free version of the SSH connectivity tools.
+| [arp-scan](https://www.archlinux.org/packages/community/x86_64/arp-scan/) | A tool that uses ARP to discover and fingerprint IP hosts on the local network.
+| [ldns](https://www.archlinux.org/packages/core/x86_64/ldns/) | Fast DNS library supporting recent RFCs.
+| [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | Netfilter tables userspace tools, for example, ip forwarding and firewall.
 ### diskless
 | package | description
 | ------- | -----------
-| `mkinitcpio-nfs-utils` | ipconfig and nfsmount tools for NFS root support in mkinitcpio. Necessary for NFS client.
-| `nfs-utils` | Support programs for Network File Systems. Necessary for NFS server and client.
-| `nbd` | Tools for network block devices, allowing you to use remote block devices over TCP/IP. Necessary for the server and the client mkinitcpio hook `nbd`.
+| [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | ipconfig and nfsmount tools for NFS root support in mkinitcpio. Necessary for NFS client.
+| [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Support programs for Network File Systems. Necessary for NFS server and client.
+| [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Tools for network block devices, allowing you to use remote block devices over TCP/IP. Necessary for the server and the client mkinitcpio hook `nbd`.
 ### miscellaneous
 | package | description
 | ------- | -----------
-| `arch-install-scripts` | Scripts to aid in installing Arch Linux.
-| `cryptsetup` | Userspace setup tool for transparent encryption of block devices using dm-crypt.
-| `parted` | A program for creating, destroying, resizing, checking and copying partitions.
-| `gptfdisk` | A text-mode partitioning tool that works on GUID Partition Table (GPT) disks.
-| `lvm2` | Logical Volume Manager 2 utilities.
-| `grub` | GNU GRand Unified Bootloader (2).
-| `dosfstools` | DOS filesystem utilities, for example, FAT support.
-| `efibootmgr` | Tool to modify UEFI Firmware Boot Manager Variables.
-| `intel-ucode` | Microcode update files for Intel CPUs.
+| [arch-install-scripts](https://www.archlinux.org/packages/extra/any/arch-install-scripts/) | Scripts to aid in installing Arch Linux.
+| [cryptsetup](https://www.archlinux.org/packages/core/x86_64/cryptsetup/) | Userspace setup tool for transparent encryption of block devices using dm-crypt.
+| [parted](https://www.archlinux.org/packages/extra/x86_64/parted/) | A program for creating, destroying, resizing, checking and copying partitions.
+| [gptfdisk](https://www.archlinux.org/packages/extra/x86_64/gptfdisk/) | A text-mode partitioning tool that works on GUID Partition Table (GPT) disks.
+| [lvm2](https://www.archlinux.org/packages/core/x86_64/lvm2/) | Logical Volume Manager 2 utilities.
+| [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | GNU GRand Unified Bootloader (2).
+| [dosfstools](https://www.archlinux.org/packages/core/x86_64/dosfstools/) | DOS filesystem utilities, for example, FAT support.
+| [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify UEFI Firmware Boot Manager Variables.
+| [intel-ucode](https://www.archlinux.org/packages/extra/any/intel-ucode/) | Microcode update files for Intel CPUs.
 
 # configuration
 ## basic
