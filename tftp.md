@@ -1,0 +1,23 @@
+# TFTP (Trivial File Transfer Protocol)
+## directory
+The TFTP directory
+* `chmod -R 644 /srv/tftp`
+* `chown -R nobody:nobody /srv/tftp`
+
+The TFTP directory is the root path for [DHCPD](dhcpd).
+
+| test | example
+| ---- | -------
+| Does the TFTP server accept connections? | `$ nc -zv 192.168.0.101 69`
+| Does the TFTP server accept upload? | `$ atftp 192.168.0.101`, `atftp> get test.txt`
+| Can the TFTP client download from the server? | `$ atftp 192.168.0.101`, `atftp> get test.txt`
+
+| error | remedy
+| ----- | -------
+| `GRUB: File not found` | Change the permission for file to or above `644`.
+
+# ATFTP (Advanced Trivial File Transfer Protocol) [server]
+A client/server implementation of the TFTP protocol that implements RFCs 1350, 2090, 2347, 2348, and 2349.
+
+Permanently initialize ATFTP on boot `systemctl enable atftp`.
+
