@@ -6,7 +6,7 @@ Example of expected DHCP serving an `IP` and [TFTP](tftp) booting [GRUB](grub).
     Copyright (C) 1997-2000   Intel Corporation
     For Atheros PCIE Ethernet Controller v2.0.2.6(09/28/10)
     CLIENT MAC ADDR: 0F 0F 0F 0F 0F 0F   GUID: 01234567-89AB-CDEF-GHIJ-KLMNOPQRSTUV
-    CLIENT IP; 192.168.1.2  MASK: 255.255.255.0  DHCP IP; 192.168.1.1
+    CLIENT IP: 192.168.1.2  MASK: 255.255.255.0  DHCP IP: 192.168.1.1
     GATEWAY IP: 192.168.1.0
     Welcome to GRUB!
 
