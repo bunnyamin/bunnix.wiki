@@ -110,6 +110,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | `/etc/vconsole.conf` | (base) | Add keyboard [keymap](keyboard#load-keymap).
 
 ## [diskless node/workstation](https://en.wikipedia.org/wiki/Diskless_node)/[system](https://wiki.archlinux.org/index.php/Diskless_system)
+### server
 | file  | package | configure |
 | ---- | ------- | -------- |
 | [/etc/conf.d/atftpd](../blob/master/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Provide the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
@@ -127,6 +128,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/nfs.conf](../blob/master/nfs/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfs.conf).
 | [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service) | (systemd, netctl) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/systemd/system/wlan.force.service](../blob/master/systemd/system/wlan.force.service) | (systemd) | When the wireless `WLAN` cannot connect to the internet, the `WLAN` network `ip addr link` and `default route` are not set up by the [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service). The `wlan.force.service` manually sets up everything with exception for the internet connection. To later connect to internet when the connection is available, run `wpa_supplicant`.
+| /srv/tftp/netboot/grub/grub.cfg | ... [grub.cfg](grub#bootgrubgrubcfg)
 
 ### client
 | setup | description
