@@ -32,6 +32,10 @@
     * configure [user](user)
 
 ## pacman
+### [AUR](https://wiki.archlinux.org/index.php/Arch_User_Repository)
+* Make package as normal user `$ makepkg -isrc`
+* Install package `# pacman -U <package>.pkg.tar.xz`
+
 ### mirrorlist
 
 mirrorlist directory `/etc/pacman.d/mirrorlist`
