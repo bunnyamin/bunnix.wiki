@@ -3,9 +3,7 @@ Version supported by server and client
 * `cat /proc/fs/nfsd/versions` -> `-2 +3 +4 +4.1 +4.2`.
 * `rpcinfo -p localhost` -> lists `program`, `vers`, `proto`, `port`, `service`.
 
-Unless otherwise specified, working version `4`, `4.1`, `4.2`.
-
-Make sure the server and client are in sync.
+Unless otherwise specified, all instances in this text assumes version `4`, `4.1`, `4.2`.
 ## client
 Mount remote point `# mount -t nfs4 serverip:/path /target`.
 
