@@ -43,4 +43,11 @@ Run `rpc.idmapd -fvvv` on a separate `tty`.
 ### enable
 ### Kerberos
 
+# troubleshooting
+| error | cause | remedy
+| ----- | ----- | ------
+| `exportfs[1092]: exportfs: Failed to resolve [hostname]` | | Add `hostname` to [/etc/hosts](../blob/master/hosts), for example, `192.168.1.2  localhost.localdomain  hostname`.
+| `Failed to start GSSAPI Proxy Daemon.` | | Define [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf).
+| `mount.nfs: Protocol not supported` | Attempting to mount [NFS exports](#exports) in the path of the `NFS root`, for example, if `export "/srv"` and `export "/srv/x"` then `mount <IP>:/srv/x`. | Mount the relative path `mount <IP>:/x`.
+| `rpc.idmapd: Skipping configuration file "/etc/idmapd.conf": No such file or directory.` | | Define [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf).
 
