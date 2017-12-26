@@ -109,13 +109,14 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | file  | package | configure |
 | ---- | ------- | -------- |
 | [/etc/conf.d/atftpd](../blob/master/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Provide the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
-| ~~[/etc/conf.d/nfs-common.conf](../blob/master/nfs/nfs-common.conf)~~ | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | The [nfs-common.conf](nfs#nfs-common.conf) is not necessary.
+| ~~[/etc/conf.d/nfs-common.conf](../blob/master/nfs/nfs-common.conf)~~ | | The [nfs-common.conf](nfs#nfs-common.conf) is not necessary.
 | [/etc/dhcpd.conf](../blob/master/dhcpd.conf) | [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | [DHCPD](dhcpd)
 | [/etc/exports](../blob/master/nfs/exports) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Declare [NFS exports](nfs#exports) of directories.
 | [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure [NFS idmapd.conf](nfs#idmapd.conf) for either [idmapping](nfs#enable) ([failed](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)), [no idmapping](nfs#disable) ([worked](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)) or [Kerberos](nfs#kerberos) (not tested).
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nbd.conf) | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | If `root` is served over [NBD](nbd) (not tested). 
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
-| [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure [NFS modprobe.d](nfs#modprobe.d) according to whether [idmapping is enabled](nfs#enable) or [idmapping is disabled](nfs#disable).
+| [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure client [NFS modprobe.d](nfs#modprobe.d) according to whether [idmapping is enabled](nfs#enable) or [idmapping is disabled](nfs#disable).
+| [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure server [NFS modprobe.d](nfs#modprobe.d) according to whether [idmapping is enabled](nfs#enable) or [idmapping is disabled](nfs#disable).
 | [/etc/nfs.conf](../blob/master/nfs/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfs.conf).
 
 ## [PXE](pxe)
