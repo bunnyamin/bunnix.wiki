@@ -140,3 +140,10 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ## [PXE](pxe)
 | file  | package | configure |
 | ---- | ------- | -------- |
+
+# general installation upgrade
+Careful, read all instructions before upgrade:
+* [System maintenance](https://wiki.archlinux.org/index.php/System_maintenance) -- [Upgrading the system](https://wiki.archlinux.org/index.php/System_maintenance#Upgrading_the_system) (20171226)
+* [pacman](https://wiki.archlinux.org/index.php/pacman) -- [Usage](https://wiki.archlinux.org/index.php/pacman#Usage) -- [Upgrading packages](https://wiki.archlinux.org/index.php/pacman#Upgrading_packages) (20171226)
+
+Execute system wide upgrade `# pacman -Syu`.
