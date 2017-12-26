@@ -22,6 +22,8 @@ For debugging purposes:
     - mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}
     + mount.nfs4 "${nfs_server}:${nfs_path}" "$1" -v ${nfs_option:+-o ${nfs_option}}
 
+    + sleep 12
+
 # troubleshooting
 | examine | example
 | ------- | -------
