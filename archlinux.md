@@ -117,6 +117,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | ~~`/etc/conf.d/nfs-common.conf`~~ | | The [nfs-common.conf](nfs#nfs-common.conf) is not necessary.
 | [/etc/dhcpd.conf](../blob/master/dhcpd.conf) | [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | Enable and start [DHCPD](dhcpd) for IPv4 `systemctl enable dhcpd4` and `systemctl start dhcpd4`.
 | [/etc/exports](../blob/master/nfs/exports) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Declare [NFS exports](nfs#exports) of directories. Enable and start `systemctl enable nfs-server` and `systemctl starts nfs-server` includes, amongst other services, `rpc.idmapd` and `rpc-mountd`, or start them specifically `# systemctl start nfs-idmapd nfs-mountd`.
+| /etc/hostname | (base) | The server hostname.
 | [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure [NFS idmapd.conf](nfs#idmapd.conf) for either [idmapping](nfs#enable) ([failed](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)), [no idmapping](nfs#disable) ([worked](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)) or [Kerberos](nfs#kerberos) (not tested). The `idmapd` is started, amongst other services, with `systemctl starts nfs-server`. The service can be started specifically with `# systemctl start nfs-idmapd`.
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nbd.conf) | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | If `root` is served over [NBD](nbd) (not tested). 
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
@@ -133,9 +134,13 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ### client
 | setup | description
 | ----- | -----------
-| image | Install the OS on an image that is shared between clients. Changes are copied on write and are on end of session either discarded or saved at a different location.
-| directory | Install one OS on the server for each served client. One shared OS without copy on right that is written to by multiple clients causes corruption.
-| Qemu | ...
+| image | Install the OS on an image that is mounted on `/srv/os` and shared between clients. Changes are copied on write and are on end of session either discarded or saved at a different location.
+| directory | Install one OS on the server `/srv/client_x` for each served client. One shared OS without copy on right that is written to by multiple clients causes corruption.
+| virtualized | Install the OS in a virtualized environment, for example, `Qemu`.
+
+| file  | package | configure |
+| ---- | ------- | -------- |
+| /etc/hostname | (base) | The client hostname.
 
 ### verify configuration
 * `systemctl status netctl.static`
