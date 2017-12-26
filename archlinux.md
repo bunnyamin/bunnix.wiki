@@ -108,10 +108,15 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ## [diskless node/workstation](https://en.wikipedia.org/wiki/Diskless_node)/[system](https://wiki.archlinux.org/index.php/Diskless_system)
 | file  | package | configure |
 | ---- | ------- | -------- |
-| [/etc/conf.d/atftpd](../blob/master/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Configure the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
+| [/etc/conf.d/atftpd](../blob/master/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Provide the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
+| [/etc/conf.d/nfs-common.conf](../blob/master/nfs/nfs-common.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs-common.conf](nfs#nfs-common.conf).
 | [/etc/dhcpd.conf](../blob/master/dhcpd.conf) | [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | [DHCPD](dhcpd)
+| [/etc/exports](../blob/master/nfs/exports) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Declare [NFS exports](nfs#exports) of directories.
+| [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure [NFS idmapd.conf](nfs#idmapd.conf) for either [idmapping](nfs#enable) ([failed](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)), [no idmapping](nfs#disable) ([worked](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)) or [Kerberos](nfs#kerberos) (not tested).
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nbd.conf) | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | If `root` is served over [NBD](nbd). (Not tested.)
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
+| [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | [NFS modprobe.d](nfs#modprobe.d)
+| [/etc/nfs.conf](../blob/master/nfs/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfs.conf).
 
 ## [PXE](pxe)
 | file  | package | configure |
