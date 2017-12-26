@@ -13,16 +13,21 @@ Default configuration `/etc/mkinitcpio.conf`.
 4. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/hooks/{net,net_nfs4}`.
 5. -`nfsmount ${nfs_option:+-o ${nfs_option}} "${nfs_server}:${nfs_path}" "$1"` +`mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}`
 
-For debugging purposes:
+For debugging purposes, in `/usr/lib/initcpio/hooks/net_nfs4` add the following
 
-    + echo ""
-    + echo "  mount.nfs4 ${nfs_server}:${nfs_path} [$1] -v ${nfs_option:+-o ${nfs_option}}"
-    + echo ""
+    nfs_mount_handler() {
+      if
+        ...
+      fi
+      + echo ""
+      + echo "  mount.nfs4 ${nfs_server}:${nfs_path} [$1] -v ${nfs_option:+-o ${nfs_option}}"
+      + echo ""
 
-    - mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}
-    + mount.nfs4 "${nfs_server}:${nfs_path}" "$1" -v ${nfs_option:+-o ${nfs_option}}
+      - mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}
+      + mount.nfs4 "${nfs_server}:${nfs_path}" "$1" -v ${nfs_option:+-o ${nfs_option}}
 
-    + sleep 12
+      + sleep 12
+    }
 
 # troubleshooting
 | examine | example
