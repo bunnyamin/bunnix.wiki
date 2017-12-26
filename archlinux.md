@@ -86,7 +86,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [lvm2](https://www.archlinux.org/packages/core/x86_64/lvm2/) | `Logical Volume Manager 2` utilities.
 | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | `GNU GRand Unified Bootloader (2)`.
 | [dosfstools](https://www.archlinux.org/packages/core/x86_64/dosfstools/) | `DOS` filesystem utilities, for example, `FAT` support.
-| [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify UEFI Firmware Boot Manager Variables.
+| [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify `UEFI Firmware Boot Manager Variables`.
 | [intel-ucode](https://www.archlinux.org/packages/extra/any/intel-ucode/) | Microcode update files for Intel CPUs.
 
 # configuration
