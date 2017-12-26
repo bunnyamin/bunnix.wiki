@@ -117,8 +117,10 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
 | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure client [NFS modprobe.d](nfs#modprobe.d) according to whether [idmapping is enabled](nfs#enable) or [idmapping is disabled](nfs#disable).
 | [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure server [NFS modprobe.d](nfs#modprobe.d) according to whether [idmapping is enabled](nfs#enable) or [idmapping is disabled](nfs#disable).
+| [/etc/netctl/lan.static](../blob/master/systemd/netctl/lan.static) | (systemd, netctl) | ...
+| [/etc/netctl/wlan.static](../blob/master/systemd/netctl/wlan.static) | (systemd, netctl) | ...
 | [/etc/nfs.conf](../blob/master/nfs/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfs.conf).
-| [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service) | (systemd, netctl) | ...
+| [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service) | (systemd, netctl) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/systemd/system/wlan.force.service](../blob/master/systemd/system/wlan.force.service) | (systemd) | When the wireless `WLAN` cannot connect to the internet, the `WLAN` network `ip addr link` and `default route` are not set up by the [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service). The `wlan.force.service` manually sets up everything with exception for the internet connection. To later connect to internet when the connection is available, run `wpa_supplicant`.
 
 ### client
