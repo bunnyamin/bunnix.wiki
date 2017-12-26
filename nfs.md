@@ -9,6 +9,20 @@ Mount remote point `# mount -t nfs4 serverip:/path /target`.
 
 ## configuration
 ### [exports](../blob/master/nfs/exports)
+
+      # exportfs -v
+      /srv        <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,fsid=0,sec=sys,secure,no_root_squash,no_all_squash)
+      /srv/subdir_1
+                  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
+      /srv/subdir_2
+                  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
+
+      $ showmount -e <IP>
+      Export list for <IP>:
+      /srv/os_y              <IP/CIDR>
+      /srv/os_x              <IP/CIDR>
+      /srv                   <IP/CIDR>
+
 ### [idmapd.conf](../blob/master/nfs/idmapd.conf)
 ### [nfs.conf](../blob/master/nfs/nfs.conf)
 ### nfs-common.conf
@@ -20,15 +34,7 @@ Not necessary.
 | client | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | `nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 
 ## debug
-* Run `rpc.idmapd -fvvv` on a separate `tty`.
-* `showmount -e <IP>`
-
-      # exportfs -v
-      /srv        <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,fsid=0,sec=sys,secure,no_root_squash,no_all_squash)
-      /srv/subdir_1
-                  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
-      /srv/subdir_2
-                  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
+Run `rpc.idmapd -fvvv` on a separate `tty`.
 
 ## idmapping
 ### disable
