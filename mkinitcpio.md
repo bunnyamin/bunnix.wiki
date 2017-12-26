@@ -1,3 +1,14 @@
+# build
+| configuration | example
+| ------------ | -------
+| Build from `/etc/mkinitcpio.conf`. | `# mkinitcpio -p linux`
+| Test configuration at different path. Excluding `-g <file>` will invoke a dry/test run. | `# mkinitcpio -c <file>`
+| Build configuration at different path. | `# mkinitcpio -c <file> -g /boot/initramfs-linux.img`
+
+| error | remedy
+| ----- | ------
+| `/lib/modules/4.8.11-1-ARCH' is not a valid kernel module directory` | Manually specify one of the available kernel version in mkinitcpio using `-k`, for example, list available kernel modules `ls -la /lib/modules` and provide one to `mkinitcpio -k 4.8.12-3-ARCH`.
+
 # configuration
 Default configuration `/etc/mkinitcpio.conf`.
 
