@@ -41,6 +41,8 @@ For debugging purposes, in `/usr/lib/initcpio/hooks/net_nfs4` add the following
       + sleep 12
     }
 
+source [archlinux efi netboot kernel “ip” does not work?; systemd “Failed to start Switch Root.” -- asked Dec 3 at 2:26 -- user212827](https://unix.stackexchange.com/questions/408477/archlinux-efi-netboot-kernel-ip-does-not-work-systemd-failed-to-start-switc)
+
 # troubleshooting
 | examine | example
 | ------- | -------
