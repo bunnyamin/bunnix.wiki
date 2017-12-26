@@ -118,7 +118,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure client [NFS modprobe.d](nfs#modprobe.d) according to whether [idmapping is enabled](nfs#enable) or [idmapping is disabled](nfs#disable).
 | [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure server [NFS modprobe.d](nfs#modprobe.d) according to whether [idmapping is enabled](nfs#enable) or [idmapping is disabled](nfs#disable).
 | [/etc/nfs.conf](../blob/master/nfs/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfs.conf).
-## verify configuration
+### verify configuration
 * `systemctl status netctl.static`
 * `systemctl status atftp`
 * `systemctl status dhcpd4`
