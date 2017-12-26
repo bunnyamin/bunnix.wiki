@@ -4,6 +4,8 @@ Version supported by server and client
 * `rpcinfo -p localhost` -> lists `program`, `vers`, `proto`, `port`, `service`.
 
 Unless otherwise specified, working version `4`, `4.1`, `4.2`.
+
+Make sure the server and client are in sync.
 ## client
 Mount remote point `# mount -t nfs4 serverip:/path /target`.
 
