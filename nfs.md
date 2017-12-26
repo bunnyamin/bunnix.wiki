@@ -36,7 +36,10 @@ Not necessary.
 | client | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | `nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 
 ## debug
-Run `rpc.idmapd -fvvv` on a separate `tty`.
+| control | example |
+| ------- | ------- |
+| What is communicated between the server and client? | Run `rpc.idmapd -fvvv` on a separate `tty` to capture to the foreground in the terminal all communications from a client with the server `rpc.idmapd`.
+| Does the client establish a connection to the server before [systemd](systemd) begins? | `ss -ntp \| grep 2049`
 
 ## idmapping
 ### disable
