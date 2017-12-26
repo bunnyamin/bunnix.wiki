@@ -6,7 +6,7 @@ Default configuration `/etc/mkinitcpio.conf`.
 | `/usr/lib/initcpio/install` | The directory `install` contains `bash scripts` that are to be built.
 | `/usr/lib/initcpio/hooks`   | The directory `hooks` contains runtime `bash scripts` that must have a corresponding build script.
 
-## NFS
+## [NFS](nfs)
 1. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/install/{net,net_nfs4}`.
 2. -`add_module nfsv3?` +`add_module nfsv4?`
 3. -`add_binary "/usr/lib/initcpio/nfsmount" "/bin/nfsmount"` +`add_binary "/usr/bin/nfsmount" "/bin/mount.nfs4"`
