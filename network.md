@@ -1,7 +1,13 @@
 # configuration
 
 # debug
-| test [/etc/hosts](../blob/master/hosts) | example
+Given:
+* [/etc/hosts](../blob/master/hosts)
+* [/etc/resolvconf.conf](../blob/master/resolvconf.conf)
+* [/etc/netctl/wan.static](../blob/master/systemd/netctl/wan.static)
+* [/etc/netctl/lan.static](../blob/master/systemd/netctl/lan.static).
+
+| test | example
 | ---- | -------
 | What is the current host's `FQDN`? | `$ hostname -f` -> `nd1.localdomain`
 | What is the current host's `IP`? | `$ hostname -i` -> `192.168.0.101 192.168.1.101 192.168.2.101`
