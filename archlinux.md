@@ -83,8 +83,8 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [cryptsetup](https://www.archlinux.org/packages/core/x86_64/cryptsetup/) | Userspace setup tool for transparent encryption of block devices using `dm-crypt`.
 | [parted](https://www.archlinux.org/packages/extra/x86_64/parted/) | A program for creating, destroying, resizing, checking and copying partitions.
 | [gptfdisk](https://www.archlinux.org/packages/extra/x86_64/gptfdisk/) | A text-mode partitioning tool that works on `GUID Partition Table (GPT)` disks.
-| [lvm2](https://www.archlinux.org/packages/core/x86_64/lvm2/) | Logical Volume Manager 2 utilities.
-| [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | GNU GRand Unified Bootloader (2).
+| [lvm2](https://www.archlinux.org/packages/core/x86_64/lvm2/) | `Logical Volume Manager 2` utilities.
+| [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | `GNU GRand Unified Bootloader (2)`.
 | [dosfstools](https://www.archlinux.org/packages/core/x86_64/dosfstools/) | `DOS` filesystem utilities, for example, `FAT` support.
 | [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify UEFI Firmware Boot Manager Variables.
 | [intel-ucode](https://www.archlinux.org/packages/extra/any/intel-ucode/) | Microcode update files for Intel CPUs.
