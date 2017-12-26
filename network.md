@@ -5,7 +5,7 @@ Given:
 * [/etc/hosts](../blob/master/hosts)
 * [/etc/resolveconf.conf](../blob/master/resolveconf.conf)
 * [/etc/netctl/wan.static](../blob/master/systemd/netctl/wan.static)
-* [/etc/netctl/lan.static](../blob/master/systemd/netctl/lan.static).
+* [/etc/netctl/lan.static](../blob/master/systemd/netctl/lan.static)
 
 | test | example
 | ---- | -------
