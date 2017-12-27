@@ -8,4 +8,3 @@
 | command | example
 | ------- | -------
 | memory usage | `$ ps -u <user> -o rss,command`
-| 
