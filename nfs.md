@@ -33,6 +33,9 @@ Mount remote point `# mount -t nfs4 [SERVER IP]:/[SOURCE PATH] /[TARGET PATH]`.
 Enabling `idmapping` on client may require explicitly declaring the kernel parameter `nfs.nfs4_disable_idmapping=0` because enabling `idmapping` in [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) may not have any effect.
 > See [answer](https://unix.stackexchange.com/a/410131/212827) to question [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
 
+| enabled | disabled | enabled and Kerberos
+| ------- | -------- | --------------------
+| [FAIL](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd) | [SUCCESS](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd) | NO TEST
 
 ## Kerberos
 ## [nfs.conf](../blob/master/nfs/nfs.conf)
