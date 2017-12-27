@@ -3,14 +3,23 @@
 | command | example 
 | ------- | -------
 | send request | `arping -I enp4s0 -c 3 192.168.1.1`
-| find dublicate IP | `arping -D -I <NETWORK DEVICE> -c 3 192.168.2.1`
+| find duplicate IP | `arping -D -I <NETWORK DEVICE> -c 3 192.168.2.1`
 ## device
+| command | example 
+| ------- | -------
+| list network interfaces | `ls -la /sys/class/net/` -> `eno1 -> ../../devices/pci0000:0`
+| MAC address for interface | `cat /sys/class/net/eno1/address`
+### name
+Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
+* [/etc/udev/rules.d/10-network.rules](../blob/master/udev/rules.d/10-network.rules)
 ## DNS
 * [/etc/resolvconf.conf](../blob/master/resolvconf.conf)
 ## gateway
 * IP
 * netctl
 ## IP
+* IP
+* netctl
 ### subnet
 > The addresses 192.168.1.2 and 192.168.2.1 cannot talk to each other if ... [the] subnet [is] 255.255.255.0. ... . ... [declare] the subnet mask to 255.255.0.0 or change the IP address of the 192.168.2.1 machine to 192.168.1.1 ... . ... Ethernet devices made in the last 10 or so years support auto MDI-X which eliminates the need for a crossover cable. [Answer by Bert May 31 '14 at 16:30](https://askubuntu.com/a/474962) to question [How to connect two ubuntu computers with ethernet cable](https://askubuntu.com/questions/474939/how-to-connect-two-ubuntu-computers-with-ethernet-cable/474962#474962).
 
