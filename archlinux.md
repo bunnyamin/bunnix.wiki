@@ -133,7 +133,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/nsswitch](../blob/master/nsswitch.conf) | (base?) | Should not be necessary to configure.
 | [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service) | (systemd, netctl) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/systemd/system/wan.force.service](../blob/master/systemd/system/wan.force.service) | (systemd) | When the wireless `WAN` cannot connect to the internet, the `WAN` network `ip addr link` and `default route` are not set up by the [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service). The `wan.force.service` manually sets up everything with exception for the internet connection. To later connect to internet when the connection is available, run `wpa_supplicant`.
-| [/srv/tftp/netboot/grub/grub.cfg](../blob/master/grub/netboot.cfg) | ... | [grub.cfg](grub#bootgrubgrubcfg)
+| [/srv/tftp/netboot/grub/grub.cfg](../blob/master/grub/netboot.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
 #### verify configuration
 * `systemctl status netctl.static`
 * `systemctl status atftp`
