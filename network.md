@@ -9,8 +9,11 @@
 ## device
 | command | example 
 | ------- | -------
+| list USB devices (verbose) | `$ lsusb -v`
+| list PCI devices with kernel driver | `$ lspci -k`
 | list network interfaces | `$ ls -la /sys/class/net/` -> `eno1 -> ../../devices/pci0000:0`
 | list network interfaces (systemd, networkd) | `$ networkctl list`
+| list wireless interfaces | `$ iw dev`
 | MAC address for interface | `$ cat /sys/class/net/eno1/address`
 ### name
 Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
@@ -47,3 +50,20 @@ For the return values in the examples, given:
 | Is the `IP` reachable? | `$ ping -c 3 192.168.0.101` -> `... 3 packets transmitted, 3 received, 0% packet loss, time 2023ms`
 | Is the `IP` reachable through the `DNS`? | `$ ping -c 3 server.localdomain` -> `... 3 packets transmitted, 3 received, 0% packet loss, time 2017ms`
 
+# wireless
+* `iw` [Linux Wireless](https://wireless.wiki.kernel.org/en/users/documentation/iw)
+
+| command | example 
+| ------- | -------
+| scan internet Access Points | `# iw dev <DEVICE> scan \| less`
+| link status | `$ iw dev <DEVICE> link`
+
+## wpa_supplicant
+
+`wpa_supplicant -B -D nl80211,wext -i <device> -c <(wpa_passphrase "SSID" "key")`
+* `-B` run daemon in the background
+* `-D` driver name (can be multiple drivers: nl80211,wext)
+* `-i` interface name
+* `-c` configuration file
+### gotcha
+Observed in `Zsh`. If password contains `\x` or `$x` then `wpa_passphrase` will interpret `\x` as escaped and `$x` as a variable and print its value. Escape all special characters, that is, `\\x` and \$x`.
