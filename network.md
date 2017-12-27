@@ -4,14 +4,14 @@
 
 | command | example 
 | ------- | -------
-| send request | `arping -I enp4s0 -c 3 192.168.1.1`
-| find duplicate IP | `arping -D -I <NETWORK DEVICE> -c 3 192.168.2.1`
+| send request | `$ arping -I enp4s0 -c 3 192.168.1.1`
+| find duplicate IP | `$ arping -D -I <NETWORK DEVICE> -c 3 192.168.2.1`
 ## device
 | command | example 
 | ------- | -------
-| list network interfaces | `ls -la /sys/class/net/` -> `eno1 -> ../../devices/pci0000:0`
-| list network interfaces (systemd, networkd) | `networkctl list`
-| MAC address for interface | `cat /sys/class/net/eno1/address`
+| list network interfaces | `$ ls -la /sys/class/net/` -> `eno1 -> ../../devices/pci0000:0`
+| list network interfaces (systemd, networkd) | `$ networkctl list`
+| MAC address for interface | `$ cat /sys/class/net/eno1/address`
 ### name
 Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
 * [/etc/udev/rules.d/10-network.rules](../blob/master/udev/rules.d/10-network.rules)
