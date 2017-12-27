@@ -1,1 +1,1 @@
-Welcome to the [bld](../blob/master) wiki!
+Welcome to the [bld](https://github.com/bunnyamin/bld) wiki!
