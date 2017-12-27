@@ -11,7 +11,7 @@ Mount remote point `# mount -t nfs4 [SERVER IP]:/[SOURCE PATH] /[TARGET PATH]`.
 | --------- | -------
 | [RFC7530 (Network File System (NFS) Version 4 Protocol, 201503, PROPOSED STANDARD)](https://tools.ietf.org/html/rfc7530) | Updated by [RFC7931](https://tools.ietf.org/html/rfc7931)
 | [RFC5661 (Network File System (NFS) Version 4 Minor Version 1 Protocol, 201001, PROPOSED STANDARD)](https://tools.ietf.org/html/rfc5661) | Updated by [RFC8178](https://tools.ietf.org/html/rfc8178)
-| [RFC7862 (Network File System (NFS) Version 4 Minor Version 2 Protocol, 201001, PROPOSED STANDARD)](https://tools.ietf.org/html/rfc7862) | Updated by [RFC8178](https://tools.ietf.org/html/rfc8178) -- which refers back to [`RFC5661`].
+| [RFC7862 (Network File System (NFS) Version 4 Minor Version 2 Protocol, 201001, PROPOSED STANDARD)](https://tools.ietf.org/html/rfc7862) | Updated by [RFC8178](https://tools.ietf.org/html/rfc8178) -- which refers back to [RFC5661](https://tools.ietf.org/html/rfc5661).
 
 # configuration
 ## [exports](../blob/master/nfs/exports)
