@@ -55,7 +55,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 
 | error | remedy |
 | ----- | ------ |
-| [package]: signature from "[developer] <developer>" is unknown trust | update archlinux certificates `# pacman -Sy archlinux-keyring`
+| `[package]: signature from "[developer] <developer>" is unknown trust` | update archlinux certificates `# pacman -Sy archlinux-keyring`
 
 ## package
 ### network
