@@ -123,7 +123,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nbd.conf) | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | If `root` is served over [NBD](nbd) (not tested). 
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
 | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
-| [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfd#enable-or-disable) using `modprobe.d`.
+| [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
 | [/etc/netctl/lan.static](../blob/master/systemd/netctl/lan.static) | (systemd, netctl) | Example of a [netctl](netctl) wired `LAN` static connection.
 | [/etc/netctl/wan.static](../blob/master/systemd/netctl/wan.static) | (systemd, netctl) | Example of a [netctl](netctl) wireless `WAN` static connection.
 | [/etc/nftables.conf](../blob/master/nftables.conf) | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | In [nftables](nftables), allow [TFTP](tftp), [NFS](nfs), [SSH](ssh), packages from/to `WAN`/`LAN`, and `masquerade` `WAN`.
