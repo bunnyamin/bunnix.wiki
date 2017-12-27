@@ -49,14 +49,19 @@ Not necessary.
 ## Kerberos
 
 # troubleshooting
+source [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
+
 | error | cause | remedy
 | ----- | ----- | ------
 | `exportfs[1092]: exportfs: Failed to resolve [hostname]` | | Add `hostname` to [/etc/hosts](../blob/master/hosts), for example, `192.168.1.2  localhost.localdomain  hostname`.
 | `Failed to start GSSAPI Proxy Daemon.` | | Define [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf).
 | `mount.nfs: Protocol not supported` | Attempting to mount [NFS exports](#exports) in the path of the `NFS root`, for example, if `export "/srv"` and `export "/srv/x"` then `mount <IP>:/srv/x`. | Mount the relative path `mount <IP>:/x`.
+| `NFS4ERR_BADOWNER (Error Code 10039)` | This error is returned when an owner or owner_group attribute value or the who field of an ACE within an ACL attribute value cannot be translated to a local representation. | 
+| `NFS4ERR_SYMLINK (Error Code 10029)` | The current filehandle designates a symbolic link when the current operation does not allow a symbolic link as the target. | 
+| `NFS4ERR_NOENT (Error Code 2)` | This indicates no such file or directory. The file system object referenced by the name specified does not exist. | The error could be expected. The current filehandle is assumed to refer to a regular directory a named attribute directory. LOOKUPP assigns the filehandle for its parent directory to be the current filehandle. If there is no parent directory, an NFS4ERR_NOENT error must be returned. Therefore, NFS4ERR_NOENT will be returned by the server when the current filehandle is at the root or top of the server's file tree.
 | `rpc.idmapd: Skipping configuration file "/etc/idmapd.conf": No such file or directory.` | | Define [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf).
+
 ## `rpc.idmapd -fvvv`
-source [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
 
 | error | cause | remedy
 | ----- | ----- | ------
