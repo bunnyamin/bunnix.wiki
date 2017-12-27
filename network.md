@@ -30,7 +30,7 @@ Ensure that the device names are constant, that is, do not change after reboot. 
 | ------- | -------
 | list ports listing for TCP and UDP | `ss -ltu`
 # troubleshooting
-Given:
+For the return values in the examples, given:
 * [/etc/hosts](../blob/master/hosts)
 * [/etc/resolveconf.conf](../blob/master/resolveconf.conf)
 * [/etc/netctl/wan.static](../blob/master/systemd/netctl/wan.static)
