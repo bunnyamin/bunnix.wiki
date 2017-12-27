@@ -58,7 +58,7 @@ Not necessary.
 | What are all the keys currently in the keyring used to cache ID mapping results? | `# nfsidmap -l` -> `nfsidmap: '.id_resolver' keyring was not found.`
 | What directories are exported? | `# showmount -e 192.168.0.101` -> `Export list for 192.168.0.101: ... `
 | What is the `UID` for `username`? | `$ id -u root` -> `0`
-| What is the `username` for `UID`? | `$ id -un 0` -> `root`
+| What is the `username` for `UID`? | `$ id -un 0` -> `root` or `getent passwd 0` -> `root:x:0:0:root:/root:/bin/bash`
 | What is the system's effective NFSv4 domain name? | `# nfsidmap -d` -> `localdomain`
 
 | error | cause | remedy
