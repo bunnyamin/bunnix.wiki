@@ -1,1 +1,1 @@
-Welcome to the bld wiki!
+Welcome to the [bld](../blob/master) wiki!
