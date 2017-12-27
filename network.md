@@ -1,5 +1,6 @@
 # configuration
 ## ARP
+* [ip](ip#arp)
 | command | example 
 | ------- | -------
 | send request | `arping -I enp4s0 -c 3 192.168.1.1`
