@@ -2,4 +2,4 @@
 
 fstab options: SSD1
 
-list all mounted points `findmnt -A`
+list all mounted points `cat /proc/mounts`, `findmnt -A`
