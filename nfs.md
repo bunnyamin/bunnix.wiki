@@ -38,6 +38,10 @@ Not necessary.
 | ---- | ------- |
 | What is communicated between the server and client? | Run `rpc.idmapd -fvvv` on a separate `tty` to capture to the foreground in the terminal all communications from a client with the server `rpc.idmapd`.
 | Does the client establish a connection to the server before [systemd](systemd) begins? | `ss -ntp \| grep 2049`
+| What is the `UID` for `username`? | `$ id -u root` -> `0`
+| What is the `username` for `UID`? | `$ id -un 0` -> `root`
+| What is the system's effective NFSv4 domain name? | `# nfsidmap -d` -> `localdomain`
+| What are all the keys currently in the keyring used to cache ID mapping results? | `# nfsidmap -l` -> `nfsidmap: '.id_resolver' keyring was not found.`
 
 ## idmapping
 ### disable
