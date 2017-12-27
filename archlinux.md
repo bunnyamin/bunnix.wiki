@@ -143,7 +143,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 
 | file  | package | configure |
 | ---- | ------- | -------- |
-| [/etc/fstab](../blob/master/fstab) | (base) | Declare the NFS root.
+| [/etc/fstab](../blob/master/fstab) | (base) | Declare the NFS root in the [fstab](fstab).
 | /etc/hostname | (base) | The client hostname.
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 
