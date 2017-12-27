@@ -154,10 +154,6 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | /etc/hostname | (base) | The client hostname.
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 
-## [PXE](pxe)
-| file  | package | configure |
-| ---- | ------- | -------- |
-
 # general installation upgrade
 Careful, read all instructions before upgrade:
 * [System maintenance](https://wiki.archlinux.org/index.php/System_maintenance) -- [Upgrading the system](https://wiki.archlinux.org/index.php/System_maintenance#Upgrading_the_system) (20171226)
