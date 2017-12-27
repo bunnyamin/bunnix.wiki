@@ -28,14 +28,14 @@ Mount remote point `# mount -t nfs4 [SERVER IP]:/[SOURCE PATH] /[TARGET PATH]`.
 ## nfs-common.conf
 Not necessary.
 ## [modprobe.d](../blob/master/nfs/modprobe.d)
+
+# idmapping
+## enable or disable
 | role | modprobe.d | kernel parameter | verify
 | ---- | ---------- | ---------------- | ------
 | server | [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | `nfsd.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfsd/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 | client | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | `nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 
-# idmapping
-## disable
-## enable
 ## Kerberos
 
 # troubleshooting
@@ -68,7 +68,7 @@ source [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.i
 | ----- | ----- | ------
 | `nss_getpwnam: name '0' does not map into domain` | | 
 | `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | The username is known to the client but not known to the server, or the `idmapd` domain name is set differently on the client than it is on the server. | Ensure that `username` and [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) `Domain = ` are the same on server and client.
-| `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | The username is known to the client but not known to the server, or the `idmapd` domain name is set differently on the client than it is on the server. | [Disable idmapping](#disable).
+| `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | The username is known to the client but not known to the server, or the `idmapd` domain name is set differently on the client than it is on the server. | [Disable idmapping](#enable-or-disable).
 | `rpc.idmapd: nss_getpwnam: name '0' domain 'localdomain': resulting localname '(null)'` | The DNS is not set or is returning `NULL`, or the [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) `Domain = ` variable is not set. | 
 | `Server : (group) id "190" -> name "nobody"` | The [idmapping](#idmapping) domain is not the same for the server and client. | 
 
