@@ -24,19 +24,18 @@ Mount remote point `# mount -t nfs4 [SERVER IP]:/[SOURCE PATH] /[TARGET PATH]`.
       /srv                   <IP/CIDR>
 
 ## [idmapd.conf](../blob/master/nfs/idmapd.conf)
-## [nfs.conf](../blob/master/nfs/nfs.conf)
-## nfs-common.conf
-Not necessary.
-## [modprobe.d](../blob/master/nfs/modprobe.d)
-
-# idmapping
-## enable or disable
+### enable or disable
 | role | modprobe.d | kernel parameter | verify
 | ---- | ---------- | ---------------- | ------
 | server | [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | `nfsd.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfsd/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 | client | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | `nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 
+Enabling `idmapping` on client may require explicitly declaring the kernel parameter `nfs.nfs4_disable_idmapping=0` because enabling `idmapping` in [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) may not have any effect.
+
 ## Kerberos
+## [nfs.conf](../blob/master/nfs/nfs.conf)
+## nfs-common.conf
+Not necessary.
 
 # troubleshooting
 
