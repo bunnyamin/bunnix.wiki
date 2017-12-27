@@ -10,4 +10,4 @@ Update system time.
 * https://freedesktop.org/wiki/Software/systemd/Debugging/
 
 # unit
-* /etc/system/system/<unit>
+* `/etc/system/system/<unit>`
