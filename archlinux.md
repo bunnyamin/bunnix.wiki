@@ -133,6 +133,12 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service) | (systemd, netctl) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/systemd/system/wan.force.service](../blob/master/systemd/system/wan.force.service) | (systemd) | When the wireless `WAN` cannot connect to the internet, the `WAN` network `ip addr link` and `default route` are not set up by the [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service). The `wan.force.service` manually sets up everything with exception for the internet connection. To later connect to internet when the connection is available, run `wpa_supplicant`.
 | [/srv/tftp/netboot/grub/grub.cfg](../blob/master/grub/netboot.cfg) | ... | [grub.cfg](grub#bootgrubgrubcfg)
+#### verify configuration
+* `systemctl status netctl.static`
+* `systemctl status atftp`
+* `systemctl status dhcpd4`
+* `systemctl status nfs-server`
+* `systemctl status nbd`
 
 ### client
 | setup | description
@@ -147,12 +153,6 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | /etc/hostname | (base) | The client hostname.
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 
-### verify configuration
-* `systemctl status netctl.static`
-* `systemctl status atftp`
-* `systemctl status dhcpd4`
-* `systemctl status nfs-server`
-* `systemctl status nbd`
 ## [PXE](pxe)
 | file  | package | configure |
 | ---- | ------- | -------- |
