@@ -124,8 +124,8 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
 | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure client [NFS modprobe.d](nfs#modprobe.d) according to whether [idmapping is enabled](nfs#enable) or [idmapping is disabled](nfs#disable).
 | [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Configure server [NFS modprobe.d](nfs#modprobe.d) according to whether [idmapping is enabled](nfs#enable) or [idmapping is disabled](nfs#disable).
-| [/etc/netctl/lan.static](../blob/master/systemd/netctl/lan.static) | (systemd, netctl) | Example of a [netctl](netctl) static wired `LAN` connection.
-| [/etc/netctl/wan.static](../blob/master/systemd/netctl/wan.static) | (systemd, netctl) | Example of a [netctl](netctl) static wireless `WAN` connection.
+| [/etc/netctl/lan.static](../blob/master/systemd/netctl/lan.static) | (systemd, netctl) | Example of a [netctl](netctl) wired `LAN` static connection.
+| [/etc/netctl/wan.static](../blob/master/systemd/netctl/wan.static) | (systemd, netctl) | Example of a [netctl](netctl) wireless `WAN` static connection.
 | [/etc/nftables.conf](../blob/master/nftables.conf) | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | In [nftables](nftables), allow [TFTP](tftp), [NFS](nfs), [SSH](ssh), packages from/to `WAN`/`LAN`, and `masquerade` `WAN`.
 | [/etc/nfs.conf](../blob/master/nfs/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfsconf).
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
@@ -143,6 +143,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 
 | file  | package | configure |
 | ---- | ------- | -------- |
+| [/etc/fstab](../blob/master/fstab) | (base) | Declare the NFS root.
 | /etc/hostname | (base) | The client hostname.
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 
