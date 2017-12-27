@@ -1,6 +1,13 @@
 # configuration
-
-# debug
+## ARP
+## device
+## DNS
+* [/etc/resolvconf.conf](../blob/master/resolvconf.conf)
+## gateway
+## IP
+### port
+### subnet
+# troubleshooting
 Given:
 * [/etc/hosts](../blob/master/hosts)
 * [/etc/resolveconf.conf](../blob/master/resolveconf.conf)
