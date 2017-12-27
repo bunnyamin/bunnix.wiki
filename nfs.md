@@ -61,7 +61,8 @@ source [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.i
 | error | cause | remedy
 | ----- | ----- | ------
 | `nss_getpwnam: name '0' does not map into domain` | | 
-| `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | | 
-| `rpc.idmapd: nss_getpwnam: name '0' domain 'localdomain': resulting localname '(null)'` | The DNS is not set or is returning `NULL`, or the [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) `Domain=` variable is not set. | 
+| `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | The username is known to the client but not known to the server, or the `idmapd` domain name is set differently on the client than it is on the server. | Ensure that `username` and [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) `Domain = ` are the same on server and client.
+| `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | The username is known to the client but not known to the server, or the `idmapd` domain name is set differently on the client than it is on the server. | [Disable idmapping](#disable).
+| `rpc.idmapd: nss_getpwnam: name '0' domain 'localdomain': resulting localname '(null)'` | The DNS is not set or is returning `NULL`, or the [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) `Domain = ` variable is not set. | 
 | `Server : (group) id "190" -> name "nobody"` | The [idmapping](#idmapping) domain is not the same for the server and client. | 
 
