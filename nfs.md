@@ -31,6 +31,8 @@ Mount remote point `# mount -t nfs4 [SERVER IP]:/[SOURCE PATH] /[TARGET PATH]`.
 | client | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | `nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 
 Enabling `idmapping` on client may require explicitly declaring the kernel parameter `nfs.nfs4_disable_idmapping=0` because enabling `idmapping` in [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) may not have any effect.
+> See [answer](https://unix.stackexchange.com/a/410131/212827) to question [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
+
 
 ## Kerberos
 ## [nfs.conf](../blob/master/nfs/nfs.conf)
@@ -38,6 +40,7 @@ Enabling `idmapping` on client may require explicitly declaring the kernel param
 Not necessary.
 
 # troubleshooting
+> [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
 
 | test | example |
 | ---- | ------- |
@@ -48,8 +51,6 @@ Not necessary.
 | What is the `UID` for `username`? | `$ id -u root` -> `0`
 | What is the `username` for `UID`? | `$ id -un 0` -> `root`
 | What is the system's effective NFSv4 domain name? | `# nfsidmap -d` -> `localdomain`
-
-source [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
 
 | error | cause | remedy
 | ----- | ----- | ------
