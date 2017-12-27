@@ -5,7 +5,7 @@ Version supported by server and client
 
 Unless otherwise specified, all instances in this text assumes version `4`, `4.1`, `4.2`.
 # client
-Mount remote point `# mount -t nfs4 serverip:/path /target`.
+Mount remote point `# mount -t nfs4 [SERVER IP]:/[SOURCE PATH] /[TARGET PATH]`.
 
 # configuration
 ## [exports](../blob/master/nfs/exports)
@@ -33,7 +33,13 @@ Not necessary.
 | server | [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | `nfsd.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfsd/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 | client | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | `nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 
-# debug
+# idmapping
+## disable
+## enable
+## Kerberos
+
+# troubleshooting
+
 | test | example |
 | ---- | ------- |
 | What is communicated between the server and client? | Run `rpc.idmapd -fvvv` on a separate `tty` to capture to the foreground in the terminal all communications from a client with the server `rpc.idmapd`.
@@ -43,12 +49,6 @@ Not necessary.
 | What is the system's effective NFSv4 domain name? | `# nfsidmap -d` -> `localdomain`
 | What are all the keys currently in the keyring used to cache ID mapping results? | `# nfsidmap -l` -> `nfsidmap: '.id_resolver' keyring was not found.`
 
-# idmapping
-## disable
-## enable
-## Kerberos
-
-# troubleshooting
 source [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
 
 | error | cause | remedy
