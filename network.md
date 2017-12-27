@@ -17,11 +17,11 @@ Ensure that the device names are constant, that is, do not change after reboot. 
 * [/etc/resolvconf.conf](../blob/master/resolvconf.conf)
 * systemd-resolved.service
 ## gateway
-* IP
-* netctl
+* [ip](ip)
+* [netctl](netctl)
 ## IP
-* IP
-* netctl
+* [ip](ip)
+* [netctl](netctl)
 ### subnet
 > The addresses 192.168.1.2 and 192.168.2.1 cannot talk to each other if ... [the] subnet [is] 255.255.255.0. ... . ... [declare] the subnet mask to 255.255.0.0 or change the IP address of the 192.168.2.1 machine to 192.168.1.1 ... . ... Ethernet devices made in the last 10 or so years support auto MDI-X which eliminates the need for a crossover cable. [Answer by Bert May 31 '14 at 16:30](https://askubuntu.com/a/474962) to question [How to connect two ubuntu computers with ethernet cable](https://askubuntu.com/questions/474939/how-to-connect-two-ubuntu-computers-with-ethernet-cable/474962#474962).
 
