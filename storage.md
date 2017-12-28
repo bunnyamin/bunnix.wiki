@@ -118,8 +118,8 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
     (parted) print
 
     # Expected output of print.
-    Number  Start    End      Size     File system         Name  Flags
-    1       1.00MiB  2.00MiB  1.00MiB  <empty; no format>  bios  bios_grub
+    Number  Start    End       Size      File system         Name  Flags
+    1       1.00MiB  2.00MiB   1.00MiB   <empty; no format>  bios  bios_grub
 
     # Create ESP partition.
     # End is 514MiB because the offset is 2MiB from the MBR.
@@ -127,8 +127,33 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
     (parted) name 2 esp
     (parted) set 2 boot on
     (parted) print
-    # Expected output of print.
-    Number  Start    End      Size     File system         Name  Flags
-    1       1.00MiB  2.00MiB  1.00MiB  <empty; no format>  bios  bios_grub
-    2       2.00MiB  514MiB   512MiB   fat32               esp   boot, esp
 
+    # Expected output of print.
+    Number  Start    End       Size      File system         Name  Flags
+    1       1.00MiB  2.00MiB   1.00MiB   <empty; no format>  bios  bios_grub
+    2       2.00MiB  514MiB    512MiB    fat32               esp   boot, esp
+
+    # Create swap partition.
+    # End is 1538MiB because the offset is 1026MiB ((2 + 512) + 1024).
+    (parted) mkpart primary linux-swap 514MiB 1538MiB
+    (parted) name 3 swap
+    (parted) print
+
+    # Expected output of print.
+    Number  Start    End       Size      File system         Name  Flags
+    1       1.00MiB  2.00MiB   1.00MiB   <empty; no format>  bios  bios_grub
+    2       2.00MiB  514MiB    512MiB    fat32               esp   boot, esp
+    3       514MiB   1538MiB   1024MiB   linux-swap(v1)      swap
+
+    # Create the remaining partitions.
+    # Offset is 1538MiB because (2 + 512 + 1024). End is 100% in order to use the remaining space.
+    (parted) mkpart primary ext4 1538MiB 100%
+    (parted) name 4 data
+    (parted) print
+
+    # Expected output of print.
+    Number  Start    End       Size      File system         Name  Flags
+    1       1.00MiB  2.00MiB   1.00MiB   <empty; no format>  bios  bios_grub
+    2       2.00MiB  514MiB    512MiB    fat32               esp   boot, esp
+    3       514MiB   1538MiB   1024MiB   linux-swap(v1)      swap
+    4       1538MiB  20479MiB  18941MiB  ext4                data
