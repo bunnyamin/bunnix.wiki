@@ -149,7 +149,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/systemd/system/wan.force.service](../blob/master/systemd/system/wan.force.service) | (systemd) | When the wireless `WAN` cannot connect to the internet, the `WAN` network `ip addr link` and `default route` are not set up by the [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service). The `wan.force.service` manually sets up everything with exception for the internet connection. To later connect to internet when the connection is available, run `wpa_supplicant`.
 | [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/x11/xorg.conf.d/00-keyboard.conf) | (xorg?) | Configure input devices.
 | [/srv/tftp/netboot/grub/grub.cfg](../blob/master/grub/netboot.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
-| [/usr/lib/systemd/system/sshd.socket](../blob/systemd/system/sshd.socket) | (base) | Align the `ListenStream=` port for the `sshd.service` with the assigned port from [/etc/ssh/sshd_config](../blob/master/ssh/ssh/sshd_config).
+| [/usr/lib/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) | (base) | Align the `ListenStream=` port for the `sshd.service` with the assigned port from [/etc/ssh/sshd_config](../blob/master/ssh/ssh/sshd_config).
 
 #### verify configuration
 * `systemctl status netctl.static`
