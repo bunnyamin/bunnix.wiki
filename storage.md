@@ -3,9 +3,9 @@
 After partition:
 * Install [GRUB](grub) [EFI](grub#efi) and [MBR](grub#mbr), and [grub-mkconfig](grub#grub-mkconfig).
 * [Format](#format) and add a label to the filesystem for partition:
-  * (2) ESP filesystem as FAT32,
-  * (3) swap,
-  * (4) any additional partitions.
+  * (2) as `FAT32` with label "ESP" in uppercase because lowercase labels might not work properly with `DOS` or `Windows`,
+  * (3) as `swap` with label of preference,
+  * (4) as required by any additional partition.
 * Partition (1) `MBR`/`BIOS` should not be formatted. The partition can therefore not be assigned a label because the file system is unformatted.
 
 ## format
@@ -25,8 +25,8 @@ Make sure mounted devices are unmounted.
 ## multiboot
 | number | start (sector) | end (sector) | size | file system (gdisk / parted) | name | flags (parted) | comment
 | ------ | ----- | --- | ---- | ---------- | ---- | ---- | -------
-| 1. | 2048 | 4095 | 1MiB | EF02 BIOS boot partition / unformatted | bios | bios_grub | The BIOS boot partition. Used by GRUB to store the boot code. Only switching on the boot flag on the protective `MBR` partition might not be enough.
-| 2. | 4096 | 1052671 | 512MiB | EF00 EFI System / fat32 | esp | boot, esp
+| 1. | 2048 | 4095 | 1MiB | EF02 BIOS boot partition / unformatted | bios | bios_grub | The `BIOS` boot partition. Used by [GRUB](grub) to store the boot code. Only switching on the boot flag on the protective `MBR` partition might not be enough.
+| 2. | 4096 | 1052671 | 512MiB | EF00 EFI System / fat32 | esp | boot, esp | The `ESP` stores `EFI` boot loaders.
 | 3. | 1052672 | 9441279 | 4GiB | 8200 Linux swap / linux-swap(v1) | swap |
 | 4. | 9441280 | ... | 2GiB | ext4 | data |
 
@@ -110,3 +110,25 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
 
     # Name
     # NOTE "name" is not the same as "label".
+
+    # Create MBR / BIOS partition.
+    (parted) mkpart primary 1MiB 2MiB
+    (parted) name 1 bios
+    (parted) set 1 bios_grub on
+    (parted) print
+
+    # Expected output of print.
+    Number  Start    End      Size     File system         Name  Flags
+    1       1.00MiB  2.00MiB  1.00MiB  <empty; no format>  bios  bios_grub
+
+    # Create ESP partition.
+    # End is 514MiB because the offset is 2MiB from the MBR.
+    (parted) mkpart primary fat32 2MiB 514MiB
+    (parted) name 2 esp
+    (parted) set 2 boot on
+    (parted) print
+    # Expected output of print.
+    Number  Start    End      Size     File system         Name  Flags
+    1       1.00MiB  2.00MiB  1.00MiB  <empty; no format>  bios  bios_grub
+    2       2.00MiB  514MiB   512MiB   fat32               esp   boot, esp
+
