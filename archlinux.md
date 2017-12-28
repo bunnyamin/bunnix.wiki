@@ -71,6 +71,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [arp-scan](https://www.archlinux.org/packages/community/x86_64/arp-scan/) | A tool that uses `ARP` to discover and fingerprint `IP` hosts on the local [network](network).
 | [ldns](https://www.archlinux.org/packages/core/x86_64/ldns/) | Fast [DNS](dns) library supporting recent RFCs.
 | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | [Netfilter tables](nftables) userspace tools, for example, ip forwarding and firewall.
+
 ### diskless
 | package | description
 | ------- | -----------
@@ -80,6 +81,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | `ipconfig` and `nfsmount` tools for [NFS](nfs) root support in [mkinitcpio](mkinitcpio). Necessary for [NFS](nfs) client.
 | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Tools for network block devices, allowing you to use remote block devices over `TCP/IP`. Necessary for the server and the client [mkinitcpio hook nbd](mkinitcpio#nbd).
 | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Support programs for [Network File Systems](nfs). Necessary for [NFS](nfs) server and client.
+
 ### miscellaneous
 | package | description
 | ------- | -----------
@@ -92,6 +94,17 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [dosfstools](https://www.archlinux.org/packages/core/x86_64/dosfstools/) | `DOS` filesystem utilities, for example, `FAT` support.
 | [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify `UEFI Firmware Boot Manager Variables`.
 | [intel-ucode](https://www.archlinux.org/packages/extra/any/intel-ucode/) | Microcode update files for Intel CPUs.
+| [xterm](https://www.archlinux.org/packages/extra/x86_64/xterm/) | X Terminal Emulator.
+
+### GUI
+| package | description
+| ------- | -----------
+| [xf86-input-libinput](https://www.archlinux.org/packages/extra/x86_64/xf86-input-libinput/) | Generic input driver for the X.Org server based on libinput. Should obsolete `xf86-input-synaptics`. The `libinput` library requires regular [users](user) to be members of the group "input" in order to allow access to input devices.
+| [xf86-input-synaptics](https://www.archlinux.org/packages/extra/x86_64/xf86-input-synaptics/) | Synaptics driver for notebook touchpads. Not necessary?; see `xf86-input-libinput`.
+| [xorg-xrandr](https://www.archlinux.org/packages/extra/x86_64/xorg-xrandr/) | Primitive command line interface to RandR extension.
+| [xorg-server](https://www.archlinux.org/packages/testing/x86_64/xorg-server/) | Xorg X server.
+| [xorg-xinit](https://www.archlinux.org/packages/extra/x86_64/xorg-xinit/) | X.Org initialisation program.
+| [xorg-xinput](https://www.archlinux.org/packages/extra/x86_64/xorg-xinput/) | Small commandline tool to configure devices ([xinput](xinput)).
 
 # configuration
 ## basic
@@ -133,6 +146,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/nsswitch](../blob/master/nsswitch.conf) | (base?) | Should not be necessary to configure.
 | [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service) | (systemd, netctl) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/systemd/system/wan.force.service](../blob/master/systemd/system/wan.force.service) | (systemd) | When the wireless `WAN` cannot connect to the internet, the `WAN` network `ip addr link` and `default route` are not set up by the [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service). The `wan.force.service` manually sets up everything with exception for the internet connection. To later connect to internet when the connection is available, run `wpa_supplicant`.
+| [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/x11/xorg.conf.d/00-keyboard.conf) | (xorg?) | Configure input devices.
 | [/srv/tftp/netboot/grub/grub.cfg](../blob/master/grub/netboot.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
 #### verify configuration
 * `systemctl status netctl.static`
