@@ -133,6 +133,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/x11/xorg.conf.d/00-keyboard.conf) | (xorg) | Configure input devices: [keyboard](keyboard#xorg).
 
 ## [diskless node, workstation](https://en.wikipedia.org/wiki/Diskless_node), [system](https://wiki.archlinux.org/index.php/Diskless_system)
+Configure the [basic configuration](#basic).
 ### server
 | file  | package | configure |
 | ---- | ------- | -------- |
