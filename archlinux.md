@@ -58,21 +58,6 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | `[package]: signature from "[developer] <developer>" is unknown trust` | update archlinux certificates `# pacman -Sy archlinux-keyring`
 
 ## package
-### network
-| package | description
-| ------- | -----------
-| [core/wpa_supplicant](https://www.archlinux.org/packages/core/x86_64/wpa_supplicant/) | A utility providing key negotiation for `WPA` [wireless networks](network#wireless).
-| [core/iw](https://www.archlinux.org/packages/core/x86_64/iw/) | `nl80211` based `CLI` configuration utility for [wireless devices](network#wireless).
-| [ethtool](https://www.archlinux.org/packages/extra/x86_64/ethtool/) | Utility for controlling [network](network) drivers and hardware.
-| [dhclient](https://www.archlinux.org/packages/extra/x86_64/dhclient/) | A standalone `DHCP` client from the `dhcp` package.
-| `netcat` | To verify [ports](network#port); GNU ([gnu-netcat](https://www.archlinux.org/packages/extra/x86_64/gnu-netcat/)) or BSD ([openbsd-netcat](https://www.archlinux.org/packages/community/x86_64/openbsd-netcat/)).
-| [netctl](https://www.archlinux.org/packages/core/any/netctl/) | Profile based systemd [network](network) management ([netctl](netctl)).
-| [nmap](https://www.archlinux.org/packages/extra/x86_64/nmap/) | Utility for [network](network) discovery and security auditing.
-| [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Free version of the [SSH](ssh) connectivity tools.
-| [arp-scan](https://www.archlinux.org/packages/community/x86_64/arp-scan/) | A tool that uses `ARP` to discover and fingerprint `IP` hosts on the local [network](network).
-| [ldns](https://www.archlinux.org/packages/core/x86_64/ldns/) | Fast [DNS](dns) library supporting recent RFCs.
-| [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | [Netfilter tables](nftables) userspace tools, for example, ip forwarding and firewall.
-
 ### diskless
 | package | description
 | ------- | -----------
@@ -82,6 +67,24 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | `ipconfig` and `nfsmount` tools for [NFS](nfs) root support in [mkinitcpio](mkinitcpio). Necessary for [NFS](nfs) client.
 | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Tools for network block devices, allowing you to use remote block devices over `TCP/IP`. Necessary for the server and the client [mkinitcpio hook nbd](mkinitcpio#nbd).
 | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Support programs for [Network File Systems](nfs). Necessary for [NFS](nfs) server and client.
+### graphic
+| package | description
+| ------- | -----------
+| [xf86-video-amdgpu](https://www.archlinux.org/packages/extra/x86_64/xf86-video-amdgpu/) | X.org amdgpu video driver.
+| [xf86-video-ati](https://www.archlinux.org/packages/extra/x86_64/xf86-video-ati/) | X.org ati video driver.
+| [xf86-video-intel](https://www.archlinux.org/packages/extra/x86_64/xf86-video-intel/) | X.org Intel i810/i830/i915/945G/G965+ video drivers.
+| [xf86-video-nouveau](https://www.archlinux.org/packages/extra/x86_64/xf86-video-nouveau/) | Open Source 2D acceleration driver for nVidia cards.
+| [xf86-video-vesa](https://www.archlinux.org/packages/extra/x86_64/xf86-video-vesa/) | X.org vesa video driver.
+
+### GUI
+| package | description
+| ------- | -----------
+| [xf86-input-libinput](https://www.archlinux.org/packages/extra/x86_64/xf86-input-libinput/) | Generic input driver for the X.Org server based on libinput. Should obsolete `xf86-input-synaptics`. The `libinput` library requires regular [users](user) to be members of the group "input" in order to allow access to input devices.
+| [xf86-input-synaptics](https://www.archlinux.org/packages/extra/x86_64/xf86-input-synaptics/) | Synaptics driver for notebook touchpads. Not necessary?; see `xf86-input-libinput`.
+| [xorg-xrandr](https://www.archlinux.org/packages/extra/x86_64/xorg-xrandr/) | Primitive command line interface to RandR extension.
+| [xorg-server](https://www.archlinux.org/packages/testing/x86_64/xorg-server/) | Xorg X server.
+| [xorg-xinit](https://www.archlinux.org/packages/extra/x86_64/xorg-xinit/) | X.Org initialisation program.
+| [xorg-xinput](https://www.archlinux.org/packages/extra/x86_64/xorg-xinput/) | Small commandline tool to configure devices ([xinput](xinput)).
 
 ### miscellaneous
 | package | description
@@ -97,15 +100,20 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [intel-ucode](https://www.archlinux.org/packages/extra/any/intel-ucode/) | Microcode update files for Intel CPUs.
 | [xterm](https://www.archlinux.org/packages/extra/x86_64/xterm/) | X Terminal Emulator.
 
-### GUI
+### network
 | package | description
 | ------- | -----------
-| [xf86-input-libinput](https://www.archlinux.org/packages/extra/x86_64/xf86-input-libinput/) | Generic input driver for the X.Org server based on libinput. Should obsolete `xf86-input-synaptics`. The `libinput` library requires regular [users](user) to be members of the group "input" in order to allow access to input devices.
-| [xf86-input-synaptics](https://www.archlinux.org/packages/extra/x86_64/xf86-input-synaptics/) | Synaptics driver for notebook touchpads. Not necessary?; see `xf86-input-libinput`.
-| [xorg-xrandr](https://www.archlinux.org/packages/extra/x86_64/xorg-xrandr/) | Primitive command line interface to RandR extension.
-| [xorg-server](https://www.archlinux.org/packages/testing/x86_64/xorg-server/) | Xorg X server.
-| [xorg-xinit](https://www.archlinux.org/packages/extra/x86_64/xorg-xinit/) | X.Org initialisation program.
-| [xorg-xinput](https://www.archlinux.org/packages/extra/x86_64/xorg-xinput/) | Small commandline tool to configure devices ([xinput](xinput)).
+| [core/wpa_supplicant](https://www.archlinux.org/packages/core/x86_64/wpa_supplicant/) | A utility providing key negotiation for `WPA` [wireless networks](network#wireless).
+| [core/iw](https://www.archlinux.org/packages/core/x86_64/iw/) | `nl80211` based `CLI` configuration utility for [wireless devices](network#wireless).
+| [ethtool](https://www.archlinux.org/packages/extra/x86_64/ethtool/) | Utility for controlling [network](network) drivers and hardware.
+| [dhclient](https://www.archlinux.org/packages/extra/x86_64/dhclient/) | A standalone `DHCP` client from the `dhcp` package.
+| `netcat` | To verify [ports](network#port); GNU ([gnu-netcat](https://www.archlinux.org/packages/extra/x86_64/gnu-netcat/)) or BSD ([openbsd-netcat](https://www.archlinux.org/packages/community/x86_64/openbsd-netcat/)).
+| [netctl](https://www.archlinux.org/packages/core/any/netctl/) | Profile based systemd [network](network) management ([netctl](netctl)).
+| [nmap](https://www.archlinux.org/packages/extra/x86_64/nmap/) | Utility for [network](network) discovery and security auditing.
+| [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Free version of the [SSH](ssh) connectivity tools.
+| [arp-scan](https://www.archlinux.org/packages/community/x86_64/arp-scan/) | A tool that uses `ARP` to discover and fingerprint `IP` hosts on the local [network](network).
+| [ldns](https://www.archlinux.org/packages/core/x86_64/ldns/) | Fast [DNS](dns) library supporting recent RFCs.
+| [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | [Netfilter tables](nftables) userspace tools, for example, ip forwarding and firewall.
 
 # configuration
 ## basic
