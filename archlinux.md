@@ -144,12 +144,12 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/nfs.conf](../blob/master/nfs/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfsconf).
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 | [/etc/nsswitch](../blob/master/nsswitch.conf) | (base?) | Should not be necessary to configure.
-| [/etc/ssh/sshd_config](../blob/master/ssh/ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic or `systemctl enable sshd.socket`, which only invokes [SSH](ssh) when a connection is attempted to be established. The `systemctl enable sshd.service` did not start on boot. Configure at least `ListenAddress` and `Port`.
+| [/etc/ssh/sshd_config](../blob/master/ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic or `systemctl enable sshd.socket`, which only invokes [SSH](ssh) when a connection is attempted to be established. The `systemctl enable sshd.service` did not start on boot. Configure at least `ListenAddress` and `Port`.
 | [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service) | (systemd, netctl) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/systemd/system/wan.force.service](../blob/master/systemd/system/wan.force.service) | (systemd) | When the wireless `WAN` cannot connect to the internet, the `WAN` network `ip addr link` and `default route` are not set up by the [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service). The `wan.force.service` manually sets up everything with exception for the internet connection. To later connect to internet when the connection is available, run `wpa_supplicant`.
 | [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/x11/xorg.conf.d/00-keyboard.conf) | (xorg?) | Configure input devices.
 | [/srv/tftp/netboot/grub/grub.cfg](../blob/master/grub/netboot.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
-| [/usr/lib/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) | (base) | Align the `ListenStream=` port for the `sshd.service` with the assigned port from [/etc/ssh/sshd_config](../blob/master/ssh/ssh/sshd_config).
+| [/usr/lib/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) | (base) | Align the `ListenStream=` port for the `sshd.service` with the assigned port from [/etc/ssh/sshd_config](../blob/master/ssh/sshd_config).
 
 #### verify configuration
 * `systemctl status netctl.static`
