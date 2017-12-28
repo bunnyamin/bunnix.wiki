@@ -167,7 +167,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 
 | file  | package | configure |
 | ---- | ------- | -------- |
-| [~/ssh/config](../blob/master/ssh/config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | [SSH](ssh) configuration.
+| [~/ssh/config](../blob/master/ssh/config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Configure at least [SSH](ssh) server `IP` and `Port`.
 | [/etc/fstab](../blob/master/fstab) | (base) | Declare the NFS root in the [fstab](fstab).
 | `/etc/hostname` | (base) | The client hostname.
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
