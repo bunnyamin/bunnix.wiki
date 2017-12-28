@@ -144,6 +144,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [/etc/nfs.conf](../blob/master/nfs/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfsconf).
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 | [/etc/nsswitch](../blob/master/nsswitch.conf) | (base?) | Should not be necessary to configure.
+| [/etc/ssh/sshd_config](../blob/master/ssh/ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic or `systemctl enable sshd.socket`, which only invokes [SSH](ssh) when a connection is attempted to be established. The `systemctl enable sshd.service` did not start on boot.
 | [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service) | (systemd, netctl) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/systemd/system/wan.force.service](../blob/master/systemd/system/wan.force.service) | (systemd) | When the wireless `WAN` cannot connect to the internet, the `WAN` network `ip addr link` and `default route` are not set up by the [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service). The `wan.force.service` manually sets up everything with exception for the internet connection. To later connect to internet when the connection is available, run `wpa_supplicant`.
 | [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/x11/xorg.conf.d/00-keyboard.conf) | (xorg?) | Configure input devices.
@@ -164,8 +165,9 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 
 | file  | package | configure |
 | ---- | ------- | -------- |
+| [~/ssh/config](../blob/master/ssh/config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | [SSH](ssh) configuration.
 | [/etc/fstab](../blob/master/fstab) | (base) | Declare the NFS root in the [fstab](fstab).
-| /etc/hostname | (base) | The client hostname.
+| `/etc/hostname` | (base) | The client hostname.
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 
 # general installation upgrade
