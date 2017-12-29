@@ -168,6 +168,9 @@ Assuming network configuration:
     CLIENT 2 NETWORK DEVICE 1 LAN : 192.168.2.102/24
     CLIENT 3 NETWORK DEVICE 1 LAN : 192.168.3.102/24
     CLIENT ...
+### source
+* [Arch Linux wiki, Diskless system](https://wiki.archlinux.org/index.php/Diskless_system)
+* [gentoo linux wiki,  Diskless nodes](https://wiki.gentoo.org/wiki/Diskless_nodes)
 
 ### server
 | file  | package | configure |
