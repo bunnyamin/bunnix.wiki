@@ -4,6 +4,8 @@ Version supported by server and client
 * `rpcinfo -p localhost` -> lists `program`, `vers`, `proto`, `port`, `service`.
 
 Unless otherwise specified, all instances in this text assumes version `4`, `4.1`, `4.2`.
+## source
+* [Mounting the root filesystem via NFS (nfsroot)](https://www.kernel.org/doc/Documentation/filesystems/nfs/nfsroot.txt)
 # client
 Mount remote point `# mount -t nfs4 [SERVER IP]:/[SOURCE PATH] /[TARGET PATH]`.
 ## source
