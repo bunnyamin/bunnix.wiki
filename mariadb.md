@@ -2,8 +2,10 @@
 # administrate
 | command | example
 | ------- | -------
-| install `root` user | `# './bin/mysqladmin' -u root [-h <HOSTNAME>] password 'new-password'`
-
+| install `root` | `# './bin/mysqladmin' -u root [-h <HOSTNAME>] password 'new-password'`
+| user, create, ordinary | `CREATE USER '<USER>'@'<HOST>' [IDENTIFIED BY '<PASSWORD>'];`<br/>`GRANT CREATE, DROP, DELETE, INSERT, SELECT, UPDATE ON * . * TO '<USER>'@'<HOST>';`<br/>`GRANT ALL PRIVILEGES ON * . * TO ''<USER>'@'<HOST>';`<br/>`GRANT SHUTDOWN ON * . * TO ''<USER>'@'<HOST>';`<br/>`FLUSH PRIVILEGES;`<br/>
+| user, rename | `RENAME user '<user>' TO '<USER>'@'<HOST>';`
+| user, delete | `DROP USER '<USER>'@'<HOST>';`
 
 # setup
 ## 1. account
