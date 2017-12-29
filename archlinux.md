@@ -75,11 +75,18 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [xf86-video-intel](https://www.archlinux.org/packages/extra/x86_64/xf86-video-intel/) | X.org Intel i810/i830/i915/945G/G965+ video drivers.
 | [xf86-video-nouveau](https://www.archlinux.org/packages/extra/x86_64/xf86-video-nouveau/) | Open Source 2D acceleration driver for nVidia cards.
 | [xf86-video-vesa](https://www.archlinux.org/packages/extra/x86_64/xf86-video-vesa/) | X.org vesa video driver.
+#### NVIDIA Optimus for Linux
+| package | description
+| ------- | -----------
+| [bumblebee](https://www.archlinux.org/packages/community/x86_64/bumblebee/) | NVIDIA Optimus support for Linux through VirtualGL.
+| `intel-virtual-output` | In the package [xf86-video-intel](https://www.archlinux.org/packages/extra/x86_64/xf86-video-intel/).
+| [mesa-demos](https://www.archlinux.org/packages/extra/x86_64/mesa-demos/) | Mesa demos and tools incl. glxinfo + glxgears.
+| [primus](https://www.archlinux.org/packages/community/x86_64/primus/) | Faster OpenGL offloading for Bumblebee.
 
 ### GUI
 | package | description
 | ------- | -----------
-| [xf86-input-libinput](https://www.archlinux.org/packages/extra/x86_64/xf86-input-libinput/) | Generic input driver for the X.Org server based on libinput. Should obsolete `xf86-input-synaptics`. The `libinput` library requires regular [users](user) to be members of the group "input" in order to allow access to input devices.
+| [xf86-input-libinput](https://www.archlinux.org/packages/extra/x86_64/xf86-input-libinput/) | Generic input driver for the `X.Org` server based on `libinput`. Should obsolete `xf86-input-synaptics`. The `libinput` library requires regular [users](user) to be members of the group "input" in order to allow access to input devices.
 | [xf86-input-synaptics](https://www.archlinux.org/packages/extra/x86_64/xf86-input-synaptics/) | Synaptics driver for notebook touchpads. Not necessary?; see `xf86-input-libinput`.
 | [xorg-xrandr](https://www.archlinux.org/packages/extra/x86_64/xorg-xrandr/) | Primitive command line interface to RandR extension.
 | [xorg-server](https://www.archlinux.org/packages/testing/x86_64/xorg-server/) | Xorg X server.
@@ -132,8 +139,22 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | `/etc/vconsole.conf` | (base) | Add keyboard [keymap](keyboard#load-keymap).
 | [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/x11/xorg.conf.d/00-keyboard.conf) | (xorg) | Configure input devices: [keyboard](keyboard#xorg).
 
+## bumblebee
+Expanded from the [basic configuration](#basic).
+
+`GeForce 650M`
+
+1. Add regular user to bumblebee group `# gpasswd -a <USER> bumblebee`.
+2. Enable bumblebee service `# systemctl enable bumblebeed`.
+3. Reboot, login to xorg server and test bumblebee `$ optirun glxgears -info`.
+
+| file  | package | configure |
+| ---- | ------- | -------- |
+| `/etc/bumblebee/xorg.conf.nvidia` | [bumblebee](https://www.archlinux.org/packages/community/x86_64/bumblebee/) | Configure [bumblebee](bumblebee#troubleshooting) if necessary.
+
 ## [diskless node, workstation](https://en.wikipedia.org/wiki/Diskless_node), [system](https://wiki.archlinux.org/index.php/Diskless_system)
-Configure the [basic configuration](#basic).
+Expanded from the [basic configuration](#basic).
+
 ### server
 | file  | package | configure |
 | ---- | ------- | -------- |
