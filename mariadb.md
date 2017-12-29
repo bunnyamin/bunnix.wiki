@@ -2,7 +2,7 @@
 # administrate
 | command | example
 | ------- | -------
-| install `root` | `# './bin/mysqladmin' -u root [-h <HOSTNAME>] password 'new-password'`
+| install `root` | `# './bin/mysqladmin' -u root [-h <HOSTNAME>] password '<PASSWORD>'`
 | user, create, ordinary | `CREATE USER '<USER>'@'<HOST>' [IDENTIFIED BY '<PASSWORD>'];`<br/>`GRANT CREATE, DROP, DELETE, INSERT, SELECT, UPDATE ON * . * TO '<USER>'@'<HOST>';`<br/>`GRANT ALL PRIVILEGES ON * . * TO ''<USER>'@'<HOST>';`<br/>`GRANT SHUTDOWN ON * . * TO ''<USER>'@'<HOST>';`<br/>`FLUSH PRIVILEGES;`<br/>
 | user, rename | `RENAME user '<user>' TO '<USER>'@'<HOST>';`
 | user, delete | `DROP USER '<USER>'@'<HOST>';`
@@ -41,7 +41,7 @@ If SELinux is enabled additional modifications may be required.
 | ----- | ----- | ----- | ------
 | | `bin/mysql: error while loading shared libraries: libncurses.so.5: cannot open shared object file: No such file or directory` | | Build `libncurses.so.5.` and `ln -s /ncurses/libncurses.so.5 /usr/lib/libncurses.so.5`.
 | | `Cannot open table mysql/(innodb_(index_stats\|table_stats) \| s lave_(master_info\|relay_log_info\|worker_info)` | | Delete all binlogs. **(1)** Shutdown server. **(2)** Delete any and all:<br/>`gtid_slave_pos.frm`<br/>`gtid_slave_pos.ibd`<br/>`innodb_index_stats.frm`<br/>`innodb_index_stats.ibd`<br/>`innodb_table_stats.frm`<br/>`innodb_table_stats.ibd`<br/> **(3)** Start server `mysql_upgrade --defaults-file=mariadb.cnf`. **(4)** Restart server.
-| | `ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)` | | Reset root password. **(1)** Stop mysqld, and restart with `skip grant` `mysqld_safe --defaults-file=~/mariadb.cnf --ledir=<MARIADB DIRECTORY>/bin --skip-grant-tables`. **(2)** Start mariadb, and update `root` password `mysql --defaults-file=~/mariadb.cnf`.<br/>`MariaDB [(none)]> use mysql;`<br/>`MariaDB [mysql]> UPDATE user SET password=PASSWORD('new_password') WHERE User='root';`<br/>`MariaDB [mysql]> FLUSH PRIVILEGES;`<br/>`MariaDB [mysql]> quit;`<br/>**(3)** Stop server running `skip grant`, start it as usual.
+| | `ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)` | | Reset root password. **(1)** Stop mysqld, and restart with `skip grant` `mysqld_safe --defaults-file=~/mariadb.cnf --ledir=<MARIADB DIRECTORY>/bin --skip-grant-tables`. **(2)** Start mariadb, and update `root` password `mysql --defaults-file=~/mariadb.cnf`.<br/>`MariaDB [(none)]> use mysql;`<br/>`MariaDB [mysql]> UPDATE user SET password=PASSWORD('<NEW PASSWORD>') WHERE User='root';`<br/>`MariaDB [mysql]> FLUSH PRIVILEGES;`<br/>`MariaDB [mysql]> quit;`<br/>**(3)** Stop server running `skip grant`, start it as usual.
 | | `ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2 'No such file or directory')` | | 
 | `mysql_install_db` | `# chown: changing ownership of '<DATABASE DIRECTORY>': Operation not permitted`<br/>`Cannot change ownership of the database directories to the 'mysql' user. Check that you have the necessary permissions and try again.` | Executing `mysql_install_db` as ordinary user.
 
