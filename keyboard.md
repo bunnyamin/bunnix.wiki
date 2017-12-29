@@ -13,3 +13,7 @@ Example
 ## Xorg
 Temporarily sets the keyboard layout for the current X session.
 * `setxkbmap [-model xkb_model] [-layout xkb_layout] [-variant xkb_variant] [-option xkb_options]`
+### layout
+`/usr/share/X11/xkb/rules/base.xml/xkbConfigRegistry/layoutList/layout[0-]/configItem/name`
+
+Available layouts: `us`, `af`, `ara`, `al`, `am`, `at`, `au`, `az`, `by`, `be`, `bd`, `in`, `ba`, `br`, `bg`, `dz`, `ma`, `cm`, `mm`, `ca`, `cd`, `cn`, `hr`, `cz`, `dk`, `nl`, `bt`, `ee`, `ir`, `iq`, `fo`, `fi`, `fr`, `gh`, `gn`, `ge`, `de`, `gr`, `hu`, `is`, `il`, `it`, `jp`, `kg`, `kh`, `kz`, `la`, `latam`, `lt`, `lv`, `mao`, `me`, `mk`, `mt`, `mn`, `no`, `pl`, `pt`, `ro`, `ru`, `rs`, `si`, `sk`, `es`, `se`, `ch`, `sy`, `tj`, `lk`, `th`, `tr`, `tw`, `ua`, `gb`, `uz`, `vn`, `kr`, `nec_vndr/jp`, `ie`, `pk`, `mv`, `za`, `epo`, `np`, `ng`, `et`, `sn`, `brai`, `tm`, `ml`, `tz`, `tg`, `ke`, `bw`, `ph`, `md`, `id`, `my`>
