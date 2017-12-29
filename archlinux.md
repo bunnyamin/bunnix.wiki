@@ -155,6 +155,20 @@ Expanded from the [basic configuration](#basic).
 ## [diskless node, workstation](https://en.wikipedia.org/wiki/Diskless_node), [system](https://wiki.archlinux.org/index.php/Diskless_system)
 Expanded from the [basic configuration](#basic).
 
+Assuming network configuration
+
+    SERVER 1 NETWORK DEVICE 1 WAN : 192.168.0.101/24
+    SERVER 1 NETWORK DEVICE 2 LAN : 192.168.1.101/24
+    SERVER 1 NETWORK DEVICE 3 LAN : 192.168.2.101/24
+    SERVER ...
+
+    LOCAL GATEWAY, DNS            : 192.168.0.1
+
+    CLIENT 1 NETWORK DEVICE 1 LAN : 192.168.1.102/24
+    CLIENT 2 NETWORK DEVICE 1 LAN : 192.168.2.102/24
+    CLIENT 3 NETWORK DEVICE 1 LAN : 192.168.3.102/24
+    CLIENT ...
+
 ### server
 | file  | package | configure |
 | ---- | ------- | -------- |
