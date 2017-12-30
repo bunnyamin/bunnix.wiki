@@ -1,7 +1,7 @@
 
 # localectl
 Control the system locale and keyboard layout settings.
-* `localectl set-x11-keymap <ISO 639-1>`
+* `localectl set-x11-keymap <ISO 3166-1 alpha-2 code>`
 
 # timedatectl
 Display current system time.
