@@ -13,7 +13,7 @@
 | command | example | comment
 | ------- | ------- | -------
 | list devices | `scanimage -L` -> ``device `xerox_mfp:tcp 192.168.0.109' is a Samsung C460 Series multi-function peripheral``
-| list device options | `scanimage -A` -> ``All options specific to device `xerox_mfp:tcp 192.168.0.104': ... ``
+| list device options | `scanimage -A` -> ``All options specific to device `xerox_mfp:tcp 192.168.0.109': ... ``
 
 ## `/etc/sane.d/dll.conf`
 Determine `backend` support for hardware model: [SANE: Supported Devices](http://www.sane-project.org/sane-mfgs.html).
