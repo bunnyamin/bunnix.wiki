@@ -31,8 +31,8 @@
 | printer, status | `lpc status`
 | queue, list for all printers | `lpq -a`
 | queue, list for specific printer | `lpq -P <PRINTER NAME>`
-| queue, remove all jobs | `lprm -` (did not work)
-| queue, remove last job | `lprm` (did not work)
+| queue, remove all jobs | `lprm -` | (Did not work.)
+| queue, remove last job | `lprm`  | (Did not work.)
 | queue, remove job | `lprm <JOB NUMBER>`
 
 # troubleshooting
