@@ -123,6 +123,10 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | [Netfilter tables](nftables) userspace tools, for example, ip forwarding and firewall.
 
 # configuration
+
+* [printer](printer)
+* [scanner](scanner)
+
 ## basic
 | file | package | configure |
 | --- | ------- | -------- |
