@@ -1,7 +1,11 @@
 # CUPS (Common Unix Printing System)
-| distribution | package | init system | init
-| ------------ | ------- | ----------- | ----
-| Arch Linux | [cups](https://www.archlinux.org/packages/extra/x86_64/cups/) | systemd | `systemctl start org.cups.cupsd.service`
+| distribution | package
+| ------------ | -------
+| Arch Linux | [cups](https://www.archlinux.org/packages/extra/x86_64/cups/)
+
+| init system | init
+| ----------- | ----
+| systemd | `systemctl start org.cups.cupsd.service`
 
 ## source
 * [CUPS documentation](https://www.cups.org/documentation.html)
