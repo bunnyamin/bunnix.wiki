@@ -7,7 +7,7 @@
 ## source
 * [SANE project](http://www.sane-project.org/)
 * Arch Linux Wiki [SANE](https://wiki.archlinux.org/index.php/SANE)
-* Arch Linux Wiki [SANE/Scanner-specific problems]
+* Arch Linux Wiki [SANE/Scanner-specific problems](https://wiki.archlinux.org/index.php/SANE/Scanner-specific_problems)
 
 # configure scanner
 | command | example | comment
