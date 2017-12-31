@@ -1,8 +1,12 @@
 # SANE (Scanner Access Now Easy)
-| distribution | package | init system | init
-| ------------ | ------- | ----------- | ----
-| Arch Linux | [sane](https://www.archlinux.org/packages/extra/x86_64/sane/) | systemd | `systemctl start saned.socket`
+| distribution | package
+| ------------ | -------
+| Arch Linux | [sane](https://www.archlinux.org/packages/extra/x86_64/sane/)
 | Arch Linux | [xsane-gimp](https://www.archlinux.org/packages/extra/x86_64/xsane-gimp/)
+
+| init system | init
+| ----------- | ----
+| systemd | `systemctl start saned.socket`
 
 ## source
 * [SANE project](http://www.sane-project.org/)
