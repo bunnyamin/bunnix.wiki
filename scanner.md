@@ -1,0 +1,28 @@
+# SANE (Scanner Access Now Easy)
+| distribution | package | init system | init
+| ------------ | ------- | ----------- | ----
+| Arch Linux | [sane](https://www.archlinux.org/packages/extra/x86_64/sane/) | systemd | `systemctl start saned.socket`
+| Arch Linux | [xsane-gimp](https://www.archlinux.org/packages/extra/x86_64/xsane-gimp/)
+
+## source
+* [SANE project](http://www.sane-project.org/)
+* Arch Linux Wiki [SANE](https://wiki.archlinux.org/index.php/SANE)
+* Arch Linux Wiki [SANE/Scanner-specific problems]
+
+# configure scanner
+## `/etc/sane.d/dll.conf`
+Determine `backend` support for hardware model: [SANE: Supported Devices](http://www.sane-project.org/sane-mfgs.html).
+* For example, the `backend` for `CanoScan LiDE 100` is `genesys`.
+* Ensure that the `backend` is present, and not commented out, in `/etc/sane.d/dll.conf`.
+
+If support for scanner over network is required, ensure that the `backend` for `net` is present and not commented out.
+## /etc/sane.d/<backend>.conf
+Add the scanner IP address in the `backend` configuration file.
+
+| device | protocol
+| ------ | --------
+| Canon | `bjnp://<IP>`
+| Epson | `net <IP>`
+| Samsung | `tcp <IP> [PORT]`
+
+
