@@ -132,7 +132,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | --- | ------- | -------- |
 | `/etc/adjtime` | (base) | Adjust the hardware clock from the system clock with the assumption that the hardware clock is in UTC: `# hwclock --systohc --utc`.
 | [/boot/grub/grub.cfg](../blob/master/grub/output.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Generate a [grub configuration file](../blob/master/grub/output.cfg) with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/grub.cfg`.
-| [/etc/default/grub](../blob/master/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`.
+| [/etc/default/grub](../blob/master/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub). If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`. Configure grub.
 | `/etc/fstab` | (base) | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where `-U` to use UUID or `-L` to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab).
 | `/etc/hostname` | (base) | Edit file in a text editor; add `<hostname>`. Alternatively, use [systemd](systemd) `# hostnamectl set-hostname <hostname>`.
 | `/etc/hosts` | (base) | Edit file in a text editor: `127.0.1.1 <hostname>.localdomain <hostname>`.
