@@ -8,7 +8,7 @@
 ## setup
 1. [load keymap for keyboard](keyboard#load-keymap)
 2. verify [boot mode](boot#uefi): BIOS or UEFI
-3. [partition](partition) devices
+3. [partition](storage#partition) devices
 4. [mount](mount) devices
    * The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab).
    * Example of recommended mount order:
