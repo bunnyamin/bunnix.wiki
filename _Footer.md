@@ -1,1 +1,1 @@
-[[back to top](#_top)]
+[[back to top](#start-of-content)]
