@@ -214,7 +214,7 @@ Assuming network configuration:
 | setup | description
 | ----- | -----------
 | image | Install the OS on an image that is mounted on `/srv/os` and shared between clients. Changes are copied on write and are on end of session either discarded or saved at a different location.
-| directory | Install one OS on the server `/srv/client_x` for each served client. One shared OS without copy on write that is written to by multiple clients causes corruption.
+| directory | Install one OS on the server `/srv/client_x` for each served client. A shared OS without CoW (Copy on Write) that is written to by multiple clients causes corruption.
 | virtualized | Install the OS in a virtualized environment, for example, `Qemu`.
 
 | file  | package | configure |
