@@ -99,7 +99,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ### miscellaneous
 | package | description
 | ------- | -----------
-| [arch-install-scripts](https://www.archlinux.org/packages/extra/any/arch-install-scripts/) | Scripts to aid in installing Arch Linux.
+| [arch-install-scripts](https://www.archlinux.org/packages/extra/any/arch-install-scripts/) | Scripts to aid in installing Arch Linux. Required for an Arch Linux from which another Arch Linux is to be installed.
 | [cryptsetup](https://www.archlinux.org/packages/core/x86_64/cryptsetup/) | Userspace setup tool for transparent encryption of block devices using `dm-crypt` ([cryptsetup](cryptsetup)).
 | [parted](https://www.archlinux.org/packages/extra/x86_64/parted/) | A program for creating, destroying, resizing, checking and copying [partitions](partition).
 | [gptfdisk](https://www.archlinux.org/packages/extra/x86_64/gptfdisk/) | A text-mode [partitioning](partition) tool that works on `GUID Partition Table (GPT)` disks.
