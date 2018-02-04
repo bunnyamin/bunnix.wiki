@@ -20,10 +20,15 @@ Default configuration `/etc/mkinitcpio.conf`.
 
 ## [NFS](nfs)
 1. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/install/{net,net_nfs4}`.
-2. -`add_module nfsv3?` +`add_module nfsv4?`
-3. -`add_binary "/usr/lib/initcpio/nfsmount" "/bin/nfsmount"` +`add_binary "/usr/bin/nfsmount" "/bin/mount.nfs4"`
+2. edit `/usr/lib/initcpio/install/net_nfs4`
+   1. -`add_module nfsv3?`
+   2. +`add_module nfsv4?`
+   3. -`add_binary "/usr/lib/initcpio/nfsmount" "/bin/nfsmount"`
+   4. +`add_binary "/usr/bin/nfsmount" "/bin/mount.nfs4"`
 4. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/hooks/{net,net_nfs4}`.
-5. -`nfsmount ${nfs_option:+-o ${nfs_option}} "${nfs_server}:${nfs_path}" "$1"` +`mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}`
+5. edit `/usr/lib/initcpio/hooks/net_nfs4`
+   1. -`nfsmount ${nfs_option:+-o ${nfs_option}} "${nfs_server}:${nfs_path}" "$1"`
+   2. +`mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}`
 
 For debugging purposes, in `/usr/lib/initcpio/hooks/net_nfs4` add the following
 
@@ -41,7 +46,7 @@ For debugging purposes, in `/usr/lib/initcpio/hooks/net_nfs4` add the following
       + sleep 12
     }
 
-source [archlinux efi netboot kernel “ip” does not work?; systemd “Failed to start Switch Root.” -- asked Dec 3 at 2:26 -- user212827](https://unix.stackexchange.com/questions/408477/archlinux-efi-netboot-kernel-ip-does-not-work-systemd-failed-to-start-switc)
+> [archlinux efi netboot kernel “ip” does not work?; systemd “Failed to start Switch Root.” -- asked Dec 3 at 2:26 -- user212827](https://unix.stackexchange.com/questions/408477/archlinux-efi-netboot-kernel-ip-does-not-work-systemd-failed-to-start-switc)
 
 # troubleshooting
 | examine | example
