@@ -220,7 +220,7 @@ Assuming network configuration:
 | file  | package | configure |
 | ---- | ------- | -------- |
 | [~/ssh/config](../blob/master/ssh/config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Configure at least [SSH](ssh) server `IP` and `Port`.
-| /boot/initramfs-linux.nfs.img | Configure [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) and [mkinitcpio nfs](mkinitcpio#nfs), and then rebuild [mkinitcpio](mkinitcpio#build).
+| `/boot/initramfs-linux.nfs.img` | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | Configure [/etc/mkinitcpio.conf](../blob/master/mkinitcpio/netboot.nfs.conf) and [mkinitcpio nfs](mkinitcpio#nfs), and then rebuild [mkinitcpio](mkinitcpio#build).
 | [/etc/fstab](../blob/master/fstab) | (base) | Declare the NFS root in the [fstab](fstab).
 | `/etc/hostname` | (base) | The client hostname.
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
