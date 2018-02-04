@@ -49,8 +49,9 @@ download mirrorlist `curl -o /etc/pacman.d/mirrorlist https://www.archlinux.org/
 
 ## pacstrap
 Assign `-d` to allow installation to a non-mountpoint directory.
+* For example, when installing from on existing Arch Linux installation to a directory to chroot into.
 
-`pacstrap /root <package 1> <package 2> <package 3> ...`
+`pacstrap [-d] /root <package 1> <package 2> <package 3> ...`
 * base package `base`
 * AUR build tools `base-devel`
 * install [packages](#package) necessary for [configuration](#configuration)
