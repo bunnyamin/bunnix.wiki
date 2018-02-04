@@ -56,10 +56,6 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 * AUR build tools `base-devel`
 * install [packages](#package) necessary for [configuration](#configuration)
 
-| error | remedy |
-| ----- | ------ |
-| `[package]: signature from "[developer] <developer>" is unknown trust` | update archlinux certificates `# pacman -Sy archlinux-keyring`
-
 ## package
 ### diskless
 | package | description
@@ -241,3 +237,11 @@ Careful, read all instructions before upgrade:
 * [pacman](https://wiki.archlinux.org/index.php/pacman) -- [Usage](https://wiki.archlinux.org/index.php/pacman#Usage) -- [Upgrading packages](https://wiki.archlinux.org/index.php/pacman#Upgrading_packages) (20171226)
 
 Execute system wide upgrade `# pacman -Syu`.
+
+# troubleshooting
+| event | error | cause | consequence | remedy
+| ----- | ----- | ----- | ----------- | ------
+| `pacman -S <package>` | `[package]: signature from "[developer] <developer>" is unknown trust` | | | update archlinux certificates `# pacman -Sy archlinux-keyring`
+| `checking keys in keyring`<br/>`downloading required keys...` | `error: key "CEB167EFB5722BD6" could not be looked up remotely`<br/>`error: required key missing from keyring`<br/>`error: failed to commit transaction (unexpected error)`<br/>`Errors occurred, no packages were upgraded.` | | | update archlinux certificates `# pacman -Sy archlinux-keyring`
+
+
