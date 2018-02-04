@@ -24,7 +24,7 @@ Default configuration `/etc/mkinitcpio.conf`.
    1. -`add_module nfsv3?`
    2. +`add_module nfsv4?`
    3. -`add_binary "/usr/lib/initcpio/nfsmount" "/bin/nfsmount"`
-   4. +`add_binary "/usr/bin/nfsmount" "/bin/mount.nfs4"`
+   4. +`add_binary "/usr/lib/initcpio/nfsmount" "/bin/mount.nfs4"`
 4. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/hooks/{net,net_nfs4}`.
 5. edit `/usr/lib/initcpio/hooks/net_nfs4`
    1. -`nfsmount ${nfs_option:+-o ${nfs_option}} "${nfs_server}:${nfs_path}" "$1"`
