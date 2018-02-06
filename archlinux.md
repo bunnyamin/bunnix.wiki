@@ -225,6 +225,9 @@ Assuming network configuration:
 | `/etc/hostname` | (base) | The client hostname.
 | [/etc/resolvconf.conf](../blob/master/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 
+## remote desktop
+Setup a [VNC](vnc).
+
 ## Xorg
 Expanded from the [basic configuration](#basic).
 
