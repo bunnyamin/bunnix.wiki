@@ -2,11 +2,6 @@
 * [Arch Linux Wiki](https://wiki.archlinux.org/index.php/TigerVNC#Running_vncserver_to_directly_control_the_local_display)
 
 ## clone, mirror remote X Window System desktop environment
-
-| test | example | comment
-| ------- | ------- | -------
-| Is VNC server port open? | `$ nc -zv <IP> <PORT>`
-
 ### remote (server)
 
 `$ /usr/bin/sh -c '/usr/bin/x0vncserver -display :0 -rfbport=5900 -ZlibLevel=9 -ImprovedHextile -PasswordFile ~/.vnc/passwd &'`
@@ -21,4 +16,5 @@
 ## troubleshooting
 | event | error | cause | consequence | remedy
 | ----- | ----- | ----- | ----------- | ------
+| `vncviewer` | `<IP> 5900 (rfb): No route to host` | The IP or port may be unreachable. | | `$ nc -zv <IP> <PORT>` -> `<IP> 5900 (rfb) open`
 | `vncviewer` | `X Error of failed request: BadMatch` | The remote desktop is running `wayland` as display manager. | `vncviewer`is disconnected. | Change display manager to `Xorg`.
