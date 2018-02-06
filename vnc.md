@@ -2,6 +2,11 @@
 * [Arch Linux Wiki](https://wiki.archlinux.org/index.php/TigerVNC#Running_vncserver_to_directly_control_the_local_display)
 
 ## clone, mirror remote X Window System desktop environment
+
+| test | example | comment
+| ------- | ------- | -------
+| Is VNC server port open? | `$ nc -zv <IP> <PORT>`
+
 ### remote (server)
 
 `$ /usr/bin/sh -c '/usr/bin/x0vncserver -display :0 -rfbport=5900 -ZlibLevel=9 -ImprovedHextile -PasswordFile ~/.vnc/passwd &'`
