@@ -242,6 +242,9 @@ Careful, read all instructions before upgrade:
 
 Execute system wide upgrade `# pacman -Syu`.
 
+## custom mkinitcpio
+If Linux boot depends on a custom `initramfs` image, then manually update the mkinitcpio accordingly before restarting the system after system update.
+
 # troubleshooting
 | event | error | cause | consequence | remedy
 | ----- | ----- | ----- | ----------- | ------
