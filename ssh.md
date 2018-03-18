@@ -1,6 +1,9 @@
 # SSH (Secure SHell)
 # server
 ## configuration
+* [/etc/ssh/sshd_config](../blob/master/ssh/sshd_config)
+### sytemd
+* [/lib/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket)
 
 # client
 ## login
@@ -8,6 +11,7 @@
 * `$ ssh <NAME DEFINED IN ~/.ssh/config>`
 
 ## configuration
+* [/etc/ssh/ssh_config](../blob/master/ssh/config)
 
 # key
 
