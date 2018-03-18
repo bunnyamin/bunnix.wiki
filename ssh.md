@@ -2,7 +2,8 @@
 # server
 ## configuration
 * [/etc/ssh/sshd_config](../blob/master/ssh/sshd_config)
-### sytemd
+### systemd
+* `/lib/systemd/system/sshd.service`
 * [/lib/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket)
 
 # client
