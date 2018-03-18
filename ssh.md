@@ -11,7 +11,7 @@
 * `$ ssh <NAME DEFINED IN ~/.ssh/config>`
 
 ## configuration
-* [/etc/ssh/ssh_config](../blob/master/ssh/config)
+* [~/.ssh/config](../blob/master/ssh/config)
 
 # key
 
