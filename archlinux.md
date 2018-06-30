@@ -246,7 +246,7 @@ Execute system wide upgrade `# pacman -Syu`.
 If Linux boot depends on a custom `initramfs` image, then manually update the mkinitcpio accordingly before restarting the system after system upgrade.
 
 ## ssh
-Observed from upgrade `4.14.15-1-ARCH` to `4.15.9-1-ARCH`, the [/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) is replaced with the default `SSH` configuration, removing any custom configured `ListenStream`. Consequently, any attempt to access the system remotely results in `Connection refused`. Ensure the configuration file is not modified or update it accordingly.
+Observed from upgrade `4.14.15-1-ARCH` to `4.15.9-1-ARCH`, `4.17.2-1-ARCH` the [/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) is replaced with the default `SSH` configuration, removing any custom configured `ListenStream`. Consequently, any attempt to access the system remotely results in `Connection refused`. Ensure the configuration file is not modified or update it accordingly.
 
 # troubleshooting
 | event | error | cause | consequence | remedy
