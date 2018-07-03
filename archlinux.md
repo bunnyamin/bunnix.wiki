@@ -1,5 +1,8 @@
 # general installation
-`4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`, `4.15.9-1-ARCH`
+**confirmed**
+* installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`
+* upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`
+
 ## preparation
 * Decide on an init system: [init](https://wiki.archlinux.org/index.php/Init), [systemd](https://wiki.archlinux.org/index.php/Systemd), [SysVinit](https://wiki.archlinux.org/index.php/SysVinit).
 * Decide on `Instruction Set Architecture`: **i686**, **x86_64**, [Multilib](https://wiki.archlinux.org/index.php/multilib).
