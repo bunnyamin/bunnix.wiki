@@ -13,6 +13,10 @@ Update system time.
 # troubleshooting
 * https://freedesktop.org/wiki/Software/systemd/Debugging/
 
+| error | remedy
+| ----- | ------
+| `[FAILED] Failed to start Network Time Synchronization.` | Update [timedatectl](#timedatectl) system time.
+
 # unit
 * `/etc/system/system/<unit>`
 ## automount
