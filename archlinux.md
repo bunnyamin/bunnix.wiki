@@ -6,7 +6,7 @@
 ## preparation
 * Decide on an init system: [init](https://wiki.archlinux.org/index.php/Init), [systemd](https://wiki.archlinux.org/index.php/Systemd), [SysVinit](https://wiki.archlinux.org/index.php/SysVinit).
 * Decide on `Instruction Set Architecture`: **i686**, **x86_64**, [Multilib](https://wiki.archlinux.org/index.php/multilib).
-* If connection requires login, make sure to note all required credentials.
+* If Internet connection requires login, make sure to note all required credentials.
 
 ## setup
 1. [load keymap for keyboard](keyboard#load-keymap)
