@@ -8,6 +8,12 @@
 | print bitrate data without element (`bit_rate=`) from audio stream, all files in directory | `for i in *.<FILE EXT>; do echo "$i"; ffprobe -v error -show_entries stream=bit_rate -select_streams a -of default=noprint_wrappers=1:nokey=1 "$i"; done;`
 | print bitrate data without element (`bit_rate=`) from audio stream, all files in directory if bitrate above 128Kb |  `for i in *.<FILE EXT>; do br=$(ffprobe -v error -show_entries stream=bit_rate -select_streams a -of default=noprint_wrappers=1:nokey=1 "$i"); if [ "$br" -gt 128000 ]; then echo "$br $i"; fi; done;`
 
+# Crop
+| command | example
+| ------- | -------
+| crop sound, copy stream | `ffmpeg -ss <SECONDS> -to <SECONDS> -i "<INPUT FILE>" -acodec copy <OUTPUT FILE>`
+| crop sound, re-encode stream | `ffmpeg -ss <SECONDS> -to <SECONDS> -i "<INPUT FILE>" -acodec <ENCODING> <OUTPUT FILE>`
+
 # Encode to MP3
 * [FFmpeg MP3 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/MP3)
 * Print expected file output `for i in *.<FILE EXT>; do echo "$(basename "${i/.<FILE EXT>}").mp3"; done;`
