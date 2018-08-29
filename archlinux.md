@@ -35,6 +35,8 @@
 11. before reboot:
     * If the internet connection will be lost after reboot, install all minimum necessary [packages](#package).
     * configure [user](user)
+12. Expand [basic configuration](#basic) as required:
+    * [diskless node, workstation](#diskless-node-workstation-system)
 
 ## pacman
 ### [AUR](https://wiki.archlinux.org/index.php/Arch_User_Repository)
