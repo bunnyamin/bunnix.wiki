@@ -31,7 +31,7 @@
 11. before reboot:
     * If the internet connection will be lost after reboot, install all minimum necessary [packages](#package).
     * configure [user](user)
-12. Expand [basic configuration](#basic) as required:
+12. expand [basic configuration](#basic) as required:
     * [basic](#basic)
     * [bumblebee](#bumblebee)
     * [diskless node, workstation](#diskless-node-workstation-system)
