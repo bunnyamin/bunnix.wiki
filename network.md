@@ -15,9 +15,7 @@
 | list network interfaces (systemd, networkd) | `$ networkctl list`
 | list wireless interfaces | `$ iw dev`
 | MAC address for interface | `$ cat /sys/class/net/eno1/address`
-### name
-Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
-* [/etc/udev/rules.d/10-network.rules](../blob/master/udev/rules.d/10-network.rules)
+
 ## DNS
 * [/etc/resolvconf.conf](../blob/master/resolvconf.conf)
 * systemd-resolved.service
