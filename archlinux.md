@@ -1,5 +1,5 @@
 # general installation
-**confirmed**
+*confirmed*
 * installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`
 * upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`
 
