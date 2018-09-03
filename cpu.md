@@ -1,5 +1,5 @@
 # information
 | command | example | comment
 | ------- | ------- | -------
-| `cat /proc/cpuinfo` | | 
-| `cat /proc/interrupts` | | 
+| CPU | `cat /proc/cpuinfo` |
+| CPU, I/O, interrupts | `cat /proc/interrupts`
