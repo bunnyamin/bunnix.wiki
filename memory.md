@@ -1,7 +1,7 @@
 # information
 | command | example | comment
 | ------- | ------- | -------
-| `/proc/meminfo` | |
+| `cat /proc/meminfo` | |
 
 # IPCS
 | command | example
