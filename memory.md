@@ -1,7 +1,8 @@
 # information
 | command | example | comment
 | ------- | ------- | -------
-| `cat /proc/meminfo` | |
+| memory | `cat /proc/meminfo` |
+| used, available memory | `free -m` |
 
 # IPCS
 | command | example
