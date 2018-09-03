@@ -21,4 +21,4 @@
 | last reboot | `$ last reboot` -> `reboot  system boot  4.17.4-1-ARCH    Sat Sep  1 07:39 - 02:42  (19:03) ...` | The user `reboot` is a pseudo user that logs in each time the system is rebooted.
 | users logged in on system | `$ w` -> <pre>USER  TTY   LOGIN@  IDLE    JCPU   PCPU   WHAT<br/>user  tty1  11:37   10:49m  15:45  0.00s  xinit ~/.xinitrc -- ~/.xserverrc :0 vt1 -keeptty -auth /tmp/serverauth.aA1bcDEFGH</pre>
 | name of user currently logged in | `$ whoami` -> `user`
-| login info about user | `$ pinky user` -> <pre>Login  Name  TTY    Idle   When              Where<br/>user         *tty1  11:06  2018-09-02 11:37 </pre>
+| login info about user | `$ pinky user` -> <pre>Login  Name  TTY    Idle   When              Where<br/>user         *tty1  11:06  2018-09-02 11:37 </pre><br/>`$ who` -> `user  tty1  2018-09-03 18:34`
