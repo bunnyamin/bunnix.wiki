@@ -2,6 +2,11 @@
 * `/dev/nvme0n1` is equal to `/dev/sda`
 * `/dev/nvme0n1p1` is equal to `/dev/sda1`
 
+# information
+| command | example | comment
+| ------- | ------- | -------
+| List block devices | `lsblk -f` | 
+
 # partition
 
 After partition:
