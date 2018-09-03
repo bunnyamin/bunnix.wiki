@@ -1,6 +1,6 @@
 # device
-* `/dev/nvme0n1` is equal to `/dev/sda`
-* `/dev/nvme0n1p1` is equal to `/dev/sda1`
+* `/dev/nvme0n1` corresponds to the format `/dev/sda`
+* `/dev/nvme0n1p1` corresponds to the format `/dev/sda1`
 
 # information
 | command | example | comment
@@ -194,3 +194,8 @@ Calculate the correct alignment using the formula `(optimal_io_size + alignment_
 * Get the current value `$ cat /proc/sys/vm/swappiness`
   * Value 1 Sharply reduce swap inclination.
   * Value 0 Use all available RAM before starting to write to swap.
+
+# test
+| command | example | comment
+| ------- | ------- | -------
+| test for bad blocks on device | `badblocks -s /dev/sdx` | 
