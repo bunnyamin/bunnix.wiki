@@ -7,8 +7,12 @@
 | add user to group | `# gpasswd -a <user> <group>`
 | assign password to root account | `# passwd`
 | assign password to user account | `# passwd <user>`
-| remove user | `# /usr/sbin/userdel <user>`
+| create group | `# groupadd <group>`
+| modify existing user | `# usermod <user>`
+| remove user | `# userdel <user>`
+
 | group | description
+| ----- | -----------
 | `storage` | allow mounting
 | `power` | ...
 | `wheel` | allow user to execute, for example, sudo and su
