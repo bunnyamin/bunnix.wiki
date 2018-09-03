@@ -1,3 +1,8 @@
+# information
+| command | example | comment
+| ------- | ------- | -------
+| `/proc/meminfo` | |
+
 # IPCS
 | command | example
 | ------- | -------
