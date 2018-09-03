@@ -2,7 +2,7 @@
 
 | name
 | ----
-| [Arch Linux](Arch_Linux)
+| [Arch Linux](Arch%20Linux)
 
 # information
 | command | example | comment
