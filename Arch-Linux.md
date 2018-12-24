@@ -272,6 +272,7 @@ Observed from `4.14.15-1-ARCH` upgrade `4.15.9-1-ARCH` to `4.17.2-1-ARCH`. The `
 | event | error | cause | consequence | remedy
 | ----- | ----- | ----- | ----------- | ------
 | `pacman -S <package>` | `[package]: signature from "[developer] <developer>" is unknown trust` | | | update archlinux certificates `# pacman -Sy archlinux-keyring`
+| `pacman -S <package>` | `error: lib__: signature from "Author <author@arhclinux.org>" is unknown truest`<br/>`FIile /var/cache/pacman/pkg/lib__.pkg.tar.xz is corrupted (invalid or corrupted package (PGP signature))` | | | update archlinux certificates `# pacman -Sy archlinux-keyring`
 | `checking keys in keyring`<br/>`downloading required keys...` | `error: key "CEB167EFB5722BD6" could not be looked up remotely`<br/>`error: required key missing from keyring`<br/>`error: failed to commit transaction (unexpected error)`<br/>`Errors occurred, no packages were upgraded.` | | | update archlinux certificates `# pacman -Sy archlinux-keyring`
 
 
