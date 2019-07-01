@@ -1,7 +1,13 @@
 # general installation
 *confirmed*
 * installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`
-* upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`
+* upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`, `5.1.15-arch1-1-ARCH`
+
+## Distribution and version, and other system information
+* `lsb_release -a`
+* `cat /etc/*-release`
+* `hostnamectl`
+* `uname -a`
 
 ## preparation
 * Decide on an init system: [init](https://wiki.archlinux.org/index.php/Init), [systemd](https://wiki.archlinux.org/index.php/Systemd), [SysVinit](https://wiki.archlinux.org/index.php/SysVinit).
