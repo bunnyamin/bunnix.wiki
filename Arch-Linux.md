@@ -1,7 +1,7 @@
 # general installation
 *confirmed*
 * installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`
-* upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`, `5.1.15-arch1-1-ARCH`, `5.2.5-arch1-1-ARCH`, `5.2.9-arch1-1-ARCH`.
+* upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`, `5.1.15-arch1-1-ARCH`, `5.2.5-arch1-1-ARCH`, `5.2.9-arch1-1-ARCH`, `5.3.1-arch1-1-ARCH`.
 
 ## Distribution and version, and other system information
 * `lsb_release -a`
@@ -259,8 +259,7 @@ If Linux boot depends on a custom `initramfs` image, then manually update the mk
 * [nfs.conf](../blob/master/mkinitcpio/netboot.nfs.conf)
 
 ## [ssh](ssh#systemd)
-As of `5.2.9-arch1-1-ARCH` the following is no longer an issue.
-Observed from `4.14.15-1-ARCH` upgrade to `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `5.2.5-arch1-1-ARCH`. The [/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) is replaced with the default `SSH` configuration, removing any custom configured `ListenStream`. Consequently, any attempt to access the system remotely results in `Connection refused`. Ensure the configuration file is not modified or update it accordingly.
+As of `5.2.9-arch1-1-ARCH` the following is no longer an issue. As of `5.3.1-arch1-1-ARCH` the [/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) is deleted; the cause is probably an effect of OpenSSH 8.0p1-3 removing support for socket activation, as described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management). Observed from `4.14.15-1-ARCH` upgrade to `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `5.2.5-arch1-1-ARCH`. The [/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) is replaced with the default `SSH` configuration, removing any custom configured `ListenStream`. Consequently, any attempt to access the system remotely results in `Connection refused`. Ensure the configuration file is not modified or update it accordingly.
 
 ## [timedatectl](systemd#timedatectl)
 Observed from `4.14.15-1-ARCH` upgrade `4.15.9-1-ARCH` to `4.17.2-1-ARCH`. The `System clock synchronized` and `systemd-timesyncd.service active` is set to `no`.
