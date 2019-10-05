@@ -4,7 +4,8 @@
 * [/etc/ssh/sshd_config](../blob/master/ssh/sshd_config)
 ### systemd
 * `/lib/systemd/system/sshd.service`
-* [/lib/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket)
+
+>As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management), OpenSSH 8.0p1-3 has removed support for the [/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) due to it being susceptible to denial of service.
 
 # client
 ## login
