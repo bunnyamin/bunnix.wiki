@@ -1,7 +1,7 @@
 # general installation
 *confirmed*
 * installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`
-* upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`, `5.1.15-arch1-1-ARCH`, `5.2.5-arch1-1-ARCH`, `5.2.9-arch1-1-ARCH`, `5.3.1-arch1-1-ARCH`.
+* upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`, `5.1.15-arch1-1-ARCH`, `5.2.5-arch1-1-ARCH`, `5.2.9-arch1-1-ARCH`, `5.3.1-arch1-1-ARCH`, `5.3.7-arch1-2-ARCH`.
 
 ## Distribution and version, and other system information
 * `lsb_release -a`
