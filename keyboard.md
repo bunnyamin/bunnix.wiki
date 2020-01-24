@@ -17,5 +17,5 @@ Permanently set the keyboard layout
 
 ### layout
 * `ISO 3166-1 alpha-2 code`
-* Available layouts `/usr/share/X11/xkb/rules/base.xml/xkbConfigRegistry/layoutList/layout[0-]/configItem/name`
+* Available layouts `/usr/share/X11/xkb/rules/evdev.xml/xkbConfigRegistry/layoutList/layout[0-]/configItem/name`
   * `us`, `af`, `ara`, `al`, `am`, `at`, `au`, `az`, `by`, `be`, `bd`, `in`, `ba`, `br`, `bg`, `dz`, `ma`, `cm`, `mm`, `ca`, `cd`, `cn`, `hr`, `cz`, `dk`, `nl`, `bt`, `ee`, `ir`, `iq`, `fo`, `fi`, `fr`, `gh`, `gn`, `ge`, `de`, `gr`, `hu`, `is`, `il`, `it`, `jp`, `kg`, `kh`, `kz`, `la`, `latam`, `lt`, `lv`, `mao`, `me`, `mk`, `mt`, `mn`, `no`, `pl`, `pt`, `ro`, `ru`, `rs`, `si`, `sk`, `es`, `se`, `ch`, `sy`, `tj`, `lk`, `th`, `tr`, `tw`, `ua`, `gb`, `uz`, `vn`, `kr`, `nec_vndr/jp`, `ie`, `pk`, `mv`, `za`, `epo`, `np`, `ng`, `et`, `sn`, `brai`, `tm`, `ml`, `tz`, `tg`, `ke`, `bw`, `ph`, `md`, `id`, `my`.
