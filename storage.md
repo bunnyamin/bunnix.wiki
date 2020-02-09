@@ -29,8 +29,8 @@ Make sure mounted devices are unmounted.
 | ext4 label | `e2label /dev/sd_4 <NAME>`
 | swap | `mkswap /dev/<DEVICE>`
 | swap label | `swaplabel -L <NAME> /dev/<DEVICE>`
-| swap "mount" | `swapon`
-| swap "umount" | `swapoff`
+| swap "mount" | `swapon <DEVICE>`
+| swap "umount" | `swapoff -a`
 
 ## multiboot
 | number | start (sector) | end (sector) | size | file system (gdisk / parted) | name | flags (parted) | comment
