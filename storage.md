@@ -97,7 +97,7 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
 ### GNU parted
 
     # As root, start the gdisk prompt.
-    gdisk /dev/<DEVICE>
+    gparted /dev/<DEVICE>
 
     # Use the command "print" to inquire about device information.
     (parted) print
