@@ -10,6 +10,7 @@
 | create group | `# groupadd <group>`
 | modify existing user | `# usermod <user>`
 | remove user | `# userdel <user>`
+| reload user | `su - <user>` | Reload group assignments without having to logout, login. Requires that the user provides their password.
 
 | group | description
 | ----- | -----------
