@@ -97,7 +97,7 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
 ### GNU parted
 
     # As root, start the gdisk prompt.
-    gparted /dev/<DEVICE>
+    parted /dev/<DEVICE>
 
     # Use the command "print" to inquire about device information.
     (parted) print
@@ -173,8 +173,8 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
 | ------- | -------
 | blockdev | `# blockdev --getalignoff /dev/<DEVICE>` -> `0`
 | gdisk | Command (? for help): v -> `No problems found. 2014 free sectors (1007.0 KiB) available in 1 segments, the largest of which is 2014 (1007.0 KiB) in size.`
-| GNU parted | `gdisk /dev/<DEVICE>`, `(parted) align-check minimal 1` -> `1 aligned`
-| GNU parted | `gdisk /dev/<DEVICE>`,`(parted) align-check optimal 1` -> `1 aligned`
+| GNU parted | `parted /dev/<DEVICE>`, `(parted) align-check minimal 1` -> `1 aligned`
+| GNU parted | `parted /dev/<DEVICE>`,`(parted) align-check optimal 1` -> `1 aligned`
 ### calculate
 Retrieve all necessary variables.
 
