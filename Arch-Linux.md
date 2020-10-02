@@ -1,6 +1,8 @@
+Always do a quick comparison to the official Arch Linux [Installation guide](https://wiki.archlinux.org/index.php/installation_guide) before a full new installation. 
+
 # general installation
 *confirmed*
-* installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`
+* installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`, `5.8.12-arch1-1`.
 * upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`, `5.1.15-arch1-1-ARCH`, `5.2.5-arch1-1-ARCH`, `5.2.9-arch1-1-ARCH`, `5.3.1-arch1-1-ARCH`, `5.3.7-arch1-2-ARCH`, `5.4.2-arch1-1`, `5.4.6-arch3-1`, `5.5.6-arch1-1`, `5.6.8-arch1-1`, `5.7.7-arch1-1`, `5.7.11-arch1-1`.
 
 ## Distribution and version, and other system information
@@ -32,9 +34,11 @@
 7. select pacman [mirrorlist](#mirrorlist)
 8. [pacstrap](#pacstrap)
     * install [packages](#package) necessary for [configuration](#configuration)
-9. change root `arch-chroot /mnt`
-10. [configure](#configuration) [basic](#basic) installation
-11. before reboot:
+9. `genstab -U /mnt >> /mnt/etc/fstab`
+    * This could be done after changed root, however see [fstab] for possible problems.
+10. change root `arch-chroot /mnt`
+11. [configure](#configuration) [basic](#basic) installation
+12. before reboot:
     * If the internet connection will be lost after reboot, install all minimum necessary [packages](#package).
     * configure [user](user)
 12. expand [basic configuration](#basic) as needed:
@@ -63,6 +67,8 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 `pacstrap [-d] /root <package 1> <package 2> <package 3> ...`
 * base package `base`
 * AUR build tools `base-devel`
+* The Linux kernel `linux`
+* Firmware files for Linux `linux-firmware`
 * install [packages](#package) necessary for [configuration](#configuration)
 
 ## package
@@ -114,6 +120,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify `UEFI Firmware Boot Manager Variables`.
 | [intel-ucode](https://www.archlinux.org/packages/extra/any/intel-ucode/) | Microcode update files for Intel CPUs.
 | [xterm](https://www.archlinux.org/packages/extra/x86_64/xterm/) | X Terminal Emulator.
+| [nano](https://www.archlinux.org/packages/core/x86_64/nano/) | Pico editor clone with enhancements.
 
 ### network
 | package | description
@@ -121,6 +128,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [core/wpa_supplicant](https://www.archlinux.org/packages/core/x86_64/wpa_supplicant/) | A utility providing key negotiation for `WPA` [wireless networks](network#wireless).
 | [core/iw](https://www.archlinux.org/packages/core/x86_64/iw/) | `nl80211` based `CLI` configuration utility for [wireless devices](network#wireless).
 | [ethtool](https://www.archlinux.org/packages/extra/x86_64/ethtool/) | Utility for controlling [network](network) drivers and hardware.
+| [dhcpcd](https://www.archlinux.org/packages/core/x86_64/dhcpcd/) | RFC2131 compliant DHCP client daemon.
 | [dhclient](https://www.archlinux.org/packages/extra/x86_64/dhclient/) | A standalone `DHCP` client from the `dhcp` package.
 | `netcat` | To verify [ports](network#port); GNU ([gnu-netcat](https://www.archlinux.org/packages/extra/x86_64/gnu-netcat/)) or BSD ([openbsd-netcat](https://www.archlinux.org/packages/community/x86_64/openbsd-netcat/)).
 | [netctl](https://www.archlinux.org/packages/core/any/netctl/) | Profile based systemd [network](network) management ([netctl](netctl)).
@@ -141,7 +149,7 @@ A minimal configuration to expand depending on additional functional requirement
 | file | package | configure |
 | --- | ------- | -------- |
 | `/etc/adjtime` | (base) | Adjust the hardware clock from the system clock with the assumption that the hardware clock is in UTC: `# hwclock --systohc --utc`.
-| [/boot/grub/grub.cfg](../blob/master/grub/output.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Generate a [grub configuration file](../blob/master/grub/output.cfg) with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/grub.cfg`.
+| [/boot/grub/grub.cfg](../blob/master/grub/output.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | After `grub-install`, generate a [grub configuration file](../blob/master/grub/output.cfg) with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/grub.cfg`.
 | [/etc/default/grub](../blob/master/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub). If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`. Configure grub.
 | `/etc/fstab` | (base) | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where `-U` to use UUID or `-L` to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab).
 | `/etc/hostname` | (base) | Edit file in a text editor; add `<hostname>`. Alternatively, use [systemd](systemd) `# hostnamectl set-hostname <hostname>`.
