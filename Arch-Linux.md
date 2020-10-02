@@ -1,4 +1,4 @@
-Always do a quick comparison to the official Arch Linux [Installation guide](https://wiki.archlinux.org/index.php/installation_guide) before a full new installation. 
+Always do a quick comparison to the official Arch Linux [Installation guide](https://wiki.archlinux.org/index.php/installation_guide) before a new complete installation. 
 
 # general installation
 *confirmed*
