@@ -4,10 +4,10 @@ fstab options: SSD1
 
 list all mounted points `cat /proc/mounts`, `findmnt -A`
 
-generate fstab to stdout
+generate fstab to stdout: 
 `genfstab -U <root> | cat`
 
-generate fstab to stdout
+generate fstab: 
 `genfstab -U <root> >> /etc/fstab`
 
 If the genstab is created in the system then strange entries are added, for example,
