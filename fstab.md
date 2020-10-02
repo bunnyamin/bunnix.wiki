@@ -11,12 +11,7 @@ generate fstab:
 `genfstab -U <root> >> /etc/fstab`
 
 If the genstab is created in the system then strange entries are added, for example,
-`
-# resolveconf
-resolve.conf /etc/resolveconf ...
-`
-`
-# tracefs
-tracefs /sys/kernel/tracing  tracefs  rw,nosuid,nodev,noexec 0 0
-`
+`# resolveconf resolve.conf /etc/resolveconf ...`
+
+`# tracefs tracefs /sys/kernel/tracing  tracefs  rw,nosuid,nodev,noexec 0 0`
 
