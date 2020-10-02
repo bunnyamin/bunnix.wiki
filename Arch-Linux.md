@@ -119,6 +119,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [dosfstools](https://www.archlinux.org/packages/core/x86_64/dosfstools/) | `DOS` filesystem utilities, for example, `FAT` support.
 | [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify `UEFI Firmware Boot Manager Variables`.
 | [intel-ucode](https://www.archlinux.org/packages/extra/any/intel-ucode/) | Microcode update files for Intel CPUs.
+| [man-pages](https://www.archlinux.org/packages/core/any/man-pages/) | Linux man pages.
 | [xterm](https://www.archlinux.org/packages/extra/x86_64/xterm/) | X Terminal Emulator.
 | [nano](https://www.archlinux.org/packages/core/x86_64/nano/) | Pico editor clone with enhancements.
 
@@ -280,6 +281,8 @@ Observed from `4.14.15-1-ARCH` upgrade `4.15.9-1-ARCH` to `4.17.2-1-ARCH`. The `
 [Re-adjust the system clock](systemd#timedatectl) `# timedatectl set-ntp true`.
 
 # troubleshooting
+If problems occur at the boot up stage then add the arguments `debug` amd `ignore_loglevel` to the linux parameter in `grub.cfg`.
+
 | event | error | cause | consequence | remedy
 | ----- | ----- | ----- | ----------- | ------
 | `pacman -S <package>` | `[package]: signature from "[developer] <developer>" is unknown trust` | | | update archlinux certificates `# pacman -Sy archlinux-keyring`
