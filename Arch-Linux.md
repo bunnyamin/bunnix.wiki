@@ -35,7 +35,7 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 8. [pacstrap](#pacstrap)
     * install [packages](#package) necessary for [configuration](#configuration)
 9. `genstab -U /mnt >> /mnt/etc/fstab`
-    * This could be done after changed root, however see [fstab] for possible problems.
+    * This could be done after changed root, however see [fstab](fstab) for possible problems.
 10. change root `arch-chroot /mnt`
 11. [configure](#configuration) [basic](#basic) installation
 12. before reboot:
