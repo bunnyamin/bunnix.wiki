@@ -44,6 +44,7 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 12. expand [basic configuration](#basic) as needed:
     * [bumblebee](#bumblebee)
     * [diskless node, workstation](#diskless-node-workstation-system)
+    * [kvm](#kvm)
     * [xorg](#xorg)
 
 ## pacman
