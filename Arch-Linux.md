@@ -18,30 +18,33 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 
 ## setup
 1. [load keymap for keyboard](keyboard#load-keymap)
-2. verify [boot mode](boot#uefi): BIOS or UEFI
+2. Verify [boot mode](boot#uefi): BIOS or UEFI
 3. [partition](storage#partition) devices
 4. [mount](mount) devices
-   * The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab).
+   * The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](../blob/master/etc/fstab).
    * Example of recommended mount order:
       * `# mount /dev/<device> /mnt`
       * `# mount /dev/<device> /mnt/boot`
       * `# swapon /dev/<device>`
       * Mount or activate other devices.
-5. connect to the Internet
+5. Connect to the Internet
    * [wireless](wireless)
-6. adjust system clock
+6. Adjust system clock
    * [timedatectl](systemd#timedatectl)
-7. select pacman [mirrorlist](#mirrorlist)
+7. Select pacman [mirrorlist](#mirrorlist)
 8. [pacstrap](#pacstrap)
-    * install [packages](#package) necessary for [configuration](#configuration)
+    * Install [packages](#package) necessary for [configuration](#configuration)
 9. `genstab -U /mnt >> /mnt/etc/fstab`
     * This could be done after changed root, however see [fstab](fstab) for possible problems.
-10. change root `arch-chroot /mnt`
+10. Change root `arch-chroot /mnt`
 11. [configure](#configuration) [basic](#basic) installation
-12. before reboot:
+12. Before reboot:
     * If the internet connection will be lost after reboot, install all minimum necessary [packages](#package).
     * configure [user](user)
-12. expand [basic configuration](#basic) as needed:
+13. After reboot:
+    * Uncomment [locale](locale) in `locale.gen` and generate [locale.conf](../blob/master/etc/locale.conf).
+    * Add `KEYMAP` in [vconsole.conf ](../blob/master/etc/vconsole.conf).
+14. Expand [basic configuration](#basic) as needed:
     * [bumblebee](#bumblebee)
     * [diskless node, workstation](#diskless-node-workstation-system)
     * [kvm](#kvm)
@@ -82,6 +85,10 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | `ipconfig` and `nfsmount` tools for [NFS](nfs) root support in [mkinitcpio](mkinitcpio). Necessary for [NFS](nfs) client.
 | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Tools for network block devices, allowing you to use remote block devices over `TCP/IP`. Necessary for the server and the client [mkinitcpio hook nbd](mkinitcpio#nbd).
 | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Support programs for [Network File Systems](nfs). Necessary for [NFS](nfs) server and client.
+
+### firmware
+| [intel-ucode](https://www.archlinux.org/packages/extra/any/intel-ucode/) | Microcode update files for Intel CPUs.
+
 ### graphic
 | package | description
 | ------- | -----------
@@ -90,6 +97,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [xf86-video-intel](https://www.archlinux.org/packages/extra/x86_64/xf86-video-intel/) | X.org Intel i810/i830/i915/945G/G965+ video drivers.
 | [xf86-video-nouveau](https://www.archlinux.org/packages/extra/x86_64/xf86-video-nouveau/) | Open Source 2D acceleration driver for nVidia cards.
 | [xf86-video-vesa](https://www.archlinux.org/packages/extra/x86_64/xf86-video-vesa/) | X.org vesa video driver.
+
 #### NVIDIA Optimus for Linux
 | package | description
 | ------- | -----------
@@ -111,34 +119,42 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ### miscellaneous
 | package | description
 | ------- | -----------
-| [arch-install-scripts](https://www.archlinux.org/packages/extra/any/arch-install-scripts/) | Scripts to aid in installing Arch Linux. Required for an Arch Linux from which another Arch Linux is to be installed.
 | [cryptsetup](https://www.archlinux.org/packages/core/x86_64/cryptsetup/) | Userspace setup tool for transparent encryption of block devices using `dm-crypt` ([cryptsetup](cryptsetup)).
-| [parted](https://www.archlinux.org/packages/extra/x86_64/parted/) | A program for creating, destroying, resizing, checking and copying [partitions](partition).
-| [gptfdisk](https://www.archlinux.org/packages/extra/x86_64/gptfdisk/) | A text-mode [partitioning](partition) tool that works on `GUID Partition Table (GPT)` disks.
-| [lvm2](https://www.archlinux.org/packages/core/x86_64/lvm2/) | [Logical Volume Manager 2](lvm) utilities.
-| [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [GNU GRand Unified Bootloader (2)](grub).
-| [dosfstools](https://www.archlinux.org/packages/core/x86_64/dosfstools/) | `DOS` filesystem utilities, for example, `FAT` support.
-| [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify `UEFI Firmware Boot Manager Variables`.
-| [intel-ucode](https://www.archlinux.org/packages/extra/any/intel-ucode/) | Microcode update files for Intel CPUs.
-| [man-pages](https://www.archlinux.org/packages/core/any/man-pages/) | Linux man pages.
-| [xterm](https://www.archlinux.org/packages/extra/x86_64/xterm/) | X Terminal Emulator.
+| [man-db](https://www.archlinux.org/packages/core/x86_64/man-db/) | A utility for reading man pages.
 | [nano](https://www.archlinux.org/packages/core/x86_64/nano/) | Pico editor clone with enhancements.
+| [xterm](https://www.archlinux.org/packages/extra/x86_64/xterm/) | X Terminal Emulator.
 
 ### network
 | package | description
 | ------- | -----------
-| [core/wpa_supplicant](https://www.archlinux.org/packages/core/x86_64/wpa_supplicant/) | A utility providing key negotiation for `WPA` [wireless networks](network#wireless).
+| [arp-scan](https://www.archlinux.org/packages/community/x86_64/arp-scan/) | A tool that uses `ARP` to discover and fingerprint `IP` hosts on the local [network](network).
 | [core/iw](https://www.archlinux.org/packages/core/x86_64/iw/) | `nl80211` based `CLI` configuration utility for [wireless devices](network#wireless).
+| [core/wpa_supplicant](https://www.archlinux.org/packages/core/x86_64/wpa_supplicant/) | A utility providing key negotiation for `WPA` [wireless networks](network#wireless).
 | [ethtool](https://www.archlinux.org/packages/extra/x86_64/ethtool/) | Utility for controlling [network](network) drivers and hardware.
-| [dhcpcd](https://www.archlinux.org/packages/core/x86_64/dhcpcd/) | RFC2131 compliant DHCP client daemon.
 | [dhclient](https://www.archlinux.org/packages/extra/x86_64/dhclient/) | A standalone `DHCP` client from the `dhcp` package.
+| [dhcpcd](https://www.archlinux.org/packages/core/x86_64/dhcpcd/) | RFC2131 compliant DHCP client daemon.
+| [inetutils](https://www.archlinux.org/packages/core/x86_64/inetutils/) | A collection of common network programs, such as `hostname`.
+| [ldns](https://www.archlinux.org/packages/core/x86_64/ldns/) | Fast [DNS](dns) library supporting recent RFCs.
 | `netcat` | To verify [ports](network#port); GNU ([gnu-netcat](https://www.archlinux.org/packages/extra/x86_64/gnu-netcat/)) or BSD ([openbsd-netcat](https://www.archlinux.org/packages/community/x86_64/openbsd-netcat/)).
 | [netctl](https://www.archlinux.org/packages/core/any/netctl/) | Profile based systemd [network](network) management ([netctl](netctl)).
+| [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | [Netfilter tables](nftables) userspace tools, for example, ip forwarding and firewall.
 | [nmap](https://www.archlinux.org/packages/extra/x86_64/nmap/) | Utility for [network](network) discovery and security auditing.
 | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Free version of the [SSH](ssh) connectivity tools.
-| [arp-scan](https://www.archlinux.org/packages/community/x86_64/arp-scan/) | A tool that uses `ARP` to discover and fingerprint `IP` hosts on the local [network](network).
-| [ldns](https://www.archlinux.org/packages/core/x86_64/ldns/) | Fast [DNS](dns) library supporting recent RFCs.
-| [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | [Netfilter tables](nftables) userspace tools, for example, ip forwarding and firewall.
+| [tcpdump](https://www.archlinux.org/packages/extra/x86_64/tcpdump/) | Powerful command-line packet analyzer.
+| [wireshark-cli](https://www.archlinux.org/packages/community/x86_64/wireshark-cli/) | Network traffic and protocol analyzer/sniffer - CLI tools and data files.
+
+### storage
+| [lvm2](https://www.archlinux.org/packages/core/x86_64/lvm2/) | [Logical Volume Manager 2](lvm) utilities.
+| [parted](https://www.archlinux.org/packages/extra/x86_64/parted/) | A program for creating, destroying, resizing, checking and copying [partitions](partition).
+| [gptfdisk](https://www.archlinux.org/packages/extra/x86_64/gptfdisk/) | A text-mode [partitioning](partition) tool that works on `GUID Partition Table (GPT)` disks.
+| [dosfstools](https://www.archlinux.org/packages/core/x86_64/dosfstools/) | `DOS` filesystem utilities, for example, `FAT` support.
+
+### system maintenance
+| [arch-install-scripts](https://www.archlinux.org/packages/extra/any/arch-install-scripts/) | Scripts to aid in installing Arch Linux. Required for an Arch Linux from which another Arch Linux is to be installed.
+| [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify `UEFI Firmware Boot Manager Variables`.
+| [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [GNU GRand Unified Bootloader (2)](grub).
+| [man-pages](https://www.archlinux.org/packages/core/any/man-pages/) | Linux man pages.
+| [sudo](https://www.archlinux.org/packages/core/x86_64/sudo/) | Give certain users the ability to run some commands as root.
 
 # configuration
 
@@ -180,17 +196,33 @@ Expanded from the [basic configuration](#basic). The diskless node, workstation,
 
 Assuming network configuration:
 
-    SERVER 1 NETWORK DEVICE 1 WAN : 192.168.0.101/24
-    SERVER 1 NETWORK DEVICE 2 LAN : 192.168.1.101/24
-    SERVER 1 NETWORK DEVICE 3 LAN : 192.168.2.101/24
+    SERVER 1 NETWORK DEVICE (0) GATEWAY IP : 192.168.0.1
+    SERVER 1 NETWORK DEVICE (0) IP         : 192.168.0.101/24
+    SERVER 1 NETWORK DEVICE (1) IP         : 192.168.1.101/24
+    SERVER 1 NETWORK DEVICE (2) IP         : 192.168.2.101/24
+    SERVER 1 NETWORK DEVICE (3) IP         : 192.168.3.101/24
     SERVER ...
 
-    LOCAL GATEWAY, DNS            : 192.168.0.1
-
-    CLIENT 1 NETWORK DEVICE 1 LAN : 192.168.1.102/24
-    CLIENT 2 NETWORK DEVICE 1 LAN : 192.168.2.102/24
-    CLIENT 3 NETWORK DEVICE 1 LAN : 192.168.3.102/24
+    CLIENT 1 NETWORK DEVICE (1) IP         : 192.168.1.102/24
+    CLIENT 2 NETWORK DEVICE (2) IP         : 192.168.2.102/24
+    CLIENT 3 NETWORK DEVICE (3) IP         : 192.168.3.102/24
     CLIENT ...
+
+1. Recommended packages:
+   * `arch-install-scripts` for installing Arch Linux for the clients.
+   * `tcpdump` for debug network traffic.
+   * `wireshark-cli` for debug network traffic.
+2. Configure network for 2 or more static interfaces:
+   1. Create `<devicename>.static` for each [ethernet device](../blob/master/etc/netctl/lan.static) or [wireless device](../blob/master/etc/netctl/wireless.static), and `netctl enable <devicename>`.
+   2. Create the [netctl.static.service]](../blob/master/etc/systemd/system/netctl.static.service), and `systemctl enable netctl.static.service`.
+   3. Test:
+      * ping the IP addresses.
+4. Configure [/etc/dhcpd.conf](../blob/master/etc/dhcpd.conf):
+   1. This step requires the `MAC` address of each network device. The information could be available in BIOS, UEFI.
+   2. Enable `systemctl enable dhcpd4` (IPv4).
+   3. Test:
+      * Verify that the DHCP server is listening on port `67`, e.g. `netstat -an | grep -w 67`.
+
 ### source
 * [Arch Linux wiki, Diskless system](https://wiki.archlinux.org/index.php/Diskless_system)
 * [gentoo linux wiki,  Diskless nodes](https://wiki.gentoo.org/wiki/Diskless_nodes)
