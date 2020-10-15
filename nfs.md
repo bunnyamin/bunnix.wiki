@@ -4,26 +4,26 @@ Version supported by server and client
 * `rpcinfo -p localhost` -> lists `program`, `vers`, `proto`, `port`, `service`.
 
 Unless otherwise specified, all instances in this text assumes version `4`, `4.1`, `4.2`.
-## source
+## Source
 * [Mounting the root filesystem via NFS (nfsroot)](https://www.kernel.org/doc/Documentation/filesystems/nfs/nfsroot.txt)
-# client
-Mount remote point `# mount -t nfs4 [SERVER IP]:/[SOURCE PATH] /[TARGET PATH]`.
-## source
+
+# Client
+Mount remote point `# mount -t nfs4 <SERVER IP>:/<SOURCE PATH> <TARGET PATH>`.
+
+## Source
 | reference | comment
 | --------- | -------
 | [RFC7530 (Network File System (NFS) Version 4 Protocol, 201503, PROPOSED STANDARD)](https://tools.ietf.org/html/rfc7530) | Updated by [RFC7931](https://tools.ietf.org/html/rfc7931)
 | [RFC5661 (Network File System (NFS) Version 4 Minor Version 1 Protocol, 201001, PROPOSED STANDARD)](https://tools.ietf.org/html/rfc5661) | Updated by [RFC8178](https://tools.ietf.org/html/rfc8178)
 | [RFC7862 (Network File System (NFS) Version 4 Minor Version 2 Protocol, 201001, PROPOSED STANDARD)](https://tools.ietf.org/html/rfc7862) | Updated by [RFC8178](https://tools.ietf.org/html/rfc8178) -- which refers back to [RFC5661](https://tools.ietf.org/html/rfc5661).
 
-# configuration
+# Configuration
 ## [exports](../blob/master/nfs/exports)
 
       # exportfs -v
-      /srv        <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,fsid=0,sec=sys,secure,no_root_squash,no_all_squash)
-      /srv/subdir_1
-                  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
-      /srv/subdir_2
-                  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
+      /srv        <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash,fsid=0)
+      /srv/dir_1  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
+      /srv/dir_2  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
 
       $ showmount -e <IP>
       Export list for <IP>:
@@ -31,26 +31,21 @@ Mount remote point `# mount -t nfs4 [SERVER IP]:/[SOURCE PATH] /[TARGET PATH]`.
       /srv/os_x              <IP/CIDR>
       /srv                   <IP/CIDR>
 
-## [idmapd.conf](../blob/master/nfs/idmapd.conf)
-### enable or disable
+## idmapd
+Configuration file [idmapd.conf](../blob/master/fhs/etc/idmapd.conf).
+
+### Enable or disable
 | role | modprobe.d | kernel parameter | verify
 | ---- | ---------- | ---------------- | ------
-| server | [/etc/modprobe.d/nfsd.conf](../blob/master/nfs/modprobe.d/nfsd.conf) | `nfsd.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfsd/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
-| client | [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) | `nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
-
-Enabling `idmapping` on client may require explicitly declaring the kernel parameter `nfs.nfs4_disable_idmapping=0` because enabling `idmapping` in [/etc/modprobe.d/nfs.conf](../blob/master/nfs/modprobe.d/nfs.conf) may not have any effect.
-> See [answer](https://unix.stackexchange.com/a/410131/212827) to question [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
-
-| enabled | disabled | enabled and Kerberos
-| ------- | -------- | --------------------
-| [FAIL](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd) | [SUCCESS](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd) | NO TEST
+| server | [/etc/modprobe.d/nfsd.conf](../blob/master/fhs/etc/modprobe.d/nfsd.conf) | `options nfsd.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfsd/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
+| client | [/etc/modprobe.d/nfs.conf](../blob/master/fhs/etc/modprobe.d/nfs.conf) | `options nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 
 ## Kerberos
 ## [nfs.conf](../blob/master/nfs/nfs.conf)
-## nfs-common.conf
+## `nfs-common.conf`
 Not necessary.
 
-# troubleshooting
+# Debug
 > [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
 
 | test | example |
@@ -65,13 +60,31 @@ Not necessary.
 
 | error | cause | remedy
 | ----- | ----- | ------
-| `exportfs[1092]: exportfs: Failed to resolve [hostname]` | | Add `hostname` to [/etc/hosts](../blob/master/hosts), for example, `192.168.1.2  localhost.localdomain  hostname`.
-| `Failed to start GSSAPI Proxy Daemon.` | | Define [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf).
+| `exportfs[1092]: exportfs: Failed to resolve [hostname]` | | Add `hostname` to [/etc/hosts](../blob/master/fhs/etc/hosts), for example, `192.168.1.2  localhost.localdomain  hostname`.
+| `Failed to start GSSAPI Proxy Daemon.` | | Define [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf).
 | `mount.nfs: Protocol not supported` | Attempting to mount [NFS exports](#exports) in the path of the `NFS root`, for example, if `export "/srv"` and `export "/srv/x"` then `mount <IP>:/srv/x`. | Mount the relative path `mount <IP>:/x`.
 | `NFS4ERR_BADOWNER (Error Code 10039)` | This error is returned when an owner or owner_group attribute value or the who field of an ACE within an ACL attribute value cannot be translated to a local representation. [RFC7530](https://tools.ietf.org/html/rfc7530), [RFC5661](https://tools.ietf.org/html/rfc5661), [RFC7862](https://tools.ietf.org/html/rfc7862). | 
 | `NFS4ERR_SYMLINK (Error Code 10029)` | The current filehandle designates a symbolic link when the current operation does not allow a symbolic link as the target. [RFC7530](https://tools.ietf.org/html/rfc7530), [RFC5661](https://tools.ietf.org/html/rfc5661), [RFC7862](https://tools.ietf.org/html/rfc7862). | 
 | `NFS4ERR_NOENT (Error Code 2)` | This indicates no such file or directory. The file system object referenced by the name specified does not exist. | The error could be expected. The current filehandle is assumed to refer to a regular directory a named attribute directory. `LOOKUPP` assigns the filehandle for its parent directory to be the current filehandle. If there is no parent directory, an `NFS4ERR_NOENT` error must be returned. Therefore, `NFS4ERR_NOENT` will be returned by the server when the current filehandle is at the root or top of the server's file tree. [RFC7530](https://tools.ietf.org/html/rfc7530), [RFC5661](https://tools.ietf.org/html/rfc5661), [RFC7862](https://tools.ietf.org/html/rfc7862).
-| `rpc.idmapd: Skipping configuration file "/etc/idmapd.conf": No such file or directory.` | | Define [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf).
+| `rpc.idmapd: Skipping configuration file "/etc/idmapd.conf": No such file or directory.` | | Define [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf).
+| `clnt_create: RPC: Program not registered` | | Reboot.
+| `nss_getpwnam: name '0' does not map into domain 'localdomain'` | | Disable [idmapping](#idmapping).
+
+Enable RPC debugging. Recommended to disabled when done.
+
+    rpcdebug -m rpc  -s all   # Set all debug flags for RPC.
+    rpcdebug -m nfsd -s all   # Set all debug flags for NFS Server.
+    rpcdebug -m nfs  -s all   # Set all debug flags for NFS client.
+
+    rpcdebug -m rpc  -c all   # Clear all debug flags for PRC.
+    rpcdebug -m nfsd -c all   # Clear all debug flags for NFS Server.
+    rpcdebug -m nfs  -c all   # Clear all debug flags for NFS client.
+
+Use `journalctl -f` to view log.
+
+Capture and output error:
+* `rpc.mountd -d all -F`
+* `rpc.nfsd -d`
 
 ## `rpc.idmapd -fvvv`
 
@@ -80,6 +93,10 @@ Not necessary.
 | `nss_getpwnam: name '0' does not map into domain` | | 
 | `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | The username is known to the client but not known to the server, or the `idmapd` domain name is set differently on the client than it is on the server. | Ensure that `username` and [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) `Domain = ` are the same on server and client.
 | `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | The username is known to the client but not known to the server, or the `idmapd` domain name is set differently on the client than it is on the server. | [Disable idmapping](#enable-or-disable).
-| `rpc.idmapd: nss_getpwnam: name '0' domain 'localdomain': resulting localname '(null)'` | The DNS is not set or is returning `NULL`, or the [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) `Domain = ` variable is not set. | 
+| `rpc.idmapd: nss_getpwnam: name '0' domain 'localdomain': resulting localname '(null)'` | The DNS is not set or is returning `NULL`, or the [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf) `Domain = ` variable is not set. | 
 | `Server : (group) id "190" -> name "nobody"` | The [idmapping](#idmapdconf) domain is not the same for the server and client. | 
 
+## `tcpdump -i enp0s0 port 2049 -vv`
+| error | cause | remedy
+| ----- | ----- | ------
+| `Err 20 Auth bogus credentials (seal broken)` | | Disable [idmapping](#idmapping).

@@ -243,7 +243,7 @@ Assuming network configuration:
    1. [basic configuration](#basic)
    2. Create a [mkinitcpio for NFS](mkinitcpio#nfs), e.g. [mkinitcpio.netboot.nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf).
       * Build the new image `mkinitcpio -c /etc/mkinitcpio.netboot.nfs.conf -k 5.8.14-arch1-1 -g /boot/initramfs-linux.nfs.img`.
-      * Ensure that the `initramfs` is small, no more than around 50MiB, because if it is too large then the connection to `ATFTP` could be dropped.
+      * Ensure that the `initramfs` is small, no more than around 50MiB, because if it is too large then the connection to `ATFTP` could be dropped with the error `time out opening netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump).
    3. Create a symbolic link from the client `/boot/` to the `/srv/tftp/netboot/` directory. The boot files have to be in the `TFTP` search path.
    4. Configure [Grub](grub)
       * If the client hardware has two or more network devices then it has been obsered that the order in which they are selected could change beteen each boot. Therefore, manually assign the device  to be used, e.g. `:::::eth1:dhcp`.

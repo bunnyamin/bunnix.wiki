@@ -67,5 +67,11 @@ For the return values in the examples, given:
 * `-D` driver name (can be multiple drivers: nl80211,wext)
 * `-i` interface name
 * `-c` configuration file
+
+| error | cause | remedy
+| ----- | ----- | ------
+| `Error: Nexthop has invalid gateway.` | The network interface assigned to be the Gateway has no associated IP. |
+| `Failed to connect to non-global ctrl_ifname: wlp0s0 error: No such file or directory` | | Add `ctrl_interface=/var/run/wpa_supplicant` in the beginning of the [/etc/wpa_supplicant/default.conf](../blob/master/fhs/etc/wpa_supplicant/default.conf).
+
 ### gotcha
 Observed in `Zsh`. If password contains `\x` or `$x` then `wpa_passphrase` will interpret `\x` as escaped and `$x` as a variable and print its value. Escape all special characters, that is, `\\x` and \$x`.
