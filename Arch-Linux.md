@@ -209,19 +209,57 @@ Assuming network configuration:
     CLIENT ...
 
 1. Recommended packages:
-   * `arch-install-scripts` for installing Arch Linux for the clients.
-   * `tcpdump` for debug network traffic.
-   * `wireshark-cli` for debug network traffic.
+   * `arch-install-scripts` to install Arch Linux for the clients.
+   * `tcpdump` to debug network traffic.
+   * `wireshark-cli` to debug network traffic.
 2. Configure network for 2 or more static interfaces:
    1. Create `<devicename>.static` for each [ethernet device](../blob/master/etc/netctl/lan.static) or [wireless device](../blob/master/etc/netctl/wireless.static), and `netctl enable <devicename>`.
    2. Create the [netctl.static.service]](../blob/master/etc/systemd/system/netctl.static.service), and `systemctl enable netctl.static.service`.
    3. Test:
       * ping the IP addresses.
+3. Configure [/etc/conf.d/atftpd](../blob/master/etc/atftpd):
+   1. Enable logging to file. Recommended to disable when the ATFTP server has been proparly configured.
+   2. Test (optional):
+      * Verify connection to server `nc -uvz 192.168.0.101 69`. If the `u` (`UDP`) parameter is not assigned then `nc` assumes `t` (`TCP`), and the respons could be `<HOST.LOCALDOMAIN> <IP> <PORT> (tftp) Connection refused` because ATFTPD uses `UDP`.
+      * Show all the ports on the server (`a`) in numeric values (`n`) and their PID (`p`) whether ther are *listining* or are *connected* `netstat -anp`.
+      * Boot up the client computer, which attempts to download the bootloader. It will fail, and the attempt should be logged in assigned logfiler, e.g. `/var/atftpd.log`.
+   3. Install and configure the bootlader, e.g. [grub netboot](grub#netboot).
+      * Ensure that the owner to the files are "nobody" `chown -R nobody:nobody` with full permission for owner (`7`) and read, write (`5`) for other users `chmod -R 755`.
+   4. Test:
+      * Boot up the client computer, which attempts to download the bootloader. It should succeed and, for Grub, enter "rescue mode", and if necessary to debug, use cmd `set` to list environment variables and their values.
+      * If error `no DNS servers configured.` then probably because the DCHP server is not set up, which is the next step; the error requires that the `next-server <DNS IP>;` has been defined in the subnet netmask block.
 4. Configure [/etc/dhcpd.conf](../blob/master/etc/dhcpd.conf):
-   1. This step requires the `MAC` address of each network device. The information could be available in BIOS, UEFI.
-   2. Enable `systemctl enable dhcpd4` (IPv4).
+   1. This step requires the `MAC` address of each network device. The information could be available in `BIOS` or `UEFI`.
+   2. Enable `systemctl enable dhcpd4` (`IPv4`).
    3. Test:
       * Verify that the DHCP server is listening on port `67`, e.g. `netstat -an | grep -w 67`.
+5. Configure [/etc/nftables.conf](../blob/master/etc/nftables.conf):
+   1. Enable IP forwarding `/etc/sysctl.d/30-ipforward.conf`.
+   2. Ensure port (`2049`) is open for NFS server.
+6. Install and configure the client OS:
+   1. [basic configuration](#basic)
+   2. Create a [mkinitcpio for NFS](mkinitcpio#nfs) and configure [../blob/master/etc/mkinitcpio.netboot.nfs.conf](../blob/master/etc/mkinitcpio.netboot.nfs.conf).
+      * Build the new image `mkinitcpio -c /etc/mkinitcpio.netboot.nfs.conf -k 5.8.14-arch1-1 -g /boot/initramfs-linux.nfs.img`.
+      * Ensure that the `initramfs` is small, no more than around 50MiB, because if it is too large then the connection to `ATFTP` could be dropped.
+   3. Create a symbolic link from the client `/boot/` to the `/srv/tftp/netboot/` directory. The boot files have to be in the `TFTP` search path.
+   4. Configure [Grub](grub)
+      * If the client hardware has two or more network devices then it has been obsered that the order in which they are selected could change beteen each boot. Therefore, manually assign the device  to be used, e.g. `:::::eth1:dhcp`.
+   5. Test:
+      * The bootup should find `vmlinuz-linux` and `initramfs` but fail as the NFS is not set up.
+7. Configure [NFS](nfs):
+   1. Add path to directories to share in [/etc/exportfs](../blob/master/etc/exportfs).
+   2. Disable ID mapping.
+   3. Test:
+      * Verify that the paths are being exported `exportfs`.
+      * Verify open ports `rpcinfo -p`.
+      * Verify that the server port is open `nc -vz <ip> 2049` or `netstat -plntu`.
+      * Verify domain on client and server `nfsidmap -d`, however, not necessary if `idmapping` is disabled.
+      * Boot up another technical environment that has `showmount` and other necessary programs installed, e.g. the installed client or an OS on USB.
+        * Verify that the paths are being exported and are reachable from remote computer `showmount -e <SERVER IP>`.
+        * Verify that the share can be mounted `mount.nfs4 -v <SERVER IP>:/path /mnt`.
+        * Verify that the client has established a connection to the server `netstat | grep :nfs` or `ss -ntp | grep 2049`.
+        * If error `Network is unreachable`, ensure that the network devices are up, NFtables allowes connection to the NFS port, and the *client* IP is assigned in `/etc/exports` and *server* IP is assigned as mount address.
+        * If error `No such file or directory`, ensure that the export paths are correctly requested.
 
 ### source
 * [Arch Linux wiki, Diskless system](https://wiki.archlinux.org/index.php/Diskless_system)
@@ -252,7 +290,7 @@ Assuming network configuration:
 | [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/systemd/system/wan.force.service](../blob/master/systemd/system/wan.force.service) | (systemd) | When the wireless `WAN` cannot connect to the internet, the `WAN` network `ip addr link` and `default route` are not set up by the [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service). The `wan.force.service` manually sets up everything with exception for the internet connection. To later connect to internet when the connection is available, run `wpa_supplicant`.
 | [/etc/udev/rules.d/10-network.rules](../blob/master/udev/rules.d/10-network.rules) | (base) | Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
-| [/srv/tftp/netboot/grub/grub.cfg](../blob/master/grub/netboot.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
+| [/srv/tftp/netboot/grub/default.cfg](../blob/master/srv/tftp/netboot/grub/default.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
 | [/usr/lib/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) | (base) | Align the `ListenStream=` port for the `sshd.service` with the assigned port from [/etc/ssh/sshd_config](../blob/master/ssh/sshd_config).
 
 #### verify configuration
@@ -291,8 +329,8 @@ Expanded from the [basic configuration](#basic).
 Careful, read all instructions before upgrade:
 * [System maintenance](https://wiki.archlinux.org/index.php/System_maintenance) -- [Upgrading the system](https://wiki.archlinux.org/index.php/System_maintenance#Upgrading_the_system) (20171226)
 * [pacman](https://wiki.archlinux.org/index.php/pacman) -- [Usage](https://wiki.archlinux.org/index.php/pacman#Usage) -- [Upgrading packages](https://wiki.archlinux.org/index.php/pacman#Upgrading_packages) (20171226)
-
-Execute system wide upgrade `# pacman -Syu`.
+* Sync packages (`S`), and update package database even if the local database is updated (`yy`) `# pacman -Syy`.
+* Execute system wide upgrade `# pacman -Syu`.
 
 ## custom mkinitcpio
 If Linux boot depends on a custom `initramfs` image, then manually update the mkinitcpio accordingly before restarting the system after system upgrade.
