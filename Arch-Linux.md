@@ -170,8 +170,8 @@ A minimal configuration to expand depending on additional functional requirement
 | file | package | configure
 | ---- | ------- | ---------
 | `/etc/adjtime` | (base) | Adjust the hardware clock from the system clock with the assumption that the hardware clock is in UTC: `# hwclock --systohc --utc`.
-| [/boot/grub/grub.cfg](../blob/master/fhs/boot/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | After `grub-install`, generate a grub configuration file with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/default.cfg`.
-| [/etc/default/grub](../blob/master/fhs/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub). If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`. Configure grub.
+| `/boot/grub/grub.cfg` | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | After `grub-install`, generate a grub configuration file with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/default.cfg`.
+| [/etc/default/grub](../blob/master/fhs/boot/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub). If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`. Configure grub.
 | `/etc/fstab` | (base) | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where `-U` to use UUID or `-L` to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab).
 | `/etc/hostname` | (base) | Edit file in a text editor; add `<hostname>`. Alternatively, use [systemd](systemd) `# hostnamectl set-hostname <hostname>`.
 | `/etc/hosts` | (base) | Edit file in a text editor: `127.0.1.1 <hostname>.localdomain <hostname>`.
@@ -216,11 +216,11 @@ Assuming network configuration:
    * `tcpdump` to debug network traffic.
    * `wireshark-cli` to debug network traffic.
 2. Configure network for 2 or more static interfaces:
-   1. Create `<devicename>.static` for each [ethernet device](../blob/master/fhs/etc/netctl/lan.static) or [wireless device](../blob/master/fhs/etc/netctl/wireless.static), and `netctl enable <devicename>`.
+   1. Create `<devicename>.static` for each [ethernet device](../blob/master/fhs/etc/netctl/ethernet.static) or [wireless device](../blob/master/fhs/etc/netctl/wireless.static), and `netctl enable <devicename>`.
    2. Create the [netctl.static.service]](../blob/master/fhs/etc/systemd/system/netctl.static.service), and `systemctl enable netctl.static.service`.
    3. Test:
       * ping the IP addresses.
-3. Configure [/etc/conf.d/atftpd](../blob/master/fhs/conf.d/atftpd):
+3. Configure [/etc/conf.d/atftpd](../blob/master/fhs/etc/conf.d/atftpd):
    1. Enable logging to file. Recommended to disable when the ATFTP server has been proparly configured.
    2. Test (optional):
       * Verify connection to server `nc -uvz 192.168.0.101 69`. If the `u` (`UDP`) parameter is not assigned then `nc` assumes `t` (`TCP`), and the respons could be `<HOST.LOCALDOMAIN> <IP> <PORT> (tftp) Connection refused` because ATFTPD uses `UDP`.
@@ -271,7 +271,7 @@ Assuming network configuration:
 ### Server
 | file  | package | configure
 | ----- | ------- | ---------
-| [/etc/conf.d/atftpd](../blob/master/fhs/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Provide the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
+| [/etc/conf.d/atftpd](../blob/master/fhs/etc/conf.d/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Provide the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
 | ~~`/etc/conf.d/nfs-common.conf`~~ | | The [nfs-common.conf](nfs#nfs-commonconf) is not necessary.
 | [/etc/dhcpd.conf](../blob/master/fhs/etc/dhcpd.conf) | [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | Enable and start [DHCPD](dhcpd) for IPv4 `systemctl enable dhcpd4` and `systemctl start dhcpd4`.
 | [/etc/exports](../blob/master/fhs/etc/exports) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Declare [NFS exports](nfs#exports) of directories. Enable and start `systemctl enable nfs-server` and `systemctl start nfs-server` includes, amongst other services, `rpc.idmapd` and `rpc-mountd`, or start them specifically `# systemctl start nfs-idmapd nfs-mountd`.
@@ -282,8 +282,8 @@ Assuming network configuration:
 | [/etc/mkinitcpio.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
 | [/etc/modprobe.d/nfs.conf](../blob/master/fhs/etc/modprobe.d/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
 | [/etc/modprobe.d/nfsd.conf](../blob/master/fhs/etc/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
-| [/etc/netctl/ethernet.static](../blob/master/fhs/systemd/netctl/ethernet.static) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Example of a [netctl](netctl) wired `LAN` static connection.
-| [/etc/netctl/wireless.static](../blob/master/fhs/systemd/netctl/wireless.static) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Example of a [netctl](netctl) wireless `WAN` static connection.
+| [/etc/netctl/ethernet.static](../blob/master/fhs/netctl/ethernet.static) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Example of a [netctl](netctl) wired `LAN` static connection.
+| [/etc/netctl/wireless.static](../blob/master/fhs/netctl/wireless.static) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Example of a [netctl](netctl) wireless `WAN` static connection.
 | `/etc/nbd-server/config` | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Not tested. Enable and start `systemctl enable nbd` and `systemctl start nbd`.
 | [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf) | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | In [nftables](nftables), allow [TFTP](tftp), [NFS](nfs), [SSH](ssh), packages from/to `WAN`/`LAN`, and `masquerade` `WAN`.
 | [/etc/nfs.conf](../blob/master/fhs/etc/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfsconf).
@@ -292,7 +292,7 @@ Assuming network configuration:
 | [/root/.ssh/sshd_config](../blob/master/fhs/root/.ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic or `systemctl enable sshd.socket`, which only invokes [SSH](ssh) when a connection is attempted to be established. The `systemctl enable sshd.service` did not start on boot. Configure at least `ListenAddress` and `Port`.
 | [/etc/systemd/system/netctl.static.service](../blob/master/fhs/etc/systemd/system/netctl.static.service) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/udev/rules.d/10-network.rules](../blob/master/fhs/etc/udev/rules.d/10-network.rules) | (base) | Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
-| [/srv/tftp/netboot/grub/default.cfg](../blob/master/fhs/srv/tftp/netboot/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
+| [/srv/tftp/netboot/grub/default.cfg](../blob/master/fhs/srv/tftp/netboot/grub/default.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
 
 #### Verify configuration
 * `systemctl status netctl.static`
@@ -324,7 +324,7 @@ Expanded from the [basic configuration](#basic).
 
 | file | package | configure
 | ---- | ------- | ---------
-| [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/fhs/x11/xorg.conf.d/00-keyboard.conf) | (xorg) | Configure input devices: [keyboard](keyboard#xorg).
+| [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/fhs/etc/x11/xorg.conf.d/00-keyboard.conf) | (xorg) | Configure input devices: [keyboard](keyboard#xorg).
 
 # General installation upgrade
 Careful, read all instructions before upgrade:
