@@ -146,8 +146,8 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | package | description
 | ------- | -----------
 | [lvm2](https://www.archlinux.org/packages/core/x86_64/lvm2/) | [Logical Volume Manager 2](lvm) utilities.
-| [parted](https://www.archlinux.org/packages/extra/x86_64/parted/) | A program for creating, destroying, resizing, checking and copying [partitions](partition).
-| [gptfdisk](https://www.archlinux.org/packages/extra/x86_64/gptfdisk/) | A text-mode [partitioning](partition) tool that works on `GUID Partition Table (GPT)` disks.
+| [parted](https://www.archlinux.org/packages/extra/x86_64/parted/) | A program for creating, destroying, resizing, checking and copying [partitions](storage#partition).
+| [gptfdisk](https://www.archlinux.org/packages/extra/x86_64/gptfdisk/) | A text-mode [partitioning](storage#partition) tool that works on `GUID Partition Table (GPT)` disks.
 | [dosfstools](https://www.archlinux.org/packages/core/x86_64/dosfstools/) | `DOS` filesystem utilities, for example, `FAT` support.
 
 ### System maintenance
@@ -170,8 +170,8 @@ A minimal configuration to expand depending on additional functional requirement
 | file | package | configure
 | ---- | ------- | ---------
 | `/etc/adjtime` | (base) | Adjust the hardware clock from the system clock with the assumption that the hardware clock is in UTC: `# hwclock --systohc --utc`.
-| [/boot/grub/grub.cfg](../blob/master/fhs/boot/grub/default.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | After `grub-install`, generate a [grub configuration file](../blob/master/fhs/grub/output.cfg) with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/grub.cfg`.
-| [/etc/default/grub](../blob/master/fhs/grub/default.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub). If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`. Configure grub.
+| [/boot/grub/grub.cfg](../blob/master/fhs/boot/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | After `grub-install`, generate a grub configuration file with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/default.cfg`.
+| [/etc/default/grub](../blob/master/fhs/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub). If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`. Configure grub.
 | `/etc/fstab` | (base) | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where `-U` to use UUID or `-L` to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab).
 | `/etc/hostname` | (base) | Edit file in a text editor; add `<hostname>`. Alternatively, use [systemd](systemd) `# hostnamectl set-hostname <hostname>`.
 | `/etc/hosts` | (base) | Edit file in a text editor: `127.0.1.1 <hostname>.localdomain <hostname>`.
@@ -220,7 +220,7 @@ Assuming network configuration:
    2. Create the [netctl.static.service]](../blob/master/fhs/etc/systemd/system/netctl.static.service), and `systemctl enable netctl.static.service`.
    3. Test:
       * ping the IP addresses.
-3. Configure [/etc/conf.d/atftpd](../blob/master/fhs/etc/atftpd):
+3. Configure [/etc/conf.d/atftpd](../blob/master/fhs/conf.d/atftpd):
    1. Enable logging to file. Recommended to disable when the ATFTP server has been proparly configured.
    2. Test (optional):
       * Verify connection to server `nc -uvz 192.168.0.101 69`. If the `u` (`UDP`) parameter is not assigned then `nc` assumes `t` (`TCP`), and the respons could be `<HOST.LOCALDOMAIN> <IP> <PORT> (tftp) Connection refused` because ATFTPD uses `UDP`.
@@ -250,7 +250,7 @@ Assuming network configuration:
    5. Test:
       * The bootup should find `vmlinuz-linux` and `initramfs` but fail as the NFS is not set up.
 7. Configure [NFS](nfs):
-   1. Add path to directories to share in [/etc/exportfs](../blob/master/fhs/etc/exportfs).
+   1. Add path to directories to share in [/etc/exportfs](../blob/master/fhs/etc/exports).
    2. Disable ID mapping.
    3. Test:
       * Verify that the paths are being exported `exportfs`.
@@ -273,28 +273,26 @@ Assuming network configuration:
 | ----- | ------- | ---------
 | [/etc/conf.d/atftpd](../blob/master/fhs/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Provide the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
 | ~~`/etc/conf.d/nfs-common.conf`~~ | | The [nfs-common.conf](nfs#nfs-commonconf) is not necessary.
-| [/etc/dhcpd.conf](../blob/master/fhs/dhcpd.conf) | [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | Enable and start [DHCPD](dhcpd) for IPv4 `systemctl enable dhcpd4` and `systemctl start dhcpd4`.
-| [/etc/exports](../blob/master/fhs/nfs/exports) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Declare [NFS exports](nfs#exports) of directories. Enable and start `systemctl enable nfs-server` and `systemctl start nfs-server` includes, amongst other services, `rpc.idmapd` and `rpc-mountd`, or start them specifically `# systemctl start nfs-idmapd nfs-mountd`.
+| [/etc/dhcpd.conf](../blob/master/fhs/etc/dhcpd.conf) | [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | Enable and start [DHCPD](dhcpd) for IPv4 `systemctl enable dhcpd4` and `systemctl start dhcpd4`.
+| [/etc/exports](../blob/master/fhs/etc/exports) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Declare [NFS exports](nfs#exports) of directories. Enable and start `systemctl enable nfs-server` and `systemctl start nfs-server` includes, amongst other services, `rpc.idmapd` and `rpc-mountd`, or start them specifically `# systemctl start nfs-idmapd nfs-mountd`.
 | `/etc/hostname` | (base) | The server hostname.
-| [/etc/hosts](../blob/master/fhs/hosts) | (base) | Associate server and client IP addresses with hostnames and domains for the local [network](network).
-| [/etc/idmapd.conf](../blob/master/fhs/nfs/idmapd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | [Enable or disable idmapping](nfs#enable-or-disable) and configure [idmapd.conf](nfs#idmapdconf). The `idmapd` is started, amongst other services, with `systemctl start nfs-server`. The service can be started specifically with `# systemctl start nfs-idmapd`.
-| [/etc/mkinitcpio.conf](../blob/master/fhs/mkinitcpio/netboot.nbd.conf) | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | If `root` is served over [NBD](nbd) (not tested). 
-| [/etc/mkinitcpio.conf](../blob/master/fhs/mkinitcpio/netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
-| [/etc/modprobe.d/nfs.conf](../blob/master/fhs/nfs/modprobe.d/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
-| [/etc/modprobe.d/nfsd.conf](../blob/master/fhs/nfs/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
-| [/etc/netctl/lan.static](../blob/master/fhs/systemd/netctl/lan.static) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Example of a [netctl](netctl) wired `LAN` static connection.
-| [/etc/netctl/wan.static](../blob/master/fhs/systemd/netctl/wan.static) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Example of a [netctl](netctl) wireless `WAN` static connection.
+| [/etc/hosts](../blob/master/fhs/etc/hosts) | (base) | Associate server and client IP addresses with hostnames and domains for the local [network](network).
+| [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | [Enable or disable idmapping](nfs#enable-or-disable) and configure [idmapd.conf](nfs#idmapdconf). The `idmapd` is started, amongst other services, with `systemctl start nfs-server`. The service can be started specifically with `# systemctl start nfs-idmapd`.
+| `/etc/mkinitcpio.conf` | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | If `root` is served over [NBD](nbd) (not tested).
+| [/etc/mkinitcpio.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
+| [/etc/modprobe.d/nfs.conf](../blob/master/fhs/etc/modprobe.d/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
+| [/etc/modprobe.d/nfsd.conf](../blob/master/fhs/etc/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
+| [/etc/netctl/ethernet.static](../blob/master/fhs/systemd/netctl/ethernet.static) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Example of a [netctl](netctl) wired `LAN` static connection.
+| [/etc/netctl/wireless.static](../blob/master/fhs/systemd/netctl/wireless.static) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Example of a [netctl](netctl) wireless `WAN` static connection.
 | `/etc/nbd-server/config` | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Not tested. Enable and start `systemctl enable nbd` and `systemctl start nbd`.
-| [/etc/nftables.conf](../blob/master/fhs/nftables.conf) | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | In [nftables](nftables), allow [TFTP](tftp), [NFS](nfs), [SSH](ssh), packages from/to `WAN`/`LAN`, and `masquerade` `WAN`.
-| [/etc/nfs.conf](../blob/master/fhs/nfs/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfsconf).
-| [/etc/resolvconf.conf](../blob/master/fhs/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
-| [/etc/nsswitch](../blob/master/fhs/nsswitch.conf) | (base?) | Should not be necessary to configure.
-| [/etc/ssh/sshd_config](../blob/master/fhs/ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic or `systemctl enable sshd.socket`, which only invokes [SSH](ssh) when a connection is attempted to be established. The `systemctl enable sshd.service` did not start on boot. Configure at least `ListenAddress` and `Port`.
-| [/etc/systemd/system/netctl.static.service](../blob/master/fhs/systemd/system/netctl.static.service) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Configure default router and gateway for wired and wireless devices with static IP addresses.
-| [/etc/systemd/system/wan.force.service](../blob/master/fhs/systemd/system/wan.force.service) | (systemd) | When the wireless `WAN` cannot connect to the internet, the `WAN` network `ip addr link` and `default route` are not set up by the [/etc/systemd/system/netctl.static.service](../blob/master/fhs/systemd/system/netctl.static.service). The `wan.force.service` manually sets up everything with exception for the internet connection. To later connect to internet when the connection is available, run `wpa_supplicant`.
-| [/etc/udev/rules.d/10-network.rules](../blob/master/fhs/udev/rules.d/10-network.rules) | (base) | Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
-| [/srv/tftp/netboot/grub/default.cfg](../blob/master/fhs/srv/tftp/netboot/grub/default.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
-| [/usr/lib/systemd/system/sshd.socket](../blob/master/fhs/systemd/system/sshd.socket) | (base) | Align the `ListenStream=` port for the `sshd.service` with the assigned port from [/etc/ssh/sshd_config](../blob/master/fhs/ssh/sshd_config).
+| [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf) | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | In [nftables](nftables), allow [TFTP](tftp), [NFS](nfs), [SSH](ssh), packages from/to `WAN`/`LAN`, and `masquerade` `WAN`.
+| [/etc/nfs.conf](../blob/master/fhs/etc/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfsconf).
+| [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
+| [/etc/nsswitch](../blob/master/fhs/etc/nsswitch.conf) | (base?) | Should not be necessary to configure.
+| [/root/.ssh/sshd_config](../blob/master/fhs/root/.ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic or `systemctl enable sshd.socket`, which only invokes [SSH](ssh) when a connection is attempted to be established. The `systemctl enable sshd.service` did not start on boot. Configure at least `ListenAddress` and `Port`.
+| [/etc/systemd/system/netctl.static.service](../blob/master/fhs/etc/systemd/system/netctl.static.service) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Configure default router and gateway for wired and wireless devices with static IP addresses.
+| [/etc/udev/rules.d/10-network.rules](../blob/master/fhs/etc/udev/rules.d/10-network.rules) | (base) | Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
+| [/srv/tftp/netboot/grub/default.cfg](../blob/master/fhs/srv/tftp/netboot/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
 
 #### Verify configuration
 * `systemctl status netctl.static`
@@ -312,11 +310,11 @@ Assuming network configuration:
 
 | file  | package | configure
 | ----- | ------- | ---------
-| [~/ssh/config](../blob/master/fhs/ssh/config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Configure at least [SSH](ssh) server `IP` and `Port`.
-| `/boot/initramfs-linux.nfs.img` | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | Configure [/etc/mkinitcpio.conf](../blob/master/fhs/mkinitcpio/netboot.nfs.conf) and [mkinitcpio nfs](mkinitcpio#nfs), and then rebuild [mkinitcpio](mkinitcpio#build).
-| [/etc/fstab](../blob/master/fhs/fstab) | (base) | Declare the NFS root in the [fstab](fstab).
+| [~/.ssh/config](../blob/master/fhs/root/.ssh/config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Configure at least [SSH](ssh) server `IP` and `Port`.
+| `/boot/initramfs-linux.nfs.img` | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | Configure [/etc/mkinitcpio.netboot.nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf) as described in [mkinitcpio nfs](mkinitcpio#nfs), and then rebuild [mkinitcpio](mkinitcpio#build).
+| [/etc/fstab](../blob/master/fhs/etc/fstab) | (base) | Declare the NFS root in the [fstab](fstab).
 | `/etc/hostname` | (base) | The client hostname.
-| [/etc/resolvconf.conf](../blob/master/fhs/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
+| [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 
 ## Remote desktop
 Setup a [VNC](vnc).
