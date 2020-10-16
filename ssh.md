@@ -1,21 +1,21 @@
 # SSH (Secure SHell)
-# server
-## configuration
+# Server
+## Configuration
 * [/etc/ssh/sshd_config](../blob/master/fhs/etc/ssh/sshd_config)
-### systemd
+### `systemd`
 * `/lib/systemd/system/sshd.service`
 
 >As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management), OpenSSH 8.0p1-3 has removed support for the [/systemd/system/sshd.socket](../blob/master/fhs/etc/systemd/system/sshd.socket) due to it being susceptible to denial of service.
 
-# client
-## login
-* `$ ssh -F /<PATH TO ssh_config> -i /<PATH TO PUBLIC KEY> -p <PORT> <USER>@<IP, DOMAIN NAME>`
+# Client
+## Login
+* `$ ssh -F /<PATH TO ssh_config> -i /<PATH TO PRIVATE KEY> -p <PORT> <USER>@<IP, DOMAIN NAME>`
 * `$ ssh <NAME DEFINED IN ~/.ssh/config>`
 
-## configuration
+## Configuration
 * [~/.ssh/config](../blob/master/fhs/root/.ssh/config)
 
-# key
+# Key
 
 | command | example | comment
 | ------- | ------- | -------
@@ -24,11 +24,13 @@
 | change password | `$ ssh-keygen -p -f ~/<FILE>`
 | copy key to server | `$ ssh-copy-id -n -i ~/<FILE> -p <PORT> <USER>@<IP, DOMAIN NAME>`
 
-Ensure permission to all keys stored locally
-* `$ chmod 600 <PRIVATE KEY>`
-* `$ chmod 600 <PUBLIC KEY>.pub`
+Ensure permission is read-only to all keys stored locally:
+* `$ chmod 400 <PRIVATE KEY>`
+* `$ chmod 400 <PUBLIC KEY>.pub`
 
-# troubleshooting
+The keys could be read-write, but removed write in order to avoid accicdental writing.
+
+# Debug
 | test | example
 | ---- | -------
 | Is SSH server port open? | `$ nc -zv <IP> <PORT>`
@@ -38,5 +40,5 @@ Ensure permission to all keys stored locally
 | | `mkdir: cannot create directory '.ssh': Permission denied` | The permission to and/or ownership of the directory to the user account or `.ssh` is restricted or does not belong to the user. | 
 | | `sh: .ssh/authorized_keys: Permission denied)` | The permission to and/or ownership of the directory to the user account or `.ssh` is restricted or does not belong to the user. | 
 | [copy key to server](#key) | Permission denied (publickey).` | The server prevents `PasswordAuthentication`, which prevents remote login. If a user is to copy their key to their account then they must be able to log in to their account. | 
-| [login](#login) | `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`<br/>`IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!`<br/>`Someone could be eavesdropping on you right now (man-in-the-middle attack)!`<br/>`It is also possible that a host key has just been changed.`<br/>`The fingerprint for the ED25519 key sent by the remote host is`<br/>`SHA256:Fe2o4o0yXau9dSGVv46iQC23B34Bc01113dcvQq32d0.`<br/>`Please contact your system administrator.`<br/>`Add correct host key in ~/.ssh/known_hosts to get rid of this message.`<br/>`Offending ECDSA key in ~/.ssh/known_hosts:4`<br/>`ED25519 host key for [<SERVER IP>]:<PORT> has changed and you have requested strict checking.`<br/>`Host key verification failed.` | | `# ssh-keygen -R [<SERVER IP>]:<PORT>` -> `# Host [<SERVER IP>]:<PORT> found: line 4`<br/>`~/.ssh/known_hosts updated.`<br/>`Original contents retained as ~/.ssh/known_hosts.old`
-
+| [login](#login) | `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`<br/>`IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!`<br/>`Someone could be eavesdropping on you right now (man-in-the-middle attack)!`<br/>`It is also possible that a host key has just been changed.`<br/>`The fingerprint for the ED25519 key sent by the remote host is`<br/>`SHA256:abcdef0123456789abcdef0123456789abcdef01234.`<br/>`Please contact your system administrator.`<br/>`Add correct host key in ~/.ssh/known_hosts to get rid of this message.`<br/>`Offending ECDSA key in ~/.ssh/known_hosts:4`<br/>`ED25519 host key for [<SERVER IP>]:<PORT> has changed and you have requested strict checking.`<br/>`Host key verification failed.` | | `# ssh-keygen -R [<SERVER IP>]:<PORT>` -> `# Host [<SERVER IP>]:<PORT> found: line 4`<br/>`~/.ssh/known_hosts updated.`<br/>`Original contents retained as ~/.ssh/known_hosts.old`
+| [login](#login) | `Agent admitted failure to sign using the key.<br/>debug1: No more authentication methods to try.</br/>Permission denied (publickey).` | | `ssh -T <~/.ssh/config name, alias>`, and make sure the `IdentityFile` path to the public key is correct.

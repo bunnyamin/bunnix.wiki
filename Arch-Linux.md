@@ -42,7 +42,7 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
     * If the internet connection will be lost after reboot, install all minimum necessary [packages](#package).
     * configure [user](user)
 13. After reboot:
-    * Uncomment [locale](locale) in `locale.gen` and generate [locale.conf](../blob/master/fhs/etc/locale.conf).
+    * Uncomment [locale](locale) in `locale.gen` and generate [locale.conf](../blob/master/fhs/etc/locale.conf). Remember, any additional language later assigned requires to be uncomment in the `locale.gen` and `locale-gen` re-generated.
     * Add `KEYMAP` in [vconsole.conf ](../blob/master/fhs/etc/vconsole.conf).
 14. Expand [basic configuration](#basic) as needed:
     * [bumblebee](#bumblebee)
@@ -52,8 +52,14 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 
 ## Pacman
 ### [AUR](https://wiki.archlinux.org/index.php/Arch_User_Repository)
-* Make package as normal user `$ makepkg -isrc`
-* Install package `# pacman -U <package>.pkg.tar.xz`
+* Make package as normal user `$ makepkg -isrc`.
+* Install package `# pacman -U <package name>.pkg.tar.xz`.
+
+Other useful commands to keep in mind:
+* Remove package, but not its dependencies `pacman -R <package name>`.
+* Remove package, and its dependencies `pacman -Rcns <package name>`.
+* Show unused packages `pacman -Rcns <package name>`.
+* Query the package database (`-Q`) Print installed packages (`-d`) neither required nor optionally required by any currently installed package (`-t`).
 
 ### Mirrorlist
 * mirrorlist directory `/etc/pacman.d/mirrorlist`
@@ -203,6 +209,10 @@ Expanded from the [basic configuration](#basic), [xorg](#xorg).
 ## [diskless node, workstation](https://en.wikipedia.org/wiki/Diskless_node), [system](https://wiki.archlinux.org/index.php/Diskless_system)
 Expanded from the [basic configuration](#basic). The diskless node, workstation, system is a minimal configuration that enables a [client](#client) to boot over the network to a [server](#server) using a `PXE`. The Linux OS root is mounted on the client over the network using `NFS` or `NBD`. Although the OS and all data are stored on the [server](#server), the OS and subsequent programs are executed on the client hardware.
 
+Source:
+* [Arch Linux wiki, Diskless system](https://wiki.archlinux.org/index.php/Diskless_system)
+* [gentoo linux wiki,  Diskless nodes](https://wiki.gentoo.org/wiki/Diskless_nodes)
+
 Assuming network configuration:
 
     SERVER 1 NETWORK DEVICE (0) GATEWAY IP : 192.168.0.1
@@ -217,6 +227,7 @@ Assuming network configuration:
     CLIENT 3 NETWORK DEVICE (3) IP         : 192.168.3.102/24
     CLIENT ...
 
+### NFS
 1. Recommended packages:
    * `arch-install-scripts` to install Arch Linux for the clients.
    * `tcpdump` to debug network traffic.
@@ -249,7 +260,7 @@ Assuming network configuration:
    1. [basic configuration](#basic)
    2. Create a [mkinitcpio for NFS](mkinitcpio#nfs), e.g. [mkinitcpio.netboot.nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf).
       * Build the new image `mkinitcpio -c /etc/mkinitcpio.netboot.nfs.conf -k 5.8.14-arch1-1 -g /boot/initramfs-linux.nfs.img`.
-      * Ensure that the `initramfs` is small, no more than around 50MiB, because if it is too large then the connection to `ATFTP` could be dropped with the error `time out opening netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump).
+      * Ensure that the `initramfs` is small, no more than around 50MiB, because if it is too large then the connection to `ATFTP` could be dropped with `error: timeout reading netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump).
    3. Create a symbolic link from the client `/boot/` to the `/srv/tftp/netboot/` directory. The boot files have to be in the `TFTP` search path.
    4. Configure [Grub](grub)
       * If the client hardware has two or more network devices then it has been obsered that the order in which they are selected could change beteen each boot. Therefore, manually assign the device  to be used, e.g. `:::::eth1:dhcp`.
@@ -270,11 +281,14 @@ Assuming network configuration:
         * If error `Network is unreachable`, ensure that the network devices are up, NFtables allowes connection to the NFS port, and the *client* IP is assigned in `/etc/exports` and *server* IP is assigned as mount address.
         * If error `No such file or directory`, ensure that the export paths are correctly requested.
 
-### Source
-* [Arch Linux wiki, Diskless system](https://wiki.archlinux.org/index.php/Diskless_system)
-* [gentoo linux wiki,  Diskless nodes](https://wiki.gentoo.org/wiki/Diskless_nodes)
+#### Verify configuration
+* `systemctl status netctl.static`
+* `systemctl status atftpd`
+* `systemctl status dhcpd4`
+* `systemctl status nfs-server`
 
-### Server
+### Package summary
+#### Server
 | file  | package | configure
 | ----- | ------- | ---------
 | [/etc/conf.d/atftpd](../blob/master/fhs/etc/conf.d/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Provide the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
@@ -300,14 +314,7 @@ Assuming network configuration:
 | [/etc/udev/rules.d/10-network.rules](../blob/master/fhs/etc/udev/rules.d/10-network.rules) | (base) | Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
 | [/srv/tftp/netboot/grub/default.cfg](../blob/master/fhs/srv/tftp/netboot/grub/default.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
 
-#### Verify configuration
-* `systemctl status netctl.static`
-* `systemctl status atftpd`
-* `systemctl status dhcpd4`
-* `systemctl status nfs-server`
-* `systemctl status nbd`
-
-### Client
+#### Client
 | setup | description
 | ----- | -----------
 | image | Install the OS on an image that is mounted on `/srv/os` and shared between clients. Changes are copied on write and are on end of session either discarded or saved at a different location.

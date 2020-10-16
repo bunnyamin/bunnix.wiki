@@ -74,6 +74,8 @@ Not necessary.
 | `rpc.idmapd: Skipping configuration file "/etc/idmapd.conf": No such file or directory.` | | Define [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf).
 | `clnt_create: RPC: Program not registered` | | Reboot.
 | `nss_getpwnam: name '0' does not map into domain 'localdomain'` | | Disable [idmapping](#idmapping).
+| `name_lookup: nfs4_uid_to_name: for 4294967294 failed: Unknown error -2`<br/>`name_lookup: nfs4_gid_to_name: for 4294967294 failed: Unknown error -2` | | Disable [idmapping](#idmapping).
+| `Failed to mount Huge Page File System.`<br/>`Failed to mount POSIX Message Queue File System.`<br/>`Failed to mount Kernel Debug File System.`<br/>`Failed to mount Kernel Trace File System.`<br/>`Failed to mount Temporary Directory (/tmp).`<br/>`Failed to mount Kernel Configuration File System.`<br/>`Failed to start Remount Root and Kernel Files Systems.`<br/> | | Disable [idmapping](#idmapping).
 
 Enable RPC debugging. Recommended to disabled when done.
 

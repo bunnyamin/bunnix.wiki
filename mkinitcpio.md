@@ -20,7 +20,7 @@ Default configuration `/etc/mkinitcpio.conf`.
 ## [NBD](nbd)
 
 ## [NFS](nfs)
-The resulting `initramfs` should be small, around 50MiB and below. A larger file could result in errors like `time out opening netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump).
+The resulting `initramfs` should be small, around 50MiB and below. A larger file could result in `error: timeout reading netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump).
 
 1. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/install/{net,net_nfs4}`.
 2. Edit `/usr/lib/initcpio/install/net_nfs4`

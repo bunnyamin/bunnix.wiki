@@ -1,4 +1,4 @@
-# account management
+# Account management
 | command | example | comment
 | ------- | ------- | -------
 | add user | `# useradd -m -g users -G wheel <user>`
@@ -19,7 +19,7 @@
 | `power` | ...
 | `wheel` | allow user to execute, for example, sudo and su
 
-# information
+# Information
 | command | example | comment
 | ------- | ------- | -------
 | active user login id and groups | `$ id` -> `uid=1000(user) gid=100(users) groups=100(users),10(wheel),97(input)` | 
@@ -28,3 +28,9 @@
 | users logged in on system | `$ w` -> <pre>USER  TTY   LOGIN@  IDLE    JCPU   PCPU   WHAT<br/>user  tty1  11:37   10:49m  15:45  0.00s  xinit ~/.xinitrc -- ~/.xserverrc :0 vt1 -keeptty -auth /tmp/serverauth.aA1bcDEFGH</pre>
 | name of user currently logged in | `$ whoami` -> `user`
 | login info about user | `$ pinky user` -> <pre>Login  Name  TTY    Idle   When              Where<br/>user         *tty1  11:06  2018-09-02 11:37 </pre><br/>`$ who` -> `user  tty1  2018-09-03 18:34`
+
+# Sudo
+
+| error | cause | consequence | remedy
+| ----- | ----- | ----------- | ------
+| `sudo: can't open /etc/sudoers: Permission denied sudo: no valid sudoers sources found, quitting` | | | Ensure user `root` has permission `755` on root `/`.
