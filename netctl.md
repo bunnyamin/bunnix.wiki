@@ -11,10 +11,10 @@ If two or more `netctl` profiles are attempted to be started for two or more net
 
 source [Arch Linux](https://www.archlinux.org/) [netctl](https://wiki.archlinux.org/index.php/netctl) [Troubleshooting](https://wiki.archlinux.org/index.php/netctl#Troubleshooting) [RTNETLINK answers: File exists (with multiple NICs)](https://wiki.archlinux.org/index.php/netctl#RTNETLINK_answers:_File_exists_.28with_multiple_NICs.29)
 
-The remedy for all errors is to order the activation of all network devices in a new systemd service [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service).
+The remedy for all errors is to order the activation of all network devices in a new systemd service [/etc/systemd/system/netctl.static.service](../blob/master/fhs/etc/systemd/system/netctl.static.service).
 * For each network device `netctl` profile: comment out "Routes" and "Gateway".
 * Ensure that all the `netctl` profiles for the required network devices are "enabled".
-* The example [/etc/systemd/system/netctl.static.service](../blob/master/systemd/system/netctl.static.service) `OnFailure` loads [/etc/systemd/system/wan.force.service](../blob/master/systemd/system/wan.force.service).
+* The example [/etc/systemd/system/netctl.static.service](../blob/master/fhs/etc/systemd/system/netctl.static.service) `OnFailure` loads [/etc/systemd/system/wan.force.service](../blob/master/fhs/etc/systemd/system/wan.force.service).
 
 # troubleshooting
 

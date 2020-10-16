@@ -1,11 +1,11 @@
 # SSH (Secure SHell)
 # server
 ## configuration
-* [/etc/ssh/sshd_config](../blob/master/ssh/sshd_config)
+* [/etc/ssh/sshd_config](../blob/master/fhs/etc/ssh/sshd_config)
 ### systemd
 * `/lib/systemd/system/sshd.service`
 
->As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management), OpenSSH 8.0p1-3 has removed support for the [/systemd/system/sshd.socket](../blob/master/systemd/system/sshd.socket) due to it being susceptible to denial of service.
+>As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management), OpenSSH 8.0p1-3 has removed support for the [/systemd/system/sshd.socket](../blob/master/fhs/etc/systemd/system/sshd.socket) due to it being susceptible to denial of service.
 
 # client
 ## login
@@ -13,7 +13,7 @@
 * `$ ssh <NAME DEFINED IN ~/.ssh/config>`
 
 ## configuration
-* [~/.ssh/config](../blob/master/ssh/config)
+* [~/.ssh/config](../blob/master/fhs/root/.ssh/config)
 
 # key
 

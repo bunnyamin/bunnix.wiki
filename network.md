@@ -17,7 +17,7 @@
 | MAC address for interface | `$ cat /sys/class/net/eno1/address`
 
 ## DNS
-* [/etc/resolvconf.conf](../blob/master/resolvconf.conf)
+* [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf)
 * systemd-resolved.service
 ## gateway
 * [ip](ip)
@@ -34,10 +34,10 @@
 | list ports listing for TCP and UDP | `ss -ltu`
 # troubleshooting
 For the return values in the examples, given:
-* [/etc/hosts](../blob/master/hosts)
-* [/etc/resolveconf.conf](../blob/master/resolveconf.conf)
-* [/etc/netctl/wan.static](../blob/master/systemd/netctl/wan.static)
-* [/etc/netctl/lan.static](../blob/master/systemd/netctl/lan.static)
+* [/etc/hosts](../blob/master/fhs/etc/hosts)
+* [/etc/resolveconf.conf](../blob/master/fhs/etc/resolveconf.conf)
+* [/etc/netctl/wan.static](../blob/master/fhs/etc/systemd/netctl/wan.static)
+* [/etc/netctl/lan.static](../blob/master/fhs/etc/systemd/netctl/lan.static)
 
 | test | example
 | ---- | -------

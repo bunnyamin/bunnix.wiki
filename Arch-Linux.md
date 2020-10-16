@@ -23,10 +23,10 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 4. [mount](mount) devices
    * The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](../blob/master/fhs/etc/fstab).
    * Example of recommended mount order:
-      * `# mount /dev/<device> /mnt`
-      * `# mount /dev/<device> /mnt/boot`
-      * `# swapon /dev/<device>`
-      * Mount or activate other devices.
+     * `# mount /dev/<device> /mnt`
+     * `# mount /dev/<device> /mnt/boot`
+     * `# swapon /dev/<device>`
+     * Mount or activate other devices.
 5. Connect to the Internet
    * [wireless](wireless)
 6. Adjust system clock
@@ -159,6 +159,12 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [man-pages](https://www.archlinux.org/packages/core/any/man-pages/) | Linux man pages.
 | [sudo](https://www.archlinux.org/packages/core/x86_64/sudo/) | Give certain users the ability to run some commands as root.
 
+### Virtualization
+| package | description
+| ------- | -----------
+| [Qemu (headless)](https://www.archlinux.org/packages/extra/x86_64/qemu-headless/) | QEMU without GUI.
+| [Qemu (gui)](https://www.archlinux.org/packages/extra/x86_64/qemu-headless/) | A generic and open source machine emulator and virtualizer.
+
 # Configuration
 
 * [printer](printer)
@@ -171,7 +177,7 @@ A minimal configuration to expand depending on additional functional requirement
 | ---- | ------- | ---------
 | `/etc/adjtime` | (base) | Adjust the hardware clock from the system clock with the assumption that the hardware clock is in UTC: `# hwclock --systohc --utc`.
 | `/boot/grub/grub.cfg` | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | After `grub-install`, generate a grub configuration file with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/default.cfg`.
-| [/etc/default/grub](../blob/master/fhs/boot/grub/default) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub). If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`. Configure grub.
+| [/etc/default/grub](../blob/master/fhs/etc/default/grub) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub). If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`. Configure grub.
 | `/etc/fstab` | (base) | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where `-U` to use UUID or `-L` to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab).
 | `/etc/hostname` | (base) | Edit file in a text editor; add `<hostname>`. Alternatively, use [systemd](systemd) `# hostnamectl set-hostname <hostname>`.
 | `/etc/hosts` | (base) | Edit file in a text editor: `127.0.1.1 <hostname>.localdomain <hostname>`.
@@ -227,7 +233,7 @@ Assuming network configuration:
       * Show all the ports on the server (`a`) in numeric values (`n`) and their PID (`p`) whether ther are *listining* or are *connected* `netstat -anp`.
       * Boot up the client computer, which attempts to download the bootloader. It will fail, and the attempt should be logged in assigned logfiler, e.g. `/var/atftpd.log`.
    3. Install and configure the bootlader, e.g. [grub netboot](grub#netboot).
-      * Ensure that the owner to the files are "nobody" `chown -R nobody:nobody` with full permission for owner (`7`) and read, write (`5`) for other users `chmod -R 755`.
+      * Ensure that the owner to the files are "nobody" `chown -R nobody:nobody` with `rw` permission to owner (`6`) and read (`4`) for other users `chmod -R 755`.
    4. Test:
       * Boot up the client computer, which attempts to download the bootloader. It should succeed and, for Grub, enter "rescue mode", and if necessary to debug, use cmd `set` to list environment variables and their values.
       * If error `no DNS servers configured.` then probably because the DCHP server is not set up, which is the next step; the error requires that the `next-server <DNS IP>;` has been defined in the subnet netmask block.
@@ -289,7 +295,7 @@ Assuming network configuration:
 | [/etc/nfs.conf](../blob/master/fhs/etc/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfsconf).
 | [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 | [/etc/nsswitch](../blob/master/fhs/etc/nsswitch.conf) | (base?) | Should not be necessary to configure.
-| [/root/.ssh/sshd_config](../blob/master/fhs/root/.ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic or `systemctl enable sshd.socket`, which only invokes [SSH](ssh) when a connection is attempted to be established. The `systemctl enable sshd.service` did not start on boot. Configure at least `ListenAddress` and `Port`.
+| [/root/.ssh/sshd_config](../blob/master/fhs/etc/ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic or `systemctl enable sshd.socket`, which only invokes [SSH](ssh) when a connection is attempted to be established. The `systemctl enable sshd.service` did not start on boot. Configure at least `ListenAddress` and `Port`.
 | [/etc/systemd/system/netctl.static.service](../blob/master/fhs/etc/systemd/system/netctl.static.service) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/udev/rules.d/10-network.rules](../blob/master/fhs/etc/udev/rules.d/10-network.rules) | (base) | Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
 | [/srv/tftp/netboot/grub/default.cfg](../blob/master/fhs/srv/tftp/netboot/grub/default.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)

@@ -18,7 +18,7 @@ Mount remote point `# mount -t nfs4 <SERVER IP>:/<SOURCE PATH> <TARGET PATH>`.
 | [RFC7862 (Network File System (NFS) Version 4 Minor Version 2 Protocol, 201001, PROPOSED STANDARD)](https://tools.ietf.org/html/rfc7862) | Updated by [RFC8178](https://tools.ietf.org/html/rfc8178) -- which refers back to [RFC5661](https://tools.ietf.org/html/rfc5661).
 
 # Configuration
-## [exports](../blob/master/nfs/exports)
+## [exports](../blob/master/fhs/etc/exports)
 
       # exportfs -v
       /srv        <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash,fsid=0)
@@ -35,13 +35,18 @@ Mount remote point `# mount -t nfs4 <SERVER IP>:/<SOURCE PATH> <TARGET PATH>`.
 Configuration file [idmapd.conf](../blob/master/fhs/etc/idmapd.conf).
 
 ### Enable or disable
+Disable if running `AUTH_UNIX` (`AUTH_SYS`). Enable if running "complex security". For example, `Kerberos`.
+
+* [Why NFSv4 UID mapping breaks with AUTH_UNIX](http://dfusion.com.au/wiki/tiki-index.php?page=Why+NFSv4+UID+mapping+breaks+with+AUTH_UNIX)
+* [idmapd errors about "localdomain", or chown failing on nfs4 mount, with "invalid argument"](https://www.suse.com/support/kb/doc/?id=000018215)
+
 | role | modprobe.d | kernel parameter | verify
 | ---- | ---------- | ---------------- | ------
 | server | [/etc/modprobe.d/nfsd.conf](../blob/master/fhs/etc/modprobe.d/nfsd.conf) | `options nfsd.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfsd/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 | client | [/etc/modprobe.d/nfs.conf](../blob/master/fhs/etc/modprobe.d/nfs.conf) | `options nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 
 ## Kerberos
-## [nfs.conf](../blob/master/nfs/nfs.conf)
+## [nfs.conf](../blob/master/fhs/etc/nfs.conf)
 ## `nfs-common.conf`
 Not necessary.
 
@@ -91,7 +96,7 @@ Capture and output error:
 | error | cause | remedy
 | ----- | ----- | ------
 | `nss_getpwnam: name '0' does not map into domain` | | 
-| `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | The username is known to the client but not known to the server, or the `idmapd` domain name is set differently on the client than it is on the server. | Ensure that `username` and [/etc/idmapd.conf](../blob/master/nfs/idmapd.conf) `Domain = ` are the same on server and client.
+| `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | The username is known to the client but not known to the server, or the `idmapd` domain name is set differently on the client than it is on the server. | Ensure that `username` and [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf) `Domain = ` are the same on server and client.
 | `nss_getpwnam: name 'root@domain.com' does not map into domain 'localdomain'` | The username is known to the client but not known to the server, or the `idmapd` domain name is set differently on the client than it is on the server. | [Disable idmapping](#enable-or-disable).
 | `rpc.idmapd: nss_getpwnam: name '0' domain 'localdomain': resulting localname '(null)'` | The DNS is not set or is returning `NULL`, or the [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf) `Domain = ` variable is not set. | 
 | `Server : (group) id "190" -> name "nobody"` | The [idmapping](#idmapdconf) domain is not the same for the server and client. | 

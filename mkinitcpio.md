@@ -31,9 +31,9 @@ The resulting `initramfs` should be small, around 50MiB and below. A larger file
 4. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/hooks/{net,net_nfs4}`.
 5. Edit `/usr/lib/initcpio/hooks/net_nfs4`
    1. -`nfsmount ${nfs_option:+-o ${nfs_option}} "${nfs_server}:${nfs_path}" "$1"`
-   2. +`mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}`
-6. Copy `mount.nsf4` to `/usr/lib/initcpio`.
-   * `cp /bin/mount.nsf4 /usr/lib/initcpio/mount.nsf4`
+   2. +`mount.nfs "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}`
+6. Copy `mount.nfs4` to `/usr/lib/initcpio`.
+   * `cp /bin/mount.nfs4 /usr/lib/initcpio/mount.nfs4`
 
 For debugging purposes, in `/usr/lib/initcpio/hooks/net_nfs4` add the following
 
@@ -42,7 +42,7 @@ For debugging purposes, in `/usr/lib/initcpio/hooks/net_nfs4` add the following
         ...
       fi
       + echo ""
-      + echo "(debug) mount.nfs4 ${nfs_server}:${nfs_path} [$1] -v ${nfs_option:+-o ${nfs_option}}"
+      + echo "debug> mount.nfs4 ${nfs_server}:${nfs_path} [$1] -v ${nfs_option:+-o ${nfs_option}}"
       + echo ""
 
       - mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}
