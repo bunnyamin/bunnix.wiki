@@ -8,12 +8,21 @@
 >As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management), OpenSSH 8.0p1-3 has removed support for the [/systemd/system/sshd.socket](../blob/master/fhs/etc/systemd/system/sshd.socket) due to it being susceptible to denial of service.
 
 # Client
+
+* Retrieve the server fingerpring (OpenSSH >= 7.2) `ssh-keyscan -p <PORT> <SERVER> | ssh-keygen -lf -`.
+  * Add the fingerprint to known hosts `~/.ssh/known_hosts`.
+  * If `HashKnownHosts yes` then re-hash the known hosts `ssh-keygen -Hf ~/.ssh/known_hosts`.
+  
+
 ## Login
 * `$ ssh -F /<PATH TO ssh_config> -i /<PATH TO PRIVATE KEY> -p <PORT> <USER>@<IP, DOMAIN NAME>`
 * `$ ssh <NAME DEFINED IN ~/.ssh/config>`
 
 ## Configuration
 * [~/.ssh/config](../blob/master/fhs/root/.ssh/config)
+
+* `HashKnownHosts no`
+* `StrictHostKeyChecking yes`
 
 # Key
 

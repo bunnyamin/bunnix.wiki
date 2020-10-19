@@ -1,13 +1,13 @@
-# device
+# Device
 * `/dev/nvme0n1` corresponds to the format `/dev/sda`
 * `/dev/nvme0n1p1` corresponds to the format `/dev/sda1`
 
-# information
+# Information
 | command | example | comment
 | ------- | ------- | -------
 | List block devices | `lsblk -f` | 
 
-# partition
+# Partition
 
 After partition:
 * Install [GRUB](grub) [EFI](grub#efi) and [MBR](grub#mbr), and [grub-mkconfig](grub#grub-mkconfig).
@@ -17,14 +17,14 @@ After partition:
   * (4) as required by any additional partition.
 * Partition (1) `MBR`/`BIOS` should not be formatted. The partition can therefore not be assigned a label because the file system is unformatted.
 
-## format
+## Format
 Make sure mounted devices are unmounted.
 
 | command | example
 | ------- | -------
 | fat32   | `mkfs.msdos -F 32 /dev/<DEVICE>`
 | fat32 label | `dosfslabel /dev/<DEVICE> <NAME>`
-| destroy filesystem | `wipefs -a /dev/<DEVICE>`
+| destroy filesystem | `wipefs -a /dev/<DEVICE>`, then create a new filesystem over the entire device, and if necesary delete the new filesystem.
 | ext4 | `mkfs.ext4 /dev/<DEVICE>`
 | ext4 label | `e2label /dev/sd_4 <NAME>`
 | swap | `mkswap /dev/<DEVICE>`
@@ -32,7 +32,7 @@ Make sure mounted devices are unmounted.
 | swap "mount" | `swapon <DEVICE>`
 | swap "umount" | `swapoff -a`
 
-## multiboot
+## Multiboot
 | number | start (sector) | end (sector) | size | file system (gdisk / parted) | name | flags (parted) | comment
 | ------ | ----- | --- | ---- | ---------- | ---- | ---- | -------
 | 1. | 2048 | 4095 | 1MiB | EF02 BIOS boot partition / unformatted | bios | bios_grub | The `BIOS` boot partition. Used by [GRUB](grub) to store the boot code. Only switching on the boot flag on the protective `MBR` partition might not be enough.
@@ -40,7 +40,7 @@ Make sure mounted devices are unmounted.
 | 3. | 1052672 | 9441279 | 4GiB | 8200 Linux swap / linux-swap(v1) | swap |
 | 4. | 9441280 | ... | 2GiB | ext4 | data |
 
-### gdisk
+### Gdisk
 For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php/Multiboot_USB_drive#Hybrid_UEFI_GPT_.2B_BIOS_GPT.2FMBR_boot), partitions 1-3 are required as minimum.
 
     # As root, start the gdisk prompt.
@@ -175,27 +175,27 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
 | gdisk | Command (? for help): v -> `No problems found. 2014 free sectors (1007.0 KiB) available in 1 segments, the largest of which is 2014 (1007.0 KiB) in size.`
 | GNU parted | `parted /dev/<DEVICE>`, `(parted) align-check minimal 1` -> `1 aligned`
 | GNU parted | `parted /dev/<DEVICE>`,`(parted) align-check optimal 1` -> `1 aligned`
-### calculate
+### Calculate
 Retrieve all necessary variables.
 
 | query | example
 | ----- | -------
-| `cat /sys/block/sdb/alignment_offset`           | 0
+| `cat /sys/block/sdb/alignment_offset`          | 0
 | `cat /sys/block/sdb/queue/minimum_io_size`     | 512
 | `cat /sys/block/sdb/queue/optimal_io_size`     | 33553920
 | `cat /sys/block/sdb/queue/physical_block_size` | 512
 
 Calculate the correct alignment using the formula `(optimal_io_size + alignment_offset) / physical_block_size)`. Given the query example `(33553920 + 0) / 512 = 65535`. The alignment should start at 32MiB or 65535s where the "s" denotes "sector" to be used as units. See however [storage device alignment — calculate the alignment of subsequent partitions of an optimal aligned 32MiB asked Nov 2 at 14:34 by user212827](https://superuser.com/questions/1264856/storage-device-alignment-calculate-the-alignment-of-subsequent-partitions-of).
 
-# swap
-## configuration
+# Wwap
+## Configuration
 ### Swappiness
 * https://www.kernel.org/doc/Documentation/sysctl/vm.txt
 * Get the current value `$ cat /proc/sys/vm/swappiness`
   * Value 1 Sharply reduce swap inclination.
   * Value 0 Use all available RAM before starting to write to swap.
 
-# test
+# Test
 | command | example | comment
 | ------- | ------- | -------
 | test for bad blocks on device | `badblocks -s /dev/sdx` | 

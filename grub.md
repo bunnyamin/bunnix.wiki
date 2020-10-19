@@ -69,6 +69,7 @@ Available modules are found in the GRUB [installed](#install) subfolder `i386-pc
 | error | cause | remedy
 | ----- | ----- | ------
 | `Failed to connect to lvmetad [file, directory, socket]` | The error message alerts the user that the LVM cache will not be used and a new scan will be performed. This should not affect `grub-mkconfig`. Problem occurs due to running `grub-mkconfig` in `chroot`. | The warning could be silenced by setting `use_lvmetad=1` to `use_lvmetad=0` in `/etc/lvm/lvm.conf`.
+| `error: no suitable video mode found`<br/>`Booting in blind mode` | | `insmod efi_gop`<br/>`insmod font`
 
 # prompt
 ## boot

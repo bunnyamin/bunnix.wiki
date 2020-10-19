@@ -1,4 +1,4 @@
-# configuration
+# Configuration
 ## ARP
 * [ip](ip#arp)
 
@@ -6,7 +6,10 @@
 | ------- | -------
 | send request | `$ arping -I enp4s0 -c 3 192.168.1.1`
 | find duplicate IP | `$ arping -D -I <NETWORK DEVICE> -c 3 192.168.2.1`
-## device
+| ip neighbor | `$ ip n`
+
+
+## Device
 | command | example 
 | ------- | -------
 | list USB devices (verbose) | `$ lsusb -v`
@@ -19,20 +22,24 @@
 ## DNS
 * [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf)
 * systemd-resolved.service
-## gateway
+
+## Gateway
 * [ip](ip)
 * [netctl](netctl)
+
 ## IP
 * [ip](ip)
 * [netctl](netctl)
-### subnet
+
+### Subnet
 > The addresses 192.168.1.2 and 192.168.2.1 cannot talk to each other if ... [the] subnet [is] 255.255.255.0. ... . ... [declare] the subnet mask to 255.255.0.0 or change the IP address of the 192.168.2.1 machine to 192.168.1.1 ... . ... Ethernet devices made in the last 10 or so years support auto MDI-X which eliminates the need for a crossover cable. [Answer by Bert May 31 '14 at 16:30](https://askubuntu.com/a/474962) to question [How to connect two ubuntu computers with ethernet cable](https://askubuntu.com/questions/474939/how-to-connect-two-ubuntu-computers-with-ethernet-cable/474962#474962).
 
-## port
+## Port
 | command | example
 | ------- | -------
 | list ports listing for TCP and UDP | `ss -ltu`
-# troubleshooting
+
+# Debug
 For the return values in the examples, given:
 * [/etc/hosts](../blob/master/fhs/etc/hosts)
 * [/etc/resolveconf.conf](../blob/master/fhs/etc/resolveconf.conf)
@@ -52,7 +59,7 @@ For the return values in the examples, given:
 | ----- | ----- | ------
 |  `Code 1 "Unspecific Reason" "We don’t know what’s wrong"`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: authenticate with <MAC ADDRESS>`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: send auth to <MAC ADDRESS> (try 1/3)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: authenticated`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: associate with <MAC ADDRESS> (try 1/3)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: RX AssocResp from <MAC ADDRESS> (capab=0x431 status=0 aid=4)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: associated`<br/>`Nov 29 01:16:38 <hostname> kernel: <WIRELESS DEVICE>: Limiting TX power to 20 (20 - 0) dBm as advertised by <MAC ADDRESS>`<br/>`Nov 29 01:16:38 <hostname> kernel: <WIRELESS DEVICE>: deauthenticating from <MAC ADDRESS> by local choice (Reason: 1=UNSPECIFIED)`<br/> | unknown | [pinging?](https://forums.gentoo.org/viewtopic-p-7192006.html#7192006) Cannot confirm whether the connection worked or the ping caused the connection to work. The `ip addr` did not show an assigned IPv4 address for <WIRELESS DEVICE>, however, an attempt to test the connection with `ping -c 3 8.8.8.8` resulted in success.
 
-# wireless
+# Wireless
 * `iw` [Linux Wireless](https://wireless.wiki.kernel.org/en/users/documentation/iw)
 
 | command | example 
@@ -60,7 +67,7 @@ For the return values in the examples, given:
 | scan internet Access Points | `# iw dev <DEVICE> scan \| less`
 | link status | `$ iw dev <DEVICE> link`
 
-## wpa_supplicant
+## `wpa_supplicant`
 
 `wpa_supplicant -B -D nl80211,wext -i <device> -c <(wpa_passphrase "SSID" "key")`
 * `-B` run daemon in the background
@@ -73,5 +80,5 @@ For the return values in the examples, given:
 | `Error: Nexthop has invalid gateway.` | The network interface assigned to be the Gateway has no associated IP. |
 | `Failed to connect to non-global ctrl_ifname: wlp0s0 error: No such file or directory` | | Add `ctrl_interface=/var/run/wpa_supplicant` in the beginning of the [/etc/wpa_supplicant/default.conf](../blob/master/fhs/etc/wpa_supplicant/default.conf).
 
-### gotcha
+### Gotcha
 Observed in `Zsh`. If password contains `\x` or `$x` then `wpa_passphrase` will interpret `\x` as escaped and `$x` as a variable and print its value. Escape all special characters, that is, `\\x` and \$x`.
