@@ -45,9 +45,9 @@
 # Debug
 For the return values in the examples, given:
 * [/etc/hosts](../blob/master/fhs/etc/hosts)
-* [/etc/resolveconf.conf](../blob/master/fhs/etc/resolveconf.conf)
-* [/etc/netctl/wan.static](../blob/master/fhs/etc/systemd/netctl/wan.static)
-* [/etc/netctl/lan.static](../blob/master/fhs/etc/systemd/netctl/lan.static)
+* [/etc/resolveconf.conf](../blob/master/fhs/etc/resolvconf.conf)
+* [/etc/netctl/wireless.static](../blob/master/fhs/etc/systemd/netctl/wireless.static)
+* [/etc/netctl/ethernet.static](../blob/master/fhs/etc/systemd/netctl/ethernet.static)
 
 | test | example
 | ---- | -------

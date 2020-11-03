@@ -5,12 +5,12 @@
 ### Remote (server)
 
 Set up a VNC server that can only be connected to locally. Remote connection only possible through "tunneling" via SSH.
-* Start the server, await connection only from localhost `$ x0vncserver -display :0 -rfbport=5900 -ZlibLevel=9 -ImprovedHextile -localhost'`.
+* Start the server, await connection only from localhost `$ x0vncserver -display :0 -rfbport=5901 -ZlibLevel=9 -ImprovedHextile -localhost`.
 * The `x0vncserver` requires a running X Window System session, therefore, start `x0vncserver` after the user is logged in.
 
 #### SHH
 * Configure the [SSH] server, and start it as as service.
-* Connect to the remote server `ssh -vvx -p <PORT>49999 -i ~/.ssh/prv/user@localhost.localdomain user@192.168.1.101 -L <PORT>49999:localhost:<VNC PORT>5901
+* Connect to the remote server `ssh -vvx -p <SSH PORT>49999 -i ~/.ssh/prv/user@localhost.localdomain user@192.168.1.101 -L <SSH PORT>49999:localhost:<VNC PORT>5901`.
 
 #### Wayland
 * For Gnome desktop install `gnome-remote-desktop`.
@@ -26,7 +26,7 @@ Set up a VNC server that can only be connected to locally. Remote connection onl
 * Enable it `systemctl --user enable x0vncserver`.
 
 ### Local (client)
-* Connect to remote desktop `$ vncviewer -SecurityTypes None -AcceptClipboard -SetPrimary -SendClipboard -SendPrimary -FullColor -PreferredEncoding Tight -QualityLevel 9 -CompressLevel 9 -DotWhenNoCursor localhost::<PORT>`.
+* Connect to remote desktop `$ vncviewer -SecurityTypes None -AcceptClipboard -SetPrimary -SendClipboard -SendPrimary -FullColor -PreferredEncoding Tight -QualityLevel 9 -CompressLevel 9 -DotWhenNoCursor localhost::<PORT>5901`.
 
 #### SHH
 * Connect to the server `ssh <SERVER IP>192.168.1.102 -L <SSH PORT>:localhost:<VNC PORT>`.

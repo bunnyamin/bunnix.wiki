@@ -15,7 +15,7 @@ After partition:
   * (2) as `FAT32` with label "ESP" in uppercase because lowercase labels might not work properly with `DOS` or `Windows`,
   * (3) as `swap` with label of preference,
   * (4) as required by any additional partition.
-* Partition (1) `MBR`/`BIOS` should not be formatted. The partition can therefore not be assigned a label because the file system is unformatted.
+* Partition (1) `MBR`, `BIOS` should not be formatted. The partition can therefore not be assigned a label because the file system is unformatted.
 
 ## Format
 Make sure mounted devices are unmounted.

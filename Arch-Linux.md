@@ -63,8 +63,8 @@ Other useful commands to keep in mind:
 * Query the package database (`-Q`) for owner (`-o`) of program `pacman -Qo <program name>`.
 
 ### Mirrorlist
-* mirrorlist directory `/etc/pacman.d/mirrorlist`
-* download mirrorlist `curl -o /etc/pacman.d/mirrorlist "https://www.archlinux.org/mirrorlist/?country=all&protocol=https&ip_version=4&ip_version=6"`
+* The mirrorlist directory `/etc/pacman.d/mirrorlist`.
+* Download mirrorlist `curl -o /etc/pacman.d/mirrorlist "https://www.archlinux.org/mirrorlist/?country=all&protocol=https&ip_version=4&ip_version=6"`.
 * **NOTE** The subdomain `www` is required.
 * **NOTE** The trailing `/` after mirrorlist is required.
 
@@ -73,11 +73,11 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 * For example, when installing from on existing Arch Linux installation to a directory to chroot into.
 
 `pacstrap [-d] /<root> <package 1> <package 2> <package 3> ...`
-* base package `base`
-* AUR build tools `base-devel`
-* The Linux kernel `linux`
-* Firmware files for Linux `linux-firmware`
-* install [packages](#package) necessary for [configuration](#configuration)
+* The base package `base`.
+* AUR build tools `base-devel`.
+* The Linux kernel `linux`.
+* Firmware files for Linux `linux-firmware`.
+* Install [packages](#package) necessary for [configuration](#configuration).
 
 ## Package
 ### Diskless
