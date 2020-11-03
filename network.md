@@ -21,7 +21,10 @@
 
 ## DNS
 * [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf)
-* systemd-resolved.service
+
+| error | cause | remedy
+| ----- | ----- | ------
+| `Could not resolve host` | | Analyze the `resolve.conf` and `resolvconf.conf` files.
 
 ## Gateway
 * [ip](ip)
@@ -58,6 +61,7 @@ For the return values in the examples, given:
 | error | cause | remedy
 | ----- | ----- | ------
 |  `Code 1 "Unspecific Reason" "We don’t know what’s wrong"`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: authenticate with <MAC ADDRESS>`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: send auth to <MAC ADDRESS> (try 1/3)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: authenticated`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: associate with <MAC ADDRESS> (try 1/3)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: RX AssocResp from <MAC ADDRESS> (capab=0x431 status=0 aid=4)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: associated`<br/>`Nov 29 01:16:38 <hostname> kernel: <WIRELESS DEVICE>: Limiting TX power to 20 (20 - 0) dBm as advertised by <MAC ADDRESS>`<br/>`Nov 29 01:16:38 <hostname> kernel: <WIRELESS DEVICE>: deauthenticating from <MAC ADDRESS> by local choice (Reason: 1=UNSPECIFIED)`<br/> | unknown | [pinging?](https://forums.gentoo.org/viewtopic-p-7192006.html#7192006) Cannot confirm whether the connection worked or the ping caused the connection to work. The `ip addr` did not show an assigned IPv4 address for <WIRELESS DEVICE>, however, an attempt to test the connection with `ping -c 3 8.8.8.8` resulted in success.
+| `RTNETLINK answers operation not possible due to RF-kill` | | `rfkill unblock all`
 
 # Wireless
 * `iw` [Linux Wireless](https://wireless.wiki.kernel.org/en/users/documentation/iw)

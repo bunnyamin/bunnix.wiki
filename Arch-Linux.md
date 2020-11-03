@@ -184,7 +184,7 @@ A minimal configuration to expand depending on additional functional requirement
 | file | package | configure
 | ---- | ------- | ---------
 | `/etc/adjtime` | (base) | Adjust the hardware clock from the system clock with the assumption that the hardware clock is in UTC: `# hwclock --systohc --utc`.
-| `/boot/grub/grub.cfg` | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | After `grub-install`, generate a grub configuration file with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/default.cfg`.
+| `/boot/grub/grub.cfg` | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | After `grub-install`, generate a grub configuration file with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/grub.cfg`.
 | [/etc/default/grub](../blob/master/fhs/etc/default/grub) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub). If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`. Configure grub.
 | `/etc/fstab` | (base) | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where `-U` to use UUID or `-L` to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab).
 | `/etc/hostname` | (base) | Edit file in a text editor; add `<hostname>`. Alternatively, use [systemd](systemd) `# hostnamectl set-hostname <hostname>`.
@@ -292,6 +292,9 @@ Assuming network configuration:
 * `systemctl status atftpd`
 * `systemctl status dhcpd4`
 * `systemctl status nfs-server`
+
+## VPS
+
 
 ### Package summary
 #### Server

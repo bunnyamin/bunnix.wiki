@@ -2,17 +2,17 @@
 GRUB could in some context refer to the old *GRUB 1* or the new *GRUB 2*. The new version could be called *GRUB* or *GRUB2* while the old version could be called *GRUB legacy*. Make sure the intended GRUB version is installed.
 
 GRUB could be installed with the `i386-pc` modules for `BIOS boot`, or the `x86_64-efi` for the `EFI boot`. Make sure the correct version is or both are installed.
-## source
+## Source
 * [Free Software Foundation, GNU GRUB manual, last updated April 27, 2017](https://www.gnu.org/software/grub/manual/grub/)
-# partition
+# Partition
 UEFI requires `GPT`, which BIOS can handle, while BIOS require `MBR`, which UEFI cannot handle.
 
 | size | format | flag | label | description
 | ---- | ------ | --- | ----- | -----------
-| `1 MiB`   | `unformatted` | `bios_grub (ef02)` |      | BIOS boot partition for GRUB on GPT.
-| `512 MiB` | `FAT32`       | `boot (ef00)`      | ESP  | ESP boot partition for UEFI.
+| `1 MiB`   | `unformatted` | `bios_grub (ef02)` |     | BIOS boot partition for GRUB on GPT.
+| `512 MiB` | `FAT32`       | `boot (ef00)`      | ESP | ESP boot partition for UEFI.
 
-# install
+# Install
 ## EFI
 The computer must be in [UEFI boot mode](boot#uefi) when installing *GRUB* for *EFI*. The file system must be `vfat` or `fat32`.
 
@@ -23,12 +23,19 @@ UEFI boot search paths
 * `\EFI\grub\grubx64.efi`
 * `\EFI\boot\bootx64.efi`
 
-Copy and rename `grubx64.efi`
+Copy and rename `grubx64.efi` (no longer necessary?)
 * `cp /boot/EFI/grub/grubx64.efi /boot/EFI/boot/bootx64.efi`
 
 | error | cause |
 | ----- | ----- |
 | `source_dir doesn't exist. Please specify --target or --directory` | When `--install=x86_64-efi` on a system where EFI is not enabled.
+
+### Boot manager
+Delete (`-B`) a boot entry (`-b`) in hex (`0000`): `# efibootmgr -b 0000 -B`
+
+| error | cause |
+| ----- | ----- |
+| `No bootable device found` | The `UUID` of the boot entry could be wrong.
 
 ## MBR
 The computer must be in BIOS boot mode [(that is, not in UEFI boot mode)](boot#uefi) when installing *GRUB* for *BIOS legacy*. The file system could be for example `ext2`.
@@ -40,7 +47,7 @@ The computer must be in BIOS boot mode [(that is, not in UEFI boot mode)](boot#u
 | ----- | ----- |
 | `source_dir doesn't exist. Please specify --target or --directory` | When `--install=i386-pc` on a system where EFI is enabled.
 
-## netboot
+## Netboot
 On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi`. The directory structure could be for example `/srv/tftp/netboot/grub`, where `/srv/tftp/` is the root directory provided by tftp and `netboot/grub` the grub directory.
 
     # grub-mknetdir --debug --net-directory=/srv/tftp --subdir=netboot/grub
@@ -48,7 +55,7 @@ On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi
     Netboot directory for i386-efi created. Configure your DHCP server to point to /srv/tftp/netboot/grub/i386-efi/core.efi
     Netboot directory for x86_64-efi created. Configure your DHCP server to point to /srv/tftp/netboot/grub/x86_64-efi/core.efi
 
-# configuration file (BIOS, UEFI and Netboot)
+# Configuration file (BIOS, UEFI and Netboot)
 ## [/boot/grub/grub.cfg](../blob/master/grub/output.cfg)
 ### Intel Ucode
 If using an Intel CPU and patching it with `intel-ucode.img`, ensure that it is the first parameter in `initrd`: `initrd /boot/intel-ucode.img`.
@@ -56,7 +63,7 @@ If using an Intel CPU and patching it with `intel-ucode.img`, ensure that it is 
 ### LVM
 If the root filesystem is on a LV, ensure the kernel parameter `root` points to the mapped LV name: `root = /dev/mapper/<lvg-lv-name>`. This should be handled by GRUB automatically, however, there seems to be a bug; GRUB refuses to use the UUID and instead uses the `/dev/mapper` path even if `GRUB_DISABLE_LINUX_UUID=false` or commented out.
 
-## /etc/grub.d/40_custom
+## `/etc/grub.d/40_custom`
 ## [/etc/default/grub](../blob/master/grub/default)
 Available modules are found in the GRUB [installed](#install) subfolder `i386-pc` and `x86_64-efi`.
 ### LUKS
@@ -65,15 +72,15 @@ Available modules are found in the GRUB [installed](#install) subfolder `i386-pc
     * The `luks.name=x` serves the same function as `udev :x`, which is, the name of the `/dev/mapper` given to the device after decryption.
 * udev `GRUB_CMDLINE_LINUX="cryptodevice=/dev/by-uuid/<uuid>:x rw"`
     * The `:x` serves the same function as systemd `luks.name=x`, which is, the name of the `/dev/mapper` given to the device after decryption.
-## grub-mkconfig
+## `grub-mkconfig`
 | error | cause | remedy
 | ----- | ----- | ------
 | `Failed to connect to lvmetad [file, directory, socket]` | The error message alerts the user that the LVM cache will not be used and a new scan will be performed. This should not affect `grub-mkconfig`. Problem occurs due to running `grub-mkconfig` in `chroot`. | The warning could be silenced by setting `use_lvmetad=1` to `use_lvmetad=0` in `/etc/lvm/lvm.conf`.
 | `error: no suitable video mode found`<br/>`Booting in blind mode` | | `insmod efi_gop`<br/>`insmod font`
 
-# prompt
-## boot
-### manually load Linux
+# Prompt
+## Boot
+### Manually load Linux
 
     grub> ls -l
     grub> set root=(hd0,5)

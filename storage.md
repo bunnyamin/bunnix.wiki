@@ -175,6 +175,7 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
 | gdisk | Command (? for help): v -> `No problems found. 2014 free sectors (1007.0 KiB) available in 1 segments, the largest of which is 2014 (1007.0 KiB) in size.`
 | GNU parted | `parted /dev/<DEVICE>`, `(parted) align-check minimal 1` -> `1 aligned`
 | GNU parted | `parted /dev/<DEVICE>`,`(parted) align-check optimal 1` -> `1 aligned`
+
 ### Calculate
 Retrieve all necessary variables.
 
@@ -187,7 +188,7 @@ Retrieve all necessary variables.
 
 Calculate the correct alignment using the formula `(optimal_io_size + alignment_offset) / physical_block_size)`. Given the query example `(33553920 + 0) / 512 = 65535`. The alignment should start at 32MiB or 65535s where the "s" denotes "sector" to be used as units. See however [storage device alignment — calculate the alignment of subsequent partitions of an optimal aligned 32MiB asked Nov 2 at 14:34 by user212827](https://superuser.com/questions/1264856/storage-device-alignment-calculate-the-alignment-of-subsequent-partitions-of).
 
-# Wwap
+# Swap
 ## Configuration
 ### Swappiness
 * https://www.kernel.org/doc/Documentation/sysctl/vm.txt
