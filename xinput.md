@@ -1,10 +1,14 @@
 | command | example
 | ------- | -------
-| list input devices | `xinput list`
+| list input devices | `xinput list` or `xinput --list`
+| list input device properties | `xinput --list-props <int id>`
 | disable or enable device | `xinput <enable, disable> <DEVICE>`
 | disable or enable device | `xinput set-prop <DEVICE> "Device Enabled" 0`
-# touchscreen
-## calibrate
+
+Store configuration `[/etc/X11/xorg.conf.d/40-libinput.conf](../blob/master/fhs/etc/X11/xorg.conf.d/40-libinput.conf)`.
+
+# Touchscreen
+## Calibrate
 | command | example
 | ------- | -------
 | retrieve name of the touchscreen device | `$ xinput list` -> `eGalax Inc. eGalaxTouch EXC7903-18v00_Test18-v19`

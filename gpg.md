@@ -1,5 +1,8 @@
 # GPG (GNU Privacy Guard)
 
+## Verify signature
+`gpg --verify signature.sig file`
+
 ## import public key
 `gpg --keyserver '<key server>' --recv-keys <fingerprint>`
 
