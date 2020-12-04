@@ -10,7 +10,7 @@ Set up a VNC server that can only be connected to locally. Remote connection onl
 
 #### SHH
 * Configure the [SSH] server, and start it as as service.
-* Connect to the remote server `ssh -vvx -p <SSH PORT>49999 -i ~/.ssh/prv/user@localhost.localdomain user@192.168.1.101 -L <SSH PORT>49999:localhost:<VNC PORT>5901`.
+* Connect to the remote server `ssh -vvx -p <SSH PORT>49999 -i ~/.ssh/prv/user@host.domain user@192.168.1.101 -L <SSH PORT>49999:localhost:<VNC PORT>5901`.
 
 #### Wayland
 * For Gnome desktop install `gnome-remote-desktop`.
@@ -29,12 +29,12 @@ Set up a VNC server that can only be connected to locally. Remote connection onl
 * Connect to remote desktop `$ vncviewer -SecurityTypes None -AcceptClipboard -SetPrimary -SendClipboard -SendPrimary -FullColor -PreferredEncoding Tight -QualityLevel 9 -CompressLevel 9 -DotWhenNoCursor localhost::<PORT>5901`.
 
 #### SHH
-* Connect to the server `ssh <SERVER IP>192.168.1.102 -L <SSH PORT>:localhost:<VNC PORT>`.
+* Connect to the server `ssh <SERVER IP>user@192.168.1.102 -L <SSH PORT>:localhost:<VNC PORT>`.
 
 ## Debug
 | event | error | cause | consequence | remedy
 | ----- | ----- | ----- | ----------- | ------
 | `vncviewer` | `<IP> 5900 (rfb): No route to host` | The IP or port may be unreachable. | | `$ nc -zv <IP> <PORT>` -> `<IP> 5900 (rfb) open`
-| `vncviewer` | `X Error of failed request: BadMatch` | The remote desktop is running `wayland` as display manager. | `vncviewer`is disconnected. | Change display manager to `Xorg`.
+| `vncviewer` | `X Error of failed request: BadMatch` | The remote desktop is running `wayland` as display manager. | `vncviewer` is disconnected. | Change display manager to `Xorg`.
 | `vncviewer` | No error message. | The remote desktop is running `wayland` as display manager. | Connection results in a black screen. | Either switch dispkay manager or find a VNC server that supports Wayland.
 

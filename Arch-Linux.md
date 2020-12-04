@@ -3,7 +3,7 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 # General installation
 *Confirmed*
 * Installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`, `5.8.12-arch1-1`, `5.8.14-arch1-1`.
-* Upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`, `5.1.15-arch1-1-ARCH`, `5.2.5-arch1-1-ARCH`, `5.2.9-arch1-1-ARCH`, `5.3.1-arch1-1-ARCH`, `5.3.7-arch1-2-ARCH`, `5.4.2-arch1-1`, `5.4.6-arch3-1`, `5.5.6-arch1-1`, `5.6.8-arch1-1`, `5.7.7-arch1-1`, `5.7.11-arch1-1`, `5.9.2-arch1-1`.
+* Upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`, `5.1.15-arch1-1-ARCH`, `5.2.5-arch1-1-ARCH`, `5.2.9-arch1-1-ARCH`, `5.3.1-arch1-1-ARCH`, `5.3.7-arch1-2-ARCH`, `5.4.2-arch1-1`, `5.4.6-arch3-1`, `5.5.6-arch1-1`, `5.6.8-arch1-1`, `5.7.7-arch1-1`, `5.7.11-arch1-1`, `5.9.2-arch1-1`, `5.9.11-arch2-1`.
 
 ## Distribution and version, and other system information
 * `lsb_release -a`
@@ -127,6 +127,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | ------- | -----------
 | [cryptsetup](https://www.archlinux.org/packages/core/x86_64/cryptsetup/) | Userspace setup tool for transparent encryption of block devices using `dm-crypt` ([cryptsetup](cryptsetup)).
 | [man-db](https://www.archlinux.org/packages/core/x86_64/man-db/) | A utility for reading man pages.
+| [mc](https://www.archlinux.org/packages/community/x86_64/mc/) | A file manager that emulates Norton Commander.
 | [nano](https://www.archlinux.org/packages/core/x86_64/nano/) | Pico editor clone with enhancements.
 | [xterm](https://www.archlinux.org/packages/extra/x86_64/xterm/) | X Terminal Emulator.
 
@@ -170,6 +171,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ### Virtualization
 | package | description
 | ------- | -----------
+| [edk2-ovmf](https://www.archlinux.org/packages/extra/any/edk2-ovmf/) | Open Virtual Machine Firmware to support firmware for Virtual Machines.
 | [Qemu (headless)](https://www.archlinux.org/packages/extra/x86_64/qemu-headless/) | QEMU without GUI.
 | [Qemu (gui)](https://www.archlinux.org/packages/extra/x86_64/qemu-headless/) | A generic and open source machine emulator and virtualizer.
 
