@@ -8,9 +8,9 @@ Create (`create`) a file in raw format (`-f`) and 4096 GB in size `$ qemu-img cr
 
 Show information about the image `qemu-img info <file>` e.o.
 
-  file format: raw
-  virtual size: 10 GiB (10737418240 bytes)
-  disk size: 4 KiB
+    file format: raw
+    virtual size: 10 GiB (10737418240 bytes)
+    disk size: 4 KiB
 
 ## IOMMU (Input–output Memory Management Unit)
 Enable IOMMU in the Linux kernel:
@@ -34,25 +34,25 @@ Prevent devices which cannot be passed through `iommu=pt`.
 ### Headless instance daemonized for remote connection
 With [UEFI support](#UEFI-support).
 
-  qemu-system-x86_64 -boot order=d -name EXAMPLE \
-    -enable-kvm -m 2G -cpu host -k sv \
-    -daemonize \
-    -drive if=pflash,format=raw,readonly,file=/usr/share/edk2-ovmf/x64/OVMF_CODE.fd \
-    -drive if=pflash,format=raw,file=~/vm/OVMF_VARS.local.fd \
-    -vnc :1 \
-    -cdrom /obj/distro/release/2020.10.01-x86_64.iso \
-    -drive file=~/vm/example.qemu.raw,format=raw,index=0,media=disk
+    qemu-system-x86_64 -boot order=d -name EXAMPLE \
+      -enable-kvm -m 2G -cpu host -k sv \
+      -daemonize \
+      -drive if=pflash,format=raw,readonly,file=/usr/share/edk2-ovmf/x64/OVMF_CODE.fd \
+      -drive if=pflash,format=raw,file=~/vm/OVMF_VARS.local.fd \
+      -vnc :1 \
+      -cdrom /obj/distro/release/2020.10.01-x86_64.iso \
+      -drive file=~/vm/example.qemu.raw,format=raw,index=0,media=disk
 
 THe [SSH](ssh) connection:
 
-  ssh -vvx -p <SSH PORT>49999 \
-    -i ~/.ssh/prv/user@host.domain \
-    <SERVER IP>user@192.168.1.101 -L <SSH PORT>49999:localhost:<VNC PORT>5901
+    ssh -vvx -p <SSH PORT>49999 \
+      -i ~/.ssh/prv/user@host.domain \
+      <SERVER IP>user@192.168.1.101 -L <SSH PORT>49999:localhost:<VNC PORT>5901
 
 The [VNC](vnc) connection:
 
-  /usr/bin/sh -c 'vncviewer -SecurityTypes None -AcceptClipboard -SetPrimary \
-    -SendClipboard -SendPrimary -FullColor -PreferredEncoding Tight \
-    -QualityLevel 9 -CompressLevel 9 -DotWhenNoCursor localhost::<SSH PORT>49999'
-
+    /usr/bin/sh -c 'vncviewer -SecurityTypes None -AcceptClipboard -SetPrimary \
+      -SendClipboard -SendPrimary -FullColor -PreferredEncoding Tight \
+      -QualityLevel 9 -CompressLevel 9 -DotWhenNoCursor localhost::<SSH PORT>49999'
+  
 

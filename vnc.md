@@ -36,5 +36,5 @@ Set up a VNC server that can only be connected to locally. Remote connection onl
 | ----- | ----- | ----- | ----------- | ------
 | `vncviewer` | `<IP> 5900 (rfb): No route to host` | The IP or port may be unreachable. | | `$ nc -zv <IP> <PORT>` -> `<IP> 5900 (rfb) open`
 | `vncviewer` | `X Error of failed request: BadMatch` | The remote desktop is running `wayland` as display manager. | `vncviewer` is disconnected. | Change display manager to `Xorg`.
-| `vncviewer` | No error message. | The remote desktop is running `wayland` as display manager. | Connection results in a black screen. | Either switch dispkay manager or find a VNC server that supports Wayland.
+| `vncviewer` | No error message. | The remote desktop is running `wayland` as display manager. | Connection results in a black screen. | Either switch display manager or find a VNC server that supports Wayland.
 
