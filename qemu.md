@@ -12,7 +12,7 @@ Show information about the image `qemu-img info <file>` e.o.
     virtual size: 10 GiB (10737418240 bytes)
     disk size: 4 KiB
 
-## IOMMU (Input–output Memory Management Unit)
+## IOMMU (Input–Output Memory Management Unit)
 Enable IOMMU in the Linux kernel:
 
 * AMD `amd_iommu=on`

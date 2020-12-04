@@ -15,26 +15,26 @@ Verify kernel support for virtualization:
 
 * `$ zgrep CONFIG_KVM /proc/config.gz` o.e.
 
-    CONFIG_KVM_GUEST=y
-    CONFIG_KVM_MMIO=y
-    CONFIG_KVM_ASYNC_PF=y
-    CONFIG_KVM_VFIO=y
-    CONFIG_KVM_GENERIC_DIRTYLOG_READ_PROTECT=y
-    CONFIG_KVM_COMPAT=y
-    CONFIG_KVM=m
-    CONFIG_KVM_WERROR=y
-    CONFIG_KVM_INTEL=m
-    CONFIG_KVM_AMD=m
-    CONFIG_KVM_AMD_SEV=y
-    CONFIG_KVM_MMU_AUDIT=y
+      CONFIG_KVM_GUEST=y
+      CONFIG_KVM_MMIO=y
+      CONFIG_KVM_ASYNC_PF=y
+      CONFIG_KVM_VFIO=y
+      CONFIG_KVM_GENERIC_DIRTYLOG_READ_PROTECT=y
+      CONFIG_KVM_COMPAT=y
+      CONFIG_KVM=m
+      CONFIG_KVM_WERROR=y
+      CONFIG_KVM_INTEL=m
+      CONFIG_KVM_AMD=m
+      CONFIG_KVM_AMD_SEV=y
+      CONFIG_KVM_MMU_AUDIT=y
 
 Verify that the kernel loads modules automatically:
 
 * `$ lsmod | grep kvm` o.e.
 
-    kvm_intel             323584  0
-    kvm                   847872  1 kvm_intel
-    irqbypass              16384  1 kvm
+      kvm_intel             323584  0
+      kvm                   847872  1 kvm_intel
+      irqbypass              16384  1 kvm
 
 ## Nested virtualization
 
@@ -48,8 +48,8 @@ Verify that enabled
 Test if nested virtualization is supported by KVM:
 
 * `$ cat /sys/module/kvm_intel/parameters/nested` o.e. `Y`
-`
+
 Enable nested virtualization permanently:
 
-* `# echo options kvm_intel nested=1` > `/etc/modprobe.d/kvm_intel.conf`
+* `# echo options kvm_intel nested=1 > /etc/modprobe.d/kvm_intel.conf`
 
