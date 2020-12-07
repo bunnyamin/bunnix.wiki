@@ -30,13 +30,6 @@ Copy and rename `grubx64.efi` (no longer necessary?)
 | ----- | ----- |
 | `source_dir doesn't exist. Please specify --target or --directory` | When `--install=x86_64-efi` on a system where EFI is not enabled.
 
-### Boot manager
-Delete (`-B`) a boot entry (`-b`) in hex (`0000`): `# efibootmgr -b 0000 -B`
-
-| error | cause |
-| ----- | ----- |
-| `No bootable device found` | The `UUID` of the boot entry could be wrong.
-
 ## MBR
 The computer must be in BIOS boot mode [(that is, not in UEFI boot mode)](boot#uefi) when installing *GRUB* for *BIOS legacy*. The file system could be for example `ext2`.
 
@@ -72,6 +65,7 @@ Available modules are found in the GRUB [installed](#install) subfolder `i386-pc
     * The `luks.name=x` serves the same function as `udev :x`, which is, the name of the `/dev/mapper` given to the device after decryption.
 * udev `GRUB_CMDLINE_LINUX="cryptodevice=/dev/by-uuid/<uuid>:x rw"`
     * The `:x` serves the same function as systemd `luks.name=x`, which is, the name of the `/dev/mapper` given to the device after decryption.
+
 ## `grub-mkconfig`
 | error | cause | remedy
 | ----- | ----- | ------

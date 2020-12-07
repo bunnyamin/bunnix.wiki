@@ -8,7 +8,6 @@
 | List block devices | `lsblk -f` | 
 
 # Partition
-
 After partition:
 * Install [GRUB](grub) [EFI](grub#efi) and [MBR](grub#mbr), and [grub-mkconfig](grub#grub-mkconfig).
 * [Format](#format) and add a label to the filesystem for partition:
@@ -190,11 +189,35 @@ Calculate the correct alignment using the formula `(optimal_io_size + alignment_
 
 # Swap
 ## Configuration
+
+* [What's the right amount of swap space for a modern Linux system?](https://opensource.com/article/19/2/swap-space-poll)
+
+| RAM (GiB) | Swap (no hibernation)
+| --------- | ---------------------
+| 1-2       | *2
+| 2-8       | *1
+| 8-64      | *0.5
+| >64       | Min 4 GiB
+
 ### Swappiness
 * https://www.kernel.org/doc/Documentation/sysctl/vm.txt
 * Get the current value `$ cat /proc/sys/vm/swappiness`
   * Value 1 Sharply reduce swap inclination.
   * Value 0 Use all available RAM before starting to write to swap.
+
+## File
+
+1. Create a swap file with either `dd` or `fallocate`:
+  * `# dd if=/dev/zero of=/swap bs=512 count=8388608 status=progress`
+    * Where `bs` are bytes to `count` number of times resulting in the 
+      size of the file.
+  * `# fallocate --length 4GiB /swap`.
+2. `# chmod 600 /swap`
+3. `# mkswap /swapfile`
+4. `/swap none swap defaults 0 0 > /etc/fstab`
+
+* The path to the swap file in fstab is required, and not UUID or Label.
+* Before deleting the swap file, disable it; `# swapoff /swap`.
 
 # Test
 | command | example | comment

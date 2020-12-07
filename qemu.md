@@ -13,6 +13,9 @@ Show information about the image `qemu-img info <file>` e.o.
     disk size: 4 KiB
 
 ## IOMMU (Input–Output Memory Management Unit)
+
+* [PCI passthrough via OVMF](https://wiki.archlinux.org/index.php/PCI_passthrough_via_OVMF)
+
 Enable IOMMU in the Linux kernel:
 
 * AMD `amd_iommu=on`
@@ -31,15 +34,16 @@ Prevent devices which cannot be passed through `iommu=pt`.
 
 ## Example
 
+* Qemu documentation [Invocation](https://www.qemu.org/docs/master/system/invocation.html)
+
 ### Headless instance daemonized for remote connection
 With [UEFI support](#UEFI-support).
 
     qemu-system-x86_64 -boot order=d -name EXAMPLE \
       -enable-kvm -m 2G -cpu host -k sv \
-      -daemonize \
+      -daemonize -vnc :1 \
       -drive if=pflash,format=raw,readonly,file=/usr/share/edk2-ovmf/x64/OVMF_CODE.fd \
       -drive if=pflash,format=raw,file=~/vm/OVMF_VARS.local.fd \
-      -vnc :1 \
       -cdrom /obj/distro/release/2020.10.01-x86_64.iso \
       -drive file=~/vm/example.qemu.raw,format=raw,index=0,media=disk
 
@@ -55,4 +59,15 @@ The [VNC](vnc) connection:
       -SendClipboard -SendPrimary -FullColor -PreferredEncoding Tight \
       -QualityLevel 9 -CompressLevel 9 -DotWhenNoCursor localhost::<SSH PORT>49999'
   
+
+## Share directory between host and guest
+### [Virtual FAT disk images](https://www.qemu.org/docs/master/system/images.html#virtual-fat-disk-images)
+The `~/share` on the host should become available in the guest VM instance.
+
+    -drive file=fat:rw:~/share,index=1,media=disk,format=raw
+
+The method has some limitations, for example,
+
+* filenames must be within the ASCII 7-bit range,
+* the host cannot write to the directory when the guest is accessig the directory.
 
