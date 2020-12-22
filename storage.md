@@ -12,7 +12,7 @@ After partition:
 * Install [GRUB](grub) [EFI](grub#efi) and [MBR](grub#mbr), and [grub-mkconfig](grub#grub-mkconfig).
 * [Format](#format) and add a label to the filesystem for partition:
   * (2) as `FAT32` with label "ESP" in uppercase because lowercase labels might not work properly with `DOS` or `Windows`,
-  * (3) as `swap` with label of preference,
+  * ~~(3) as `swap` with label of preference~~, deprecated in favour of `swap file`,
   * (4) as required by any additional partition.
 * Partition (1) `MBR`, `BIOS` should not be formatted. The partition can therefore not be assigned a label because the file system is unformatted.
 
@@ -33,7 +33,7 @@ Make sure mounted devices are unmounted.
 
 ## Multiboot
 | number | start (sector) | end (sector) | size | file system (gdisk / parted) | name | flags (parted) | label | comment
-| ------ | ----- | --- | ---- | ---------- | ---- | ---- | -------
+| ------ | -------------- | ------------ | ---- | ---------------------------- | ---- | ---- | ------- | ----- | -------
 | 1. | 2048 | 4095 | 1MiB | EF02 BIOS boot partition / unformatted | bios | bios_grub | (none) | The `BIOS` boot partition. Used by [GRUB](grub) to store the boot code. Only switching on the boot flag on the protective `MBR` partition might not be enough.
 | 2. | 4096 | 1052671 | 512MiB | EF00 EFI System / fat32 | esp | boot, esp | ESP | The `ESP` stores `EFI` boot loaders.
 | 3. | 1052672 | 9441279 | 4GiB | 8200 Linux swap / linux-swap(v1) | swap | swap | 
@@ -143,6 +143,7 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
     2       2.00MiB  514MiB    512MiB    fat32               esp   boot, esp
 
     # Create swap partition.
+    # Consider using a 'swap file` instead.
     # End is 1538MiB because the offset is 1026MiB ((2 + 512) + 1024).
     (parted) mkpart primary linux-swap 514MiB 1538MiB
     (parted) name 3 swap
@@ -188,6 +189,8 @@ Retrieve all necessary variables.
 Calculate the correct alignment using the formula `(optimal_io_size + alignment_offset) / physical_block_size)`. Given the query example `(33553920 + 0) / 512 = 65535`. The alignment should start at 32MiB or 65535s where the "s" denotes "sector" to be used as units. See however [storage device alignment — calculate the alignment of subsequent partitions of an optimal aligned 32MiB asked Nov 2 at 14:34 by user212827](https://superuser.com/questions/1264856/storage-device-alignment-calculate-the-alignment-of-subsequent-partitions-of).
 
 # Swap
+Prefer swap files instead of partition, because more adjustable for portable setups.
+
 ## Configuration
 
 * [What's the right amount of swap space for a modern Linux system?](https://opensource.com/article/19/2/swap-space-poll)

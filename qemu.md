@@ -62,7 +62,7 @@ With [UEFI support](#UEFI-support).
       -cdrom /obj/distro/release/2020.10.01-x86_64.iso \
       -drive file=~/vm/example.qemu.raw,format=raw,index=0,media=disk
 
-THe [SSH](ssh) connection:
+The [SSH](ssh) connection:
 
     ssh -vvx -p <SSH PORT>49999 \
       -i ~/.ssh/prv/user@host.domain \

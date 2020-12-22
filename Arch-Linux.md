@@ -84,18 +84,18 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ### Audio
 | package | description
 | ------- | -----------
+| [alsa-card-profiles](https://archlinux.org/packages/extra/x86_64/alsa-card-profiles/) | ALSA card profiles shared by PulseAudio.
 | [alsa-lib](https://archlinux.org/packages/extra/x86_64/alsa-lib/) | An alternative implementation of Linux sound support.
 | [alsa-topology-conf](https://archlinux.org/packages/extra/any/alsa-topology-conf/) | ALSA topology configuration files.
 | [alsa-utils](https://archlinux.org/packages/extra/x86_64/alsa-utils/) | Advanced Linux Sound Architecture - Utilities.
 | [alsa-ucm-conf](https://archlinux.org/packages/extra/any/alsa-ucm-conf/) | ALSA Use Case Manager configuration (and topologies).
 | [asoundconf](https://archlinux.org/packages/community/any/asoundconf/) | Utility to read and change the user's ALSA library configuration.
 | [libpulse](https://archlinux.org/packages/extra/x86_64/libpulse/) | A featureful, general-purpose sound server (client library). Includes `pactl`.
-| [Pulseaudio](https://www.archlinux.org/packages/extra/x86_64/pulseaudio/) | A featureful, general-purpose sound server.
-| [Pulseaudio ALSA](https://archlinux.org/packages/extra/x86_64/pulseaudio-alsa/) | ALSA Configuration for PulseAudio.
-| [Pulseaudio ALSA card profiles](https://archlinux.org/packages/extra/x86_64/alsa-card-profiles/) | ALSA card profiles shared by PulseAudio.
-| [Pulseaudio RTP](https://archlinux.org/packages/extra/x86_64/pulseaudio-rtp/) | RTP and RAOP support for PulseAudio.
-| [PulseAudio Volume Control](https://archlinux.org/packages/extra/x86_64/pavucontrol/) | PulseAudio Volume Control.
-| [Pulsemixer](https://archlinux.org/packages/community/any/pulsemixer/) | CLI and curses mixer for pulseaudio.
+| [pulseaudio](https://www.archlinux.org/packages/extra/x86_64/pulseaudio/) | A featureful, general-purpose sound server.
+| [pulseaudio-alsa](https://archlinux.org/packages/extra/x86_64/pulseaudio-alsa/) | ALSA Configuration for PulseAudio.
+| [Pulseaudio-rtp](https://archlinux.org/packages/extra/x86_64/pulseaudio-rtp/) | RTP and RAOP support for PulseAudio.
+| [pavucontrol](https://archlinux.org/packages/extra/x86_64/pavucontrol/) | PulseAudio Volume Control.
+| [pulsemixer](https://archlinux.org/packages/community/any/pulsemixer/) | CLI and curses mixer for pulseaudio.
 
 ### Diskless
 | package | description
@@ -391,7 +391,6 @@ Install packages for VPS configuration:
 * rsync (for user `admin`)
 
 ### Security
-
 * StackExchange Information Security [NMAP - Closed vs Filtered](https://security.stackexchange.com/questions/182504/nmap-closed-vs-filtered)
 * StackExchange Unix & Linux [Why are some ports reported by nmap filtered and not the others?](https://unix.stackexchange.com/questions/136683/why-are-some-ports-reported-by-nmap-filtered-and-not-the-others)
 
@@ -404,15 +403,9 @@ For example, a reported state of "filtered" indicates that `nmap` could not dete
 * UDP scan (`sU`) server with root privilegas for `# nmap -sS <SERVER IP>`
 * TCP ACK scan (`sA`) server with root privilegas `# nmap -sS <SERVER IP>`
 
-A SYN scan that results in "filtered" which can be because of a firewall. 
+A SYN scan that results in "filtered", which can be because of a firewall. 
 * Attempt to determine the status of the port `nmap -sV <SERVER IP>` or `nmap -A <SERVER IP>`
 * Attempt to bypass the firewall `nmap --tcp-flags SYN,FIN <SERVER IP>`
-
-
-
- (-sS) 
- --packet-trace
- --packet-trace
 
 ## Xorg
 Expanded from the [basic configuration](#basic).

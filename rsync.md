@@ -1,6 +1,6 @@
 # RSync
 
-# Parameter
+# Backup
 
 ## Action
 
@@ -53,27 +53,28 @@ Note: the --exclude "path" is relative to the source, for example, `"--exclude '
     -e, --rsh=COMMAND        Specify the remote shell to use.
         --rsync-path=PROGRAM Specify the rsync to run on remote machine.
 
-# Path
+## Example
 
-## Conseqiences of a trailing path separator (`/`)
+Mirror *content* of source directory *in* target directory:
 
-A trailing path separator points to the content content path directory.
-
-No trailing path path separator points to the entire directory is selected.
-
-# Example
-
-Mirror //content// of source directory //in// target directory:
-
-* locally `rsync -avxHAXn --progress --delete /source/ /target`
-* remote `rsync -avxHAXn --progress --delete -e "ssh -vx -p 49999 -F ~/.ssh/ssh_config -i ~/.ssh/prv/user@host" /source/ user@host:/target`
-* remote sudo `rsync -avxHAXn --progress --delete -e "ssh -vx -p 49999 -F ~/.ssh/ssh_config -i ~/.ssh/prv/user@host" --rsync-path="sudo -u <admin> rsync" /source/ user@host:/target`
+* locally `rsync -avxHAXn --progress --delete-before /source/ /target`
+* remote `rsync -avxHAXn --progress --delete-before -e "ssh -vx -p 49999 -F ~/.ssh/ssh_config -i ~/.ssh/prv/user@host" /source/ user@host:/target`
+* remote sudo `rsync -avxHAXn --progress --delete-before -e "ssh -vx -p 49999 -F ~/.ssh/ssh_config -i ~/.ssh/prv/user@host" --rsync-path="sudo -u <admin> rsync" /source/ user@host:/target`
   * Required that `rsync` is installed both locally and remotely.
   * Required to explicitly provide password for `sudo` unless sudo is allowed without password.
-* show progress `rsync -avxHAXn --delete --info=progress2 /source/ /target`
-* show progress `rsync -avxHAXn --delete --stats --progress --out-format='[%t] [%i] (Last Modified: %M) (bytes: %-10l) %-100n' /source/ /target`
+* show progress `rsync -avxHAXn --delete-before --info=progress2 /source/ /target`
+* show progress `rsync -avxHAXn --delete-before --stats --progress --out-format='[%t] [%i] (Last Modified: %M) (bytes: %-10l) %-100n' /source/ /target`
 
 Allowing remote `sudo` for `rsync` may not be generally recommended as it may cause security issues.
 Therefore, a specific system user "admin" could be created, and assigned the owner of the files to be copied.
 The user is then allowed to run as "admin" `user ALL=(admin) NOPASSWD: /usr/bin/rsync`.
 However, this may only have limited intended effect if the files in question are sensitive, for example system files.
+
+# Path
+
+## Consequences of a trailing path separator (`/`)
+
+A trailing path separator points to the content content path directory.
+
+No trailing path path separator points to the entire directory is selected.
+

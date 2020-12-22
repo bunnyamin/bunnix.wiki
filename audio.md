@@ -17,7 +17,7 @@
 
 ### Debug
 Verfiy playback from device.
-* `# aplay -192.168.2.101l`
+* `# aplay -l`
 
       **** List of PLAYBACK Hardware Devices ****
       card 0: PCH [HDA Intel PCH], device 0: ALC887-VD Analog [ALC887-VD Analog]
@@ -50,24 +50,21 @@ Verfiy playback from device.
 
 * Ensure that the RTP module is installed for Pulseaudio on server and client.
 * On server, copy `/etc/pulse/default.pa` to `~/.config/pulse/` from where to stream audio.
-* Add `load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1;192.168.0.0/16` in `~/.config/pulse/default.pa`.
+  * Add `load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1;192.168.0.0/16` in `~/.config/pulse/default.pa`.
   * Use `auth-anonymous=true` to allow access from everywhere.
   * If neither authorization method is assigned then pulseaudio defaults to the use of `~/.config/pulse/cookie`, which must be the same on clients and server.
   * Pulseaudio is automatically started through the `pulseaudio.socket`, control using `systemctl --user status pulseaudio`.
-* Verify that Pulseaudio is listining `ss -ltupn`.
+  * Verify that Pulseaudio is listining `ss -ltupn`.
+  * If server inside qemu: forward port `<HOST PORT>` to `<VM PORT>`
+  * If behind a firewall, open `<HOST PORT>`.
 * On client, copy `/etc/pulse/client.conf` to `~/.config/pulse/` from where to connect to server.
-* Uncomment and assign server IP or hostname `default-server = <SERVER:PORT>192.168.2.101:4999`.
-* Query connection with `pactl info`.
-
-* Qemu: forward port <HOST PORT> to <VM PORT>
-* Open <HOST PORT> in firewall
-* Clinet: point to <HOST IP>, e.g. 192.168.2.101:<HOST PORT>
+  * Uncomment and assign server IP or hostname `default-server = <SERVER:PORT>192.168.2.101:4999`.
+  * Query connection to server with with `pactl -s <SERVER IP>:<SERVER PORT> info`.
 
 ## Debug
 
 * `pacmd list-cards`
 * `pacmd list-sinks`
-* `pactl -s <SERVER IP>:<SERVER PORT> info`
 
 # Debug
 

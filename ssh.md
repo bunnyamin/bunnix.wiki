@@ -33,8 +33,6 @@ The`systemctl enable sshd.socket` only invokes [SSH](ssh) when a connection is a
 * Add the server public key to known hosts `~/.ssh/known_hosts`.
   * If `HashKnownHosts yes` then re-hash the known hosts `ssh-keygen -Hf ~/.ssh/known_hosts`.
 
-Ensure remote permissions:94.237.110.67 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN3ZPNgMKz9khZs0CDw5Reh1mrQLmODP8PsgX3BbGCkb
-
 * `$ chmod 700 ~/.ssh/`
 * `$ chmod 400 ~/.ssh/authorized_hosts `
 
