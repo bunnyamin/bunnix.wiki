@@ -32,12 +32,12 @@ Make sure mounted devices are unmounted.
 | swap "umount" | `swapoff -a`
 
 ## Multiboot
-| number | start (sector) | end (sector) | size | file system (gdisk / parted) | name | flags (parted) | label | comment
-| ------ | -------------- | ------------ | ---- | ---------------------------- | ---- | ---- | ------- | ----- | -------
-| 1. | 2048 | 4095 | 1MiB | EF02 BIOS boot partition / unformatted | bios | bios_grub | (none) | The `BIOS` boot partition. Used by [GRUB](grub) to store the boot code. Only switching on the boot flag on the protective `MBR` partition might not be enough.
-| 2. | 4096 | 1052671 | 512MiB | EF00 EFI System / fat32 | esp | boot, esp | ESP | The `ESP` stores `EFI` boot loaders.
-| 3. | 1052672 | 9441279 | 4GiB | 8200 Linux swap / linux-swap(v1) | swap | swap | 
-| 4. | 9441280 | ... | 2GiB | ext4 | data | data |
+| #  | start (sector) | end (sector) | size   | file system (gdisk / parted)           | name | flags (parted) | label   | comment
+| -- | -------------- | ------------ | ----   | ----------------------------           | ---- | ----           | ------- | -------
+| 1. | 2048           | 4095         | 1MiB   | EF02 BIOS boot partition / unformatted | bios | bios_grub      | (none)  | The `BIOS` boot partition. Used by [GRUB](grub) to store the boot code. Only switching on the boot flag on the protective `MBR` partition might not be enough.
+| 2. | 4096           | 1052671      | 512MiB | EF00 EFI System / fat32                | esp  | boot, esp      | ESP     | The `ESP` stores `EFI` boot loaders.
+| 3. | 1052672        | 9441279      | 4GiB   | 8200 Linux swap / linux-swap(v1)       | swap | swap           |         | 
+| 4. | 9441280        | ...          | 2GiB   | ext4                                   | data | data           |         | 
 
 ### Gdisk
 For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php/Multiboot_USB_drive#Hybrid_UEFI_GPT_.2B_BIOS_GPT.2FMBR_boot), partitions 1-3 are required as minimum.
