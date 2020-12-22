@@ -1,17 +1,18 @@
 # Account management
 | command | example | comment
 | ------- | ------- | -------
-| add user | `# useradd -m -g users -G wheel <user>`
-| add user, base and root directory | `# useradd -g users -G wheel -b /home -d /home <user>` | `-m` create or move the home directory.<br/>`-g` User belongs to group; standard group is "users".<br/>`-G` user belongs to additional groups.<br/>`-s` user shell, for example, `/bin/zsh`. Careful, the login shell must be one of those listed in /etc/shells, otherwise the PAM module `pam_shell` will deny the login request.<br/>`-b` `--base-dir <path>`.<br/>`-d` `--home-dir <path>`.<br/>
+| add user | `# useradd -m -g users -G wheel <USER NAME>`
+| add user, base and root directory | `# useradd -g users -G wheel -b /home -d /home <USER NAME>` | `-m` create or move the home directory.<br/>`-g` User belongs to group; standard group is "users".<br/>`-G` user belongs to additional groups.<br/>`-s` user shell, for example, `/bin/zsh`. Careful, the login shell must be one of those listed in /etc/shells, otherwise the PAM module `pam_shell` will deny the login request.<br/>`-b` `--base-dir <path>`.<br/>`-d` `--home-dir <path>`.<br/>
+| add user that cannot login (e.g. for system daemon) | `# useradd -r -s /bin/false <USER NAME>`
 | move user home directory | `usermod -d /newhome/username username`
-| add user to group | `# usermod -aG <group> <user>`
-| add user to group | `# gpasswd -a <user> <group>`
+| add user to group | `# usermod -aG <group> <USER NAME>`
+| add user to group | `# gpasswd -a <user> <GROUP NAME>`
 | assign password to root account | `# passwd`
-| assign password to user account | `# passwd <user>`
-| create group | `# groupadd <group>`
-| modify existing user | `# usermod <user>`
-| remove user | `# userdel <user>`
-| reload user | `su - <user>` | Reload group assignments without having to logout, login. Requires that the user provides their password.
+| assign password to user account | `# passwd <USER NAME>`
+| create group | `# groupadd <GROUP NAME>`
+| modify existing user | `# usermod <USER NAME>`
+| remove user | `# userdel <USER NAME>`
+| reload user | `su - <USER NAME>` | Reload group assignments without having to logout, login. Requires that the user provides their password.
 
 | group | description
 | ----- | -----------

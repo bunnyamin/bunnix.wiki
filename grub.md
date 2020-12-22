@@ -4,6 +4,7 @@ GRUB could in some context refer to the old *GRUB 1* or the new *GRUB 2*. The ne
 GRUB could be installed with the `i386-pc` modules for `BIOS boot`, or the `x86_64-efi` for the `EFI boot`. Make sure the correct version is or both are installed.
 ## Source
 * [Free Software Foundation, GNU GRUB manual, last updated April 27, 2017](https://www.gnu.org/software/grub/manual/grub/)
+
 # Partition
 UEFI requires `GPT`, which BIOS can handle, while BIOS require `MBR`, which UEFI cannot handle.
 
@@ -13,10 +14,12 @@ UEFI requires `GPT`, which BIOS can handle, while BIOS require `MBR`, which UEFI
 | `512 MiB` | `FAT32`       | `boot (ef00)`      | ESP | ESP boot partition for UEFI.
 
 # Install
+
 ## EFI
 The computer must be in [UEFI boot mode](boot#uefi) when installing *GRUB* for *EFI*. The file system must be `vfat` or `fat32`.
 
 `grub-install --debug --target=x86_64-efi --efi-directory=/boot/esp --removable --recheck --bootloader-id=grub`
+* **NOTE** The `--removable` is only necessary if the drive is intended to be removed.
 * **NOTE** Not required to provide a device, for example, `/dev/sda`.
 
 UEFI boot search paths
@@ -33,7 +36,8 @@ Copy and rename `grubx64.efi` (no longer necessary?)
 ## MBR
 The computer must be in BIOS boot mode [(that is, not in UEFI boot mode)](boot#uefi) when installing *GRUB* for *BIOS legacy*. The file system could be for example `ext2`.
 
-`grub-install --debug --target=i386-pc --boot-directory=/boot/bios --recheck /dev/sda`
+`grub-install --debug --target=i386-pc --boot-directory=/boot/ --recheck /dev/sda`
+* **NOTE** The Grub installation creates the `grub` dictionary.
 * **NOTE** The device is not, for example, `/dev/sda1` or `/dev/sda2`.
 
 | error | cause |
@@ -59,6 +63,10 @@ If the root filesystem is on a LV, ensure the kernel parameter `root` points to 
 ## `/etc/grub.d/40_custom`
 ## [/etc/default/grub](../blob/master/grub/default)
 Available modules are found in the GRUB [installed](#install) subfolder `i386-pc` and `x86_64-efi`.
+
+* If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`.
+* If installing grub package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`.
+
 ### LUKS
 * systemd `GRUB_CMDLINE_LINUX="luks.uuid=<uuid> luks.name=x luks.options=discard rw"`
     * The luks.uuid could be prefixed with `rd` like `rd.luks.uuid`, which saves the UUID only during `initrd`.
@@ -67,6 +75,9 @@ Available modules are found in the GRUB [installed](#install) subfolder `i386-pc
     * The `:x` serves the same function as systemd `luks.name=x`, which is, the name of the `/dev/mapper` given to the device after decryption.
 
 ## `grub-mkconfig`
+
+* Generate configuration file `# grub-mkconfig -o /boot/grub/grub.cfg`.
+
 | error | cause | remedy
 | ----- | ----- | ------
 | `Failed to connect to lvmetad [file, directory, socket]` | The error message alerts the user that the LVM cache will not be used and a new scan will be performed. This should not affect `grub-mkconfig`. Problem occurs due to running `grub-mkconfig` in `chroot`. | The warning could be silenced by setting `use_lvmetad=1` to `use_lvmetad=0` in `/etc/lvm/lvm.conf`.

@@ -4,13 +4,21 @@ but still holding `Ctrl`, then press `C`. A prompt should appear `(qemu)` in to
 which the command `quit` ends the VM instance.
 
 ## Disk image
-Create (`create`) a file in raw format (`-f`) and 4096 GB in size `$ qemu-img create -f raw <file> 4G`.
+Create (`create`) a file in raw format (`-f`) and 10 GiB in size `$ qemu-img create -f raw <file> 4G`.
 
 Show information about the image `qemu-img info <file>` e.o.
 
     file format: raw
     virtual size: 10 GiB (10737418240 bytes)
     disk size: 4 KiB
+
+## Hardware
+### Audio
+* List all valid sound cards `qemu-system-x86_64 -soundhw help`.
+* The paramater `-soundhw <valid sound card>` is deprecated.
+* Use the parameter `-device <for most valid sound cards>`.
+  * For `hda` however two parameters must be provided `-device intel-hda -device hda-duplex`.
+  * For `pcspk` the parameter is `-machine pcspk-audiodev=<NAME>`.
 
 ## IOMMU (Input–Output Memory Management Unit)
 
@@ -23,14 +31,21 @@ Enable IOMMU in the Linux kernel:
 
 Prevent devices which cannot be passed through `iommu=pt`.
 
+## Network
+
+* [Network Setup](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/Network/)
+
+* Port forward from host to guest `-nic user,hostfwd=tcp::<HOST PORT>-<GUEST IP>:<GUEST PORT>`.
+  * The `nic` [parameter](https://www.qemu.org/2018/05/31/nic-parameter/) creates a basic Network Interface Controller.
+
 ## UEFI support
 
 * [OVMF for virtual machines](https://wiki.archlinux.org/index.php/Unified_Extensible_Firmware_Interface#OVMF_for_virtual_machines)
 
 * Arch Linux `pacman -S edk2-ovmf`
-* Copy the non-volatile variable store `$ cp /usr/share/edk2-ovmf/x64/OVMF_VARS.fd OVMF_VARS.local.fd`.
-* The ownership of `OVMF_VARS` has to be the same as the user who will execute the Qemu instance referencing the `OVMF_VARS`.
-* Add to qemu arguments `-drive if=pflash,format=raw,readonly,file=/usr/share/edk2-ovmf/x64/OVMF_CODE.fd -drive if=pflash,format=raw,file=OVMF_VARS.local.fd`
+* Copy the non-volatile variable store `$ cp /usr/share/edk2-ovmf/x64/OVMF_VARS.fd ~/vm/example.qemu.OVMF_VARS.fd `.
+* The owner of the `OVMF_VARS` has to be the same as the user who will execute the Qemu instance referencing the `OVMF_VARS`.
+* Add to qemu arguments `-drive if=pflash,format=raw,readonly,file=/usr/share/edk2-ovmf/x64/OVMF_CODE.fd -drive if=pflash,format=raw,file=example.qemu.OVMF_VARS.fd`.
 
 ## Example
 
@@ -40,10 +55,10 @@ Prevent devices which cannot be passed through `iommu=pt`.
 With [UEFI support](#UEFI-support).
 
     qemu-system-x86_64 -boot order=d -name EXAMPLE \
-      -enable-kvm -m 2G -cpu host -k sv \
+      -enable-kvm -m 2G -cpu host -device intel-hda -k sv \
       -daemonize -vnc :1 \
       -drive if=pflash,format=raw,readonly,file=/usr/share/edk2-ovmf/x64/OVMF_CODE.fd \
-      -drive if=pflash,format=raw,file=~/vm/OVMF_VARS.local.fd \
+      -drive if=pflash,format=raw,file=~/vm/example.qemu.OVMF_VARS.fd \
       -cdrom /obj/distro/release/2020.10.01-x86_64.iso \
       -drive file=~/vm/example.qemu.raw,format=raw,index=0,media=disk
 
@@ -58,7 +73,6 @@ The [VNC](vnc) connection:
     /usr/bin/sh -c 'vncviewer -SecurityTypes None -AcceptClipboard -SetPrimary \
       -SendClipboard -SendPrimary -FullColor -PreferredEncoding Tight \
       -QualityLevel 9 -CompressLevel 9 -DotWhenNoCursor localhost::<SSH PORT>49999'
-  
 
 ## Share directory between host and guest
 ### [Virtual FAT disk images](https://www.qemu.org/docs/master/system/images.html#virtual-fat-disk-images)
@@ -71,3 +85,8 @@ The method has some limitations, for example,
 * filenames must be within the ASCII 7-bit range,
 * the host cannot write to the directory when the guest is accessig the directory.
 
+# Debug
+
+| event | error | cause | consequence | remedy
+| ----- | ----- | ----- | ----------- | ------
+| Initializing the VM. | `Could not set up host forwarding rule 'tcp::<HOST PORT>-:<GUEST PORT>'` | The port is already in use. | Cannot initialize VM. | Close or change the port.

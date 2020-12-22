@@ -1,11 +1,29 @@
-# SSH (Secure SHell)
+# SSH (Secure Shell)
+
+* [SSH keys](https://wiki.archlinux.org/index.php/SSH_keys)
+* `sshd -t` "Test mode. Only check the validity of the configuration file and sanity of the keys.  This is useful for updating sshd reliably as configuration options may change.".
+
 # Server
 ## Configuration
 * [/etc/ssh/sshd_config](../blob/master/fhs/etc/ssh/sshd_config)
+
+### Connection
+Keep connection alive; prevent freezing.
+
+    # On server `/etc/ssh/sshd_config`
+    TCPKeepAlive yes
+    ClientAliveInterval 60
+    ClientAliveCountMax 1000
+
+    # On client `~/.ssh/ssh_config`
+    Host *
+      ServerAliveInterval 100
+
 ### `systemd`
 * ~~`/lib/systemd/system/sshd.service`~~
 
->As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management), OpenSSH 8.0p1-3 has removed support for the [/systemd/system/sshd.socket](../blob/master/fhs/etc/systemd/system/sshd.socket) due to it being susceptible to denial of service.
+The`systemctl enable sshd.socket` only invokes [SSH](ssh) when a connection is attempted to be established. As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management)
+> OpenSSH 8.0p1-3 has removed support for the [/systemd/system/sshd.socket](../blob/master/fhs/etc/systemd/system/sshd.socket) due to it being susceptible to denial of service.
 
 # Client
 
@@ -15,7 +33,8 @@
 * Add the server public key to known hosts `~/.ssh/known_hosts`.
   * If `HashKnownHosts yes` then re-hash the known hosts `ssh-keygen -Hf ~/.ssh/known_hosts`.
 
-Ensure remote permissions:
+Ensure remote permissions:94.237.110.67 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN3ZPNgMKz9khZs0CDw5Reh1mrQLmODP8PsgX3BbGCkb
+
 * `$ chmod 700 ~/.ssh/`
 * `$ chmod 400 ~/.ssh/authorized_hosts `
 
@@ -29,21 +48,28 @@ Ensure remote permissions:
 * `HashKnownHosts no`
 * `StrictHostKeyChecking yes`
 
+# Server
+
+* Add the user public key to `$ ~/.ssh/authorized_keys` for user's account on server, for example `ssh-ed25519 <PUBLIC KEY> <COMMENT>`.
+* Generate host keys for each algorithm that does not already exist `ssh-keygen -A`. If one or more key types already exist, and is to be updated, remove them and then re-generate new keys.
+
 # Key
 
 | command | example | comment
 | ------- | ------- | -------
-| generate ED25519 | `$ ssh-keygen -t ed25519 -C "<COMMENT>" -f "<FILE>"` | ED25519 when backward compatibility is not required.
-| generate RSA | `$ ssh-keygen -t rsa -b 4096 -C "<COMMENT>" -f "<FILE>"` | RSA when backward compatibility is required.
-| change password | `$ ssh-keygen -p -f ~/<FILE>`
-| copy key to server | `$ ssh-copy-id -n -i ~/<FILE> -p <PORT> <USER>@<IP, DOMAIN NAME>`
-| copy key to server (manually) | Generate the public key `ssh-keygen -y -f ~/.ssh/id_rsa > ~/.ssh/id_rsa.pub` and add it to the `$ ~/.ssh/authorized_keys` on the server.
+| Generate ED25519 | `$ ssh-keygen -t ed25519 -C "<COMMENT>" -f "<FILE>"` | ED25519 when backward compatibility is not required.
+| Generate RSA | `$ ssh-keygen -t rsa -b 4096 -C "<COMMENT>" -f "<FILE>"` | RSA when backward compatibility is required.
+| Change password | `$ ssh-keygen -p -f ~/<FILE>`
+| Copy key to server | `$ ssh-copy-id -n -i ~/<FILE> -p <PORT> <USER>@<IP, DOMAIN NAME>`. 
+| Output public key from private key | Read a private OpenSSH format file and print an OpenSSH public key to stdout `ssh-keygen -y -f ~/.ssh/id_rsa > ~/.ssh/id_rsa.pub`.
 
 Ensure permission is read-only to all keys stored locally:
 * `$ chmod 400 <PRIVATE KEY>`
 * `$ chmod 400 <PUBLIC KEY>.pub`
 
 The keys could be `read` and `write` (`6`), but removed `write` in order to prevent accidentally overwriting.
+
+* Change password of a key `$ ssh-keygen` or `$ ssh-keygen -p [-P old_passphrase] [-N new_passphrase] [-f keyfile]`.
 
 # Debug
 | test | example
@@ -52,6 +78,7 @@ The keys could be `read` and `write` (`6`), but removed `write` in order to prev
 
 | event | error | cause | remedy
 | ----- | ----- | ----- | ------
+| boot  | Bind to port <PORT> on <IP> failed: Cannot assign requested address. | The SSHD cannot assign the `ListenAddress` because the network reouting is not set up. | Remove the `ListenAddress` or set up network routing.
 | | `mkdir: cannot create directory '.ssh': Permission denied` | The permission to and/or ownership of the directory to the user account or `.ssh` is restricted or does not belong to the user. | 
 | | `sh: .ssh/authorized_keys: Permission denied)` | The permission to and/or ownership of the directory to the user account or `.ssh` is restricted or does not belong to the user. | 
 | [copy key to server](#key) | Permission denied (publickey).` | The server prevents `PasswordAuthentication`, which prevents remote login. If a user is to copy their key to their account then they must be able to log in to their account. | 

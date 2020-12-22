@@ -25,19 +25,19 @@ Make sure mounted devices are unmounted.
 | fat32 label | `dosfslabel /dev/<DEVICE> <NAME>`
 | destroy filesystem | `wipefs -a /dev/<DEVICE>`, then create a new filesystem over the entire device, and if necesary delete the new filesystem.
 | ext4 | `mkfs.ext4 /dev/<DEVICE>`
-| ext4 label | `e2label /dev/sd_4 <NAME>`
+| ext4 label | `e2label /dev/<DEVICE> <NAME>`
 | swap | `mkswap /dev/<DEVICE>`
 | swap label | `swaplabel -L <NAME> /dev/<DEVICE>`
 | swap "mount" | `swapon <DEVICE>`
 | swap "umount" | `swapoff -a`
 
 ## Multiboot
-| number | start (sector) | end (sector) | size | file system (gdisk / parted) | name | flags (parted) | comment
+| number | start (sector) | end (sector) | size | file system (gdisk / parted) | name | flags (parted) | label | comment
 | ------ | ----- | --- | ---- | ---------- | ---- | ---- | -------
-| 1. | 2048 | 4095 | 1MiB | EF02 BIOS boot partition / unformatted | bios | bios_grub | The `BIOS` boot partition. Used by [GRUB](grub) to store the boot code. Only switching on the boot flag on the protective `MBR` partition might not be enough.
-| 2. | 4096 | 1052671 | 512MiB | EF00 EFI System / fat32 | esp | boot, esp | The `ESP` stores `EFI` boot loaders.
-| 3. | 1052672 | 9441279 | 4GiB | 8200 Linux swap / linux-swap(v1) | swap |
-| 4. | 9441280 | ... | 2GiB | ext4 | data |
+| 1. | 2048 | 4095 | 1MiB | EF02 BIOS boot partition / unformatted | bios | bios_grub | (none) | The `BIOS` boot partition. Used by [GRUB](grub) to store the boot code. Only switching on the boot flag on the protective `MBR` partition might not be enough.
+| 2. | 4096 | 1052671 | 512MiB | EF00 EFI System / fat32 | esp | boot, esp | ESP | The `ESP` stores `EFI` boot loaders.
+| 3. | 1052672 | 9441279 | 4GiB | 8200 Linux swap / linux-swap(v1) | swap | swap | 
+| 4. | 9441280 | ... | 2GiB | ext4 | data | data |
 
 ### Gdisk
 For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php/Multiboot_USB_drive#Hybrid_UEFI_GPT_.2B_BIOS_GPT.2FMBR_boot), partitions 1-3 are required as minimum.
@@ -201,6 +201,16 @@ Calculate the correct alignment using the formula `(optimal_io_size + alignment_
 
 ### Swappiness
 * https://www.kernel.org/doc/Documentation/sysctl/vm.txt
+
+>swappiness
+>This control is used to define how aggressive the kernel will swap
+memory pages.  Higher values will increase aggressiveness, lower values
+decrease the amount of swap.  A value of 0 instructs the kernel not to
+initiate swap until the amount of free and file-backed pages is less
+than the high water mark in a zone.
+>
+>The default value is 60.
+
 * Get the current value `$ cat /proc/sys/vm/swappiness`
   * Value 1 Sharply reduce swap inclination.
   * Value 0 Use all available RAM before starting to write to swap.

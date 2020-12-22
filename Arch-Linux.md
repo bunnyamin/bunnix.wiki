@@ -2,7 +2,7 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 
 # General installation
 *Confirmed*
-* Installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`, `5.8.12-arch1-1`, `5.8.14-arch1-1`.
+* Installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`, `5.8.12-arch1-1`, `5.8.14-arch1-1`, `5.9.14-arch1-1`.
 * Upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`, `5.1.15-arch1-1-ARCH`, `5.2.5-arch1-1-ARCH`, `5.2.9-arch1-1-ARCH`, `5.3.1-arch1-1-ARCH`, `5.3.7-arch1-2-ARCH`, `5.4.2-arch1-1`, `5.4.6-arch3-1`, `5.5.6-arch1-1`, `5.6.8-arch1-1`, `5.7.7-arch1-1`, `5.7.11-arch1-1`, `5.9.2-arch1-1`, `5.9.11-arch2-1`.
 
 ## Distribution and version, and other system information
@@ -34,8 +34,7 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
    * [timedatectl](systemd#timedatectl)
 7. Select pacman [mirrorlist](#mirrorlist)
 8. [pacstrap](#pacstrap)
-    * Install basic necessary [packages](#package).
-9. `genstab -U /mnt >> /mnt/etc/fstab`
+9. `genfstab -U /mnt >> /mnt/etc/fstab`
     * This could be done after changed root, however see [fstab](fstab) for possible problems.
 10. Change root `arch-chroot /mnt`
 11. Install [packages](#package) necessary for [configuration](#configuration).
@@ -49,7 +48,7 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
     * [bumblebee](#bumblebee)
     * [diskless node, workstation](#diskless-node-workstation-system)
     * [kvm](#kvm)
-    * [vps](#vps)
+    * [server](#server)
     * [xorg](#xorg)
 
 ## Pacman
@@ -58,11 +57,11 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 * Install package `# pacman -U <package name>.pkg.tar.xz`.
 
 Other useful commands to keep in mind:
+* Query the package database (`-Q`) and print installed packages (`-d`) neither required nor optionally required by any currently installed package (`-t`) `pacman -Qdt <package name>`.
+* Query the package database (`-Q`) for owner (`-o`) of program `pacman -Qo <program name>`.
+* Query the package database (`-Q`) and list all of its paths (`-l`) of program `pacman -Ql <package name>`.
 * Remove package, but not its dependencies `pacman -R <package name>`.
 * Remove package, and its dependencies `pacman -Rcns <package name>`.
-* Show unused packages `pacman -Rcns <package name>`.
-* Query the package database (`-Q`) Print installed packages (`-d`) neither required nor optionally required by any currently installed package (`-t`).
-* Query the package database (`-Q`) for owner (`-o`) of program `pacman -Qo <program name>`.
 
 ### Mirrorlist
 * The mirrorlist directory `/etc/pacman.d/mirrorlist`.
@@ -79,9 +78,25 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 * AUR build tools `base-devel`.
 * The Linux kernel `linux`.
 * Firmware files for Linux `linux-firmware`.
-* Install [packages](#package) necessary for [configuration](#configuration).
+* sudo
 
 ## Package
+### Audio
+| package | description
+| ------- | -----------
+| [alsa-lib](https://archlinux.org/packages/extra/x86_64/alsa-lib/) | An alternative implementation of Linux sound support.
+| [alsa-topology-conf](https://archlinux.org/packages/extra/any/alsa-topology-conf/) | ALSA topology configuration files.
+| [alsa-utils](https://archlinux.org/packages/extra/x86_64/alsa-utils/) | Advanced Linux Sound Architecture - Utilities.
+| [alsa-ucm-conf](https://archlinux.org/packages/extra/any/alsa-ucm-conf/) | ALSA Use Case Manager configuration (and topologies).
+| [asoundconf](https://archlinux.org/packages/community/any/asoundconf/) | Utility to read and change the user's ALSA library configuration.
+| [libpulse](https://archlinux.org/packages/extra/x86_64/libpulse/) | A featureful, general-purpose sound server (client library). Includes `pactl`.
+| [Pulseaudio](https://www.archlinux.org/packages/extra/x86_64/pulseaudio/) | A featureful, general-purpose sound server.
+| [Pulseaudio ALSA](https://archlinux.org/packages/extra/x86_64/pulseaudio-alsa/) | ALSA Configuration for PulseAudio.
+| [Pulseaudio ALSA card profiles](https://archlinux.org/packages/extra/x86_64/alsa-card-profiles/) | ALSA card profiles shared by PulseAudio.
+| [Pulseaudio RTP](https://archlinux.org/packages/extra/x86_64/pulseaudio-rtp/) | RTP and RAOP support for PulseAudio.
+| [PulseAudio Volume Control](https://archlinux.org/packages/extra/x86_64/pavucontrol/) | PulseAudio Volume Control.
+| [Pulsemixer](https://archlinux.org/packages/community/any/pulsemixer/) | CLI and curses mixer for pulseaudio.
+
 ### Diskless
 | package | description
 | ------- | -----------
@@ -131,6 +146,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [man-db](https://www.archlinux.org/packages/core/x86_64/man-db/) | A utility for reading man pages.
 | [mc](https://www.archlinux.org/packages/community/x86_64/mc/) | A file manager that emulates Norton Commander.
 | [nano](https://www.archlinux.org/packages/core/x86_64/nano/) | Pico editor clone with enhancements.
+| [ncdu](https://www.archlinux.org/packages/community/x86_64/ncdu/) | Disk usage analyzer with an ncurses interface.
 | [xterm](https://www.archlinux.org/packages/extra/x86_64/xterm/) | X Terminal Emulator.
 
 ### Network
@@ -141,7 +157,8 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [core/wpa_supplicant](https://www.archlinux.org/packages/core/x86_64/wpa_supplicant/) | A utility providing key negotiation for `WPA` [wireless networks](network#wireless).
 | [ethtool](https://www.archlinux.org/packages/extra/x86_64/ethtool/) | Utility for controlling [network](network) drivers and hardware.
 | [dhclient](https://www.archlinux.org/packages/extra/x86_64/dhclient/) | A standalone `DHCP` client from the `dhcp` package.
-| [dhcpcd](https://www.archlinux.org/packages/core/x86_64/dhcpcd/) | RFC2131 compliant DHCP client daemon.
+| [dhcpc](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | A DHCP **server daemon**, and relay agent.
+| [dhcpcd](https://www.archlinux.org/packages/core/x86_64/dhcpcd/) | RFC2131 compliant DHCP **client daemon**.
 | [inetutils](https://www.archlinux.org/packages/core/x86_64/inetutils/) | A collection of common network programs, such as `hostname`.
 | [ldns](https://www.archlinux.org/packages/core/x86_64/ldns/) | Fast [DNS](dns) library supporting recent RFCs.
 | `netcat` | To verify [ports](network#port); GNU ([gnu-netcat](https://www.archlinux.org/packages/extra/x86_64/gnu-netcat/)) or BSD ([openbsd-netcat](https://www.archlinux.org/packages/community/x86_64/openbsd-netcat/)).
@@ -188,8 +205,8 @@ A minimal configuration to expand depending on additional functional requirement
 | file | package | configure
 | ---- | ------- | ---------
 | `/etc/adjtime` | (base) | Adjust the hardware clock from the system clock with the assumption that the hardware clock is in UTC: `# hwclock --systohc --utc`.
-| `/boot/grub/grub.cfg` | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | After [grub-install](grub#install), generate a grub configuration file with [grub-mkconfig](grub#grub-mkconfig) `# grub-mkconfig -o /boot/grub/grub.cfg`.
-| [/etc/default/grub](../blob/master/fhs/etc/default/grub) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub). If installing [grub](grub) package from an existing Arch Linux: `pacman --root "/mnt" --dbpath "/mnt/var/lib/pacman" -S grub`. If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`. Configure grub.
+| `/boot/grub/grub.cfg` | [grub-install](grub#install), generate a grub configuration file with [grub-mkconfig](grub#grub-mkconfig).
+| [/etc/default/grub](../blob/master/fhs/etc/default/grub) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub), and configure grub.
 | `/etc/fstab` | (base) | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where `-U` to use UUID or `-L` to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab). Ensure that options are provided for basic devices ands paths, especially `/boot`. If using [swap file](swap#file) add its entry to the fstab `/swap none swap defaults 0 0 >> /etc/fstab`.
 | `/etc/hostname` | (base) | Edit file in a text editor; add `<hostname>`. Alternatively, use [systemd](systemd) `# hostnamectl set-hostname <hostname>`.
 | `/etc/hosts` | (base) | Edit file in a text editor: `127.0.0.1 <hostname>.localdomain <hostname>`.
@@ -319,7 +336,7 @@ Assuming network configuration:
 | [/etc/nfs.conf](../blob/master/fhs/etc/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfsconf).
 | [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 | [/etc/nsswitch](../blob/master/fhs/etc/nsswitch.conf) | (base?) | Should not be necessary to configure.
-| [/root/.ssh/sshd_config](../blob/master/fhs/etc/ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic or `systemctl enable sshd.socket`, which only invokes [SSH](ssh) when a connection is attempted to be established. The `systemctl enable sshd.service` did not start on boot. Configure at least `ListenAddress` and `Port`.
+| [/root/.ssh/sshd_config](../blob/master/fhs/etc/ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic.
 | [/etc/systemd/system/netctl.static.service](../blob/master/fhs/etc/systemd/system/netctl.static.service) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/udev/rules.d/10-network.rules](../blob/master/fhs/etc/udev/rules.d/10-network.rules) | (base) | Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
 | [/srv/tftp/netboot/grub/grub.cfg](../blob/master/fhs/srv/tftp/netboot/grub/grub.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
@@ -342,7 +359,8 @@ Assuming network configuration:
 ## Remote desktop
 Setup a [VNC](vnc).
 
-## VPS
+## Server
+### VPS
 Expanded from the [basic configuration](#basic). 
 
 Assuming
@@ -357,24 +375,44 @@ to expand and shrink it as needed.
     sda
     ├─sda1
     ├─sda2  vfat  FAT32 ESP   abcd-ef01
-    └─sda4  ext4  1.0   data  47363a4c-32ec-4fec-bee4-f739cafb4f2d  10G  50% /
-
+    └─sda4  ext4  1.0   data  01234567-89ab-cdef-0123-456789abcdef  10G  50% /
     sdb
-    └─sdb1  ext4  1.0   data  47363a4c-32ec-4fec-bee4-f739cafb4f2d  40G  10% /
+    └─sdb1  ext4  1.0   data  abcdef01-2345-6789-abcd-ef0123456789  40G  10% /
 
 Install packages for VPS configuration:
-* arch-install-scripts
-* efibootmgr
-* grub
+* dhcpcd (`# systemctl enable dhcpcd`)
 * man-db
-* man-pages
-* nano
 * mc
+* nano
+* ncdu
 * nftables
 * openresolv
 * openssh
-* parted
-* sudo
+* rsync (for user `admin`)
+
+### Security
+
+* StackExchange Information Security [NMAP - Closed vs Filtered](https://security.stackexchange.com/questions/182504/nmap-closed-vs-filtered)
+* StackExchange Unix & Linux [Why are some ports reported by nmap filtered and not the others?](https://unix.stackexchange.com/questions/136683/why-are-some-ports-reported-by-nmap-filtered-and-not-the-others)
+
+The result of a scan depents on the type of scan. Multiple options may be required for a conclusive result.
+For example, a reported state of "filtered" indicates that `nmap` could not determine whether or not the port is open because packet filtering prevents its probes from reaching the port.
+
+* Scan server for selected open ports `nmap <SERVER IP>`.
+* Scan server for all open ports `nmap -p 0-65535 <SERVER IP>`.
+* TCP SYN scan (`sS`) server with root privilegas `# nmap -sS <SERVER IP>`
+* UDP scan (`sU`) server with root privilegas for `# nmap -sS <SERVER IP>`
+* TCP ACK scan (`sA`) server with root privilegas `# nmap -sS <SERVER IP>`
+
+A SYN scan that results in "filtered" which can be because of a firewall. 
+* Attempt to determine the status of the port `nmap -sV <SERVER IP>` or `nmap -A <SERVER IP>`
+* Attempt to bypass the firewall `nmap --tcp-flags SYN,FIN <SERVER IP>`
+
+
+
+ (-sS) 
+ --packet-trace
+ --packet-trace
 
 ## Xorg
 Expanded from the [basic configuration](#basic).

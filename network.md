@@ -40,7 +40,7 @@
 ## Port
 | command | example
 | ------- | -------
-| list ports listing for TCP and UDP | `ss -ltu`
+| list processes (`p`) listing (`l`) on numerical (`n`) ports for TCP (`t`) and UDP (`u`) | `ss -ltunp`
 
 # Debug
 For the return values in the examples, given:
@@ -62,6 +62,15 @@ For the return values in the examples, given:
 | ----- | ----- | ------
 |  `Code 1 "Unspecific Reason" "We don’t know what’s wrong"`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: authenticate with <MAC ADDRESS>`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: send auth to <MAC ADDRESS> (try 1/3)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: authenticated`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: associate with <MAC ADDRESS> (try 1/3)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: RX AssocResp from <MAC ADDRESS> (capab=0x431 status=0 aid=4)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: associated`<br/>`Nov 29 01:16:38 <hostname> kernel: <WIRELESS DEVICE>: Limiting TX power to 20 (20 - 0) dBm as advertised by <MAC ADDRESS>`<br/>`Nov 29 01:16:38 <hostname> kernel: <WIRELESS DEVICE>: deauthenticating from <MAC ADDRESS> by local choice (Reason: 1=UNSPECIFIED)`<br/> | unknown | [pinging?](https://forums.gentoo.org/viewtopic-p-7192006.html#7192006) Cannot confirm whether the connection worked or the ping caused the connection to work. The `ip addr` did not show an assigned IPv4 address for <WIRELESS DEVICE>, however, an attempt to test the connection with `ping -c 3 8.8.8.8` resulted in success.
 | `RTNETLINK answers operation not possible due to RF-kill` | | `rfkill unblock all`
+
+## Traffic
+* `tcpdump -i <NETWORK INTERFACE>eth0 -nn -s<INTEGER>0 -v -A port <PORT>80`
+  * Do not resolve hostname (`-n`) and port name (`-nn`).
+  * Decode package as Ascii (`-A`).
+  * Truncate the "snap" length of the package "snaplen" (`-s`), where `0` represents the default value of `262144` bytes.
+  * Filter packages that are not TCP (`tcp` or `proto 6`).
+  * Filter packages that are not UDP (`udp` or `proto 17`).
+  * The `host` parameter captures all incoming and outcoming traffic to host. The parameters `src` and `dst` captures traffic to and from the host respectively.
 
 # Wireless
 * `iw` [Linux Wireless](https://wireless.wiki.kernel.org/en/users/documentation/iw)
