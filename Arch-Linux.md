@@ -1,9 +1,5 @@
-Always do a quick comparison to the official Arch Linux [Installation guide](https://wiki.archlinux.org/index.php/installation_guide) before a new complete installation. 
-
 # General installation
-*Confirmed*
-* Installation: `4.8.11-1-ARCH`, `4.8.12-3-ARCH`, `4.13.11-1-ARCH`, `4.13.12-1-ARCH`, `4.14.15-1-ARCH`, `5.8.12-arch1-1`, `5.8.14-arch1-1`, `5.9.14-arch1-1`.
-* Upgrade: `4.15.9-1-ARCH`, `4.17.2-1-ARCH`, `4.19.8-arch1-1-ARCH`, `5.1.15-arch1-1-ARCH`, `5.2.5-arch1-1-ARCH`, `5.2.9-arch1-1-ARCH`, `5.3.1-arch1-1-ARCH`, `5.3.7-arch1-2-ARCH`, `5.4.2-arch1-1`, `5.4.6-arch3-1`, `5.5.6-arch1-1`, `5.6.8-arch1-1`, `5.7.7-arch1-1`, `5.7.11-arch1-1`, `5.9.2-arch1-1`, `5.9.11-arch2-1`.
+Always do a quick comparison to the official Arch Linux [Installation guide](https://wiki.archlinux.org/index.php/installation_guide) before a new complete installation.
 
 ## Distribution and version, and other system information
 * `lsb_release -a`
@@ -62,6 +58,7 @@ Other useful commands to keep in mind:
 * Query the package database (`-Q`) and list all of its paths (`-l`) of program `pacman -Ql <package name>`.
 * Remove package, but not its dependencies `pacman -R <package name>`.
 * Remove package, and its dependencies `pacman -Rcns <package name>`.
+* Remove all cached packages `paccache -rk0`.
 
 ### Mirrorlist
 * The mirrorlist directory `/etc/pacman.d/mirrorlist`.
@@ -185,6 +182,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify `UEFI Firmware Boot Manager Variables`.
 | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [GNU GRand Unified Bootloader (2)](grub).
 | [man-pages](https://www.archlinux.org/packages/core/any/man-pages/) | Linux man pages.
+| [pacman-contrib ](https://archlinux.org/packages/community/x86_64/pacman-contrib/) | Contributed scripts and tools for pacman systems.
 | [sudo](https://www.archlinux.org/packages/core/x86_64/sudo/) | Give certain users the ability to run some commands as root.
 
 ### Virtualization
@@ -388,6 +386,7 @@ Install packages for VPS configuration:
 * nftables
 * openresolv
 * openssh
+* pacman-contrib
 * rsync (for user `admin`)
 
 ### Security
@@ -444,8 +443,9 @@ If problems occur at the boot up stage then add the arguments `debug` amd `ignor
 
 | event | error | cause | consequence | remedy
 | ----- | ----- | ----- | ----------- | ------
-| `pacman -S <package>` | `[package]: signature from "[developer] <developer>" is unknown trust` | | | update archlinux certificates `# pacman -Sy archlinux-keyring`
-| `pacman -S <package>` | `error: lib__: signature from "Author <author@arhclinux.org>" is unknown truest`<br/>`FIile /var/cache/pacman/pkg/lib__.pkg.tar.xz is corrupted (invalid or corrupted package (PGP signature))` | | | update archlinux certificates `# pacman -Sy archlinux-keyring`
-| `checking keys in keyring`<br/>`downloading required keys...` | `error: key "CEB167EFB5722BD6" could not be looked up remotely`<br/>`error: required key missing from keyring`<br/>`error: failed to commit transaction (unexpected error)`<br/>`Errors occurred, no packages were upgraded.` | | | update archlinux certificates `# pacman -Sy archlinux-keyring`
+| `pacman -S <package>` | `[package]: signature from "[developer] <developer>" is unknown trust` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
+| `pacman -S <package>` | `error: lib__: signature from "Author <author@arhclinux.org>" is unknown truest`<br/>`FIile /var/cache/pacman/pkg/lib__.pkg.tar.xz is corrupted (invalid or corrupted package (PGP signature))` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
+| `pacman -S <package>` | `error: failed to init transaction (unable to lock database)`<br/>`error: could not lock database: File exists`<br/>`if you're sure a package manager is not already running, you can remove /var/lib/pacman/db.lck` | | | Remove file `rm /var/lib/pacman/db.lck`.
+| `checking keys in keyring`<br/>`downloading required keys...` | `error: key "CEB167EFB5722BD6" could not be looked up remotely`<br/>`error: required key missing from keyring`<br/>`error: failed to commit transaction (unexpected error)`<br/>`Errors occurred, no packages were upgraded.` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
 
 

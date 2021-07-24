@@ -9,6 +9,8 @@
 | add user to group | `# gpasswd -a <user> <GROUP NAME>`
 | assign password to root account | `# passwd`
 | assign password to user account | `# passwd <USER NAME>`
+| show all groups | `# cat /etc/group`
+| show a specific user's groups | `# groups <USER NAME>`
 | create group | `# groupadd <GROUP NAME>`
 | modify existing user | `# usermod <USER NAME>`
 | remove user | `# userdel <USER NAME>`
