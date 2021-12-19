@@ -104,6 +104,16 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Tools for network block devices, allowing you to use remote block devices over `TCP/IP`. Necessary for the server and the client [mkinitcpio hook nbd](mkinitcpio#nbd).
 | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Support programs for [Network File Systems](nfs). Necessary for [NFS](nfs) server and client.
 
+### File management
+| package | description
+| ------- | -----------
+| [binutils](https://archlinux.org/packages/core/x86_64/binutils/) | A set of programs to assemble and manipulate binary and object files. For example, `ar`.
+| [dpkg](https://archlinux.org/packages/community/x86_64/dpkg/) | The Debian Package Manager tools.
+| [mc](https://www.archlinux.org/packages/community/x86_64/mc/) | A file manager that emulates Norton Commander.
+| [ncdu](https://www.archlinux.org/packages/community/x86_64/ncdu/) | Disk usage analyzer with an ncurses interface.
+| [rpmextract](https://archlinux.org/packages/extra/any/rpmextract/) | Script to convert or extract RPM archives (contains rpm2cpio). Contains `rpm2cpio`.
+| [xz](https://archlinux.org/packages/core/x86_64/xz/) | Library and command line tools for XZ and LZMA compressed files.
+
 ### Firmware
 | package | description
 | ------- | -----------
@@ -141,9 +151,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | ------- | -----------
 | [cryptsetup](https://www.archlinux.org/packages/core/x86_64/cryptsetup/) | Userspace setup tool for transparent encryption of block devices using `dm-crypt` ([cryptsetup](cryptsetup)).
 | [man-db](https://www.archlinux.org/packages/core/x86_64/man-db/) | A utility for reading man pages.
-| [mc](https://www.archlinux.org/packages/community/x86_64/mc/) | A file manager that emulates Norton Commander.
 | [nano](https://www.archlinux.org/packages/core/x86_64/nano/) | Pico editor clone with enhancements.
-| [ncdu](https://www.archlinux.org/packages/community/x86_64/ncdu/) | Disk usage analyzer with an ncurses interface.
 | [xterm](https://www.archlinux.org/packages/extra/x86_64/xterm/) | X Terminal Emulator.
 
 ### Network
@@ -165,6 +173,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Free version of the [SSH](ssh) connectivity tools.
 | [openresolv](https://www.archlinux.org/packages/core/any/openresolv/) | resolv.conf management framework (resolvconf).
 | [tcpdump](https://www.archlinux.org/packages/extra/x86_64/tcpdump/) | Powerful command-line packet analyzer.
+| [wireguard-tools](https://archlinux.org/packages/extra/x86_64/wireguard-tools/) | Next generation secure network tunnel - tools for configuration.
 | [wireshark-cli](https://www.archlinux.org/packages/community/x86_64/wireshark-cli/) | Network traffic and protocol analyzer/sniffer - CLI tools and data files.
 
 ### Storage
@@ -182,7 +191,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [efibootmgr](https://www.archlinux.org/packages/core/x86_64/efibootmgr/) | Tool to modify `UEFI Firmware Boot Manager Variables`.
 | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [GNU GRand Unified Bootloader (2)](grub).
 | [man-pages](https://www.archlinux.org/packages/core/any/man-pages/) | Linux man pages.
-| [pacman-contrib ](https://archlinux.org/packages/community/x86_64/pacman-contrib/) | Contributed scripts and tools for pacman systems.
+| [pacman-contrib ](https://archlinux.org/packages/community/x86_64/pacman-contrib/) | Contributed scripts and tools for pacman systems. For example, `paccache`.
 | [sudo](https://www.archlinux.org/packages/core/x86_64/sudo/) | Give certain users the ability to run some commands as root.
 
 ### Virtualization

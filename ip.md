@@ -26,6 +26,8 @@
 | link status | `$ ip link [show] [DEVICE]`
 
 # gateway
+The `default` is an alias for `0.0.0.0/0`.
+
 | command | example | comment
 | ------- | ------- | -------
 | add gateway route | `# ip route add 192.168.0.1 dev <DEVICE>`
@@ -38,6 +40,8 @@
 | list all routing tables | `# ip route show table all`
 | list assigned routes | `# ip route show`
 | remove route | `# ip route del <IP>/<CIDR>`
+
+`netstat -rn`
 
 # troubleshooting
 

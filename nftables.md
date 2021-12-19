@@ -1,5 +1,13 @@
 # nftables
 
-* List current rules: `# nft list ruleset`.
+| command | example | comment
+| ------- | ------- | -------
+| List current parsed and loaded rules. | `nft list ruleset` |
+| Parse and load [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf). | `systemctrl start nftables` |
 
-For configuration examples, see [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf).
+Debug
+
+`log prefix "[nftables] Inbound Denied: " flags all counter drop`
+`journalctl -k | grep "Outbound Denied: "`
+
+syntax errors `systemctrl status nftables`

@@ -1,4 +1,7 @@
 # Configuration
+
+* [DNS](dns)
+
 ## ARP
 * [ip](ip#arp)
 
@@ -19,16 +22,18 @@
 | list wireless interfaces | `$ iw dev`
 | MAC address for interface | `$ cat /sys/class/net/eno1/address`
 
-## DNS
-* [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf)
-
-| error | cause | remedy
-| ----- | ----- | ------
-| `Could not resolve host` | | Analyze the `resolve.conf` and `resolvconf.conf` files.
-
 ## Gateway
 * [ip](ip)
 * [netctl](netctl)
+
+
+`0.0.0.0/1` overrides the default gateway `0.0.0.0/0`.
+
+`0.0.0.0/1` covers IP addresses `0.0.0.0`..`127.255.255.255`
+`128.0.0.0/1` covers IP addresses `128.0.0.0`..`255.255.255.255`
+
+Together the cover all of `0.0.0.0/0`
+
 
 ## IP
 * [ip](ip)
@@ -56,7 +61,7 @@ For the return values in the examples, given:
 | What is the corresponding `hostname` to `IP`? | `$ getent hosts 192.168.0.101` -> `192.168.0.101 nd1.localdomain server servernd1`
 | What is the corresponding `IP` to `hostname`? | `$ getent ahosts client1` -> `192.168.1.102 STREAM client1.localdomain ...`
 | Is the `IP` reachable? | `$ ping -c 3 192.168.0.101` -> `... 3 packets transmitted, 3 received, 0% packet loss, time 2023ms`
-| Is the `IP` reachable through the `DNS`? | `$ ping -c 3 server.localdomain` -> `... 3 packets transmitted, 3 received, 0% packet loss, time 2017ms`
+| Is the `IP` reachable through the `DNS`? | `$ ping -c 3 server.domain` -> `... 3 packets transmitted, 3 received, 0% packet loss, time 2017ms`
 
 | error | cause | remedy
 | ----- | ----- | ------
