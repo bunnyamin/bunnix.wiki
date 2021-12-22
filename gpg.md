@@ -31,7 +31,7 @@ From input:
 From keyserver:
 * `gpg --recv-keys <fingerprint>`
 
-From specific keyserver, note the key server is represented as a string:
+From specific keyserver, note that the key server is represented as a string:
 * `gpg --keyserver '<key server>' --recv-keys <fingerprint>`
 * For key servers, see `https://sks-keyservers.net/`. For example, `hkp://pool.sks-keyservers.net:80`.
 

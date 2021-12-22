@@ -16,32 +16,44 @@
 2.  [Unpack the debian package](dpkg).
 3.  Control the data integrity of the package.
     * The public key from [NordVPN public key](https://downloads.nordvpn.com/keys/pgp.pub)
-      belongs to `support@nordvpn.com`. Importing the key to GPG and then
+      belongs to `support@nordvpn.com`. Importing the key to [GPG](gpg) and then
       veryfing the `_gpgbuilder` (signed message) results in
       `Can't check signature: No public key`.
-    * Instead, `gpg --verify _gpgbuilder` returns information about the RSA key
-      `6B219E535C964CA1`. Use it to download the public key that belongs to
-      `admin@nordvpn.com`, `gpg --receive-keys 6B219E535C964CA1`.
+    * Instead, `gpg --verify _gpgbuilder` and use the information about the RSA
+      key `6B219E535C964CA1` to download the public key
+      `gpg --receive-keys 6B219E535C964CA1`. The key belongs to
+      `admin@nordvpn.com`.
 4.  Extract `data.tar.gz`:
-    * `var/lib/nordvpn/data`             to `/var/lib/nordvpn/`
+    * `var/lib/nordvpn`                  to `/var/lib/`
     * `usr/bin/nordvpn`                  to `/usr/bin/`
     * `usr/sbin/nordvpnd`                to `/usr/bin/`
-    * `usr/lib/systemd/system`           to `/usr/lib/systemd/system`
+    * `usr/lib/systemd/system/*`         to `/usr/lib/systemd/system`
     * `usr/share/man/man1/nordvpn.1.gz`  to `/usr/share/man/man1/nordvpn.1.gz`
-5.  Make the data directory immutable
-    * `chattr -i /var/lib/nordvpn/data/*`
-6.  Create `/usr/lib/sysusers.d/nordvpn-bin.conf` with content:
+5.  Create `/usr/lib/sysusers.d/nordvpn-bin.conf` with content:
     * `g nordvpn - -`
+6.  Change file attributes:
+    * `chattr -i /var/lib/nordvpn/data/*`
+    * `chmod 644 /usr/lib/sysusers.d/nordvpn-bin.conf`
 7.  Create NordVPN group:
     * `groupadd -r nordvpn`
-8.  Add relevant users to group
+8.  Add relevant users to group.
     * `gpasswd -a <USER NAME> nordvpn`
+    * This may be required after an update to a newer version of NordVPN.
 9.  Reboot in order for the group to be created.
 10. Enable and start the NordVPN daemon:
     * `systemctl enable nordvpnd`
     * `systemctl start nordvpnd`
 11. Login to NordVPN with account email and password:
-    * `nordvpn login --nordaccount`
+    * As of v3.12.2 the login procedure has changed.
+      1. `nordvpn login --nordaccount` returns
+      2. `Continue in the browser: https://zwyr157wwiu6eior.com/v1/users/oauth/login-redirect?attempt=f26...e6`.
+      3. Open a browser and enter the link, login.
+      4. On successful login, right click on the bitton "Return to the app" and
+         copy link.
+      5. Paste link as `nordvpn login --callback <link>`.
+    * I have not been able to login with the new method; receiving the error
+      `Exchange token not provided.`. However, there is an undocumentet
+      parameter that enables the login in terminal `nordvpn account --legacy`.
 
 #### NordLynx Wireguard configuration
 1.  Install Arch Linux Wireguard package `wireguard-tools`.
@@ -53,9 +65,15 @@
 #### Errors, problems, troubleshooting
 * Logs `journalctl -u nordvpnd`
 
-| error | example | remedy
-| ----- | ------- | ------
-| `Whoops! Something went wrong. Please try again. If the problem persists, contact our customer support.` | `nordvpn connect` or `nordvpn disconnect` | `rm /var/lib/nordvpn/data/settings.dat`and, or `rm -rf ~/.config/nordvpn`
+| error | example | cause | remedy
+| ----- | ------- | ----- | ------
+| `Get "https://zwyr157wwiu6eior.com/v1/helpers/ips/insights": quic: performing request: curl: Failed sending data to the peer` | `systemctl start nordvpnd` | |
+| `Get "https://cdn.zwyr157wwiu6eior.com/configs/dns/cybersec.json": dial tcp: i/o timeout` | `systemctl start nordvpnd` | Invalid DNS name servers in `/etc/resolv.conf`. | For example, comment out `192.168.0.1`.
+| `Post "https://zwyr157wwiu6eior.com/v1/users/oauth/login?challenge=82c77c1c4a15...c39&preferred_flow=login&redirect_flow=default": dial tcp: i/o timeout` | `nordvpnd login` | Invalid DNS name servers in `/etc/resolv.conf`. | For example, comment out `192.168.0.1`.
+| `rotating: transport rotator: can't find gateway` | `systemctl start nordvpnd` | Invalid DNS name servers in `/etc/resolv.conf`. | For example, comment out `192.168.0.1`.
+| `Whoops! /run/nordvpn/nordvpnd.sock not found` | `nordvpn settings` | System daemon not running. | `systemctl start nordvpnd`
+| `Whoops! Cannot reach System Daemon.` | `nordvpn status` | | Add user to group.
+| `Whoops! Something went wrong. Please try again. If the problem persists, contact our customer support.` | `nordvpn connect` or `nordvpn disconnect` | | `rm /var/lib/nordvpn/data/settings.dat`and, or `rm -rf ~/.config/nordvpn`
 
 ### Optional settings
 * Add or remove to whitelist IP subnet addresses:
@@ -80,7 +98,7 @@
     that is done for security reasons." NordVPN support, chat 2021-12-10.
     * If the firewall interferes with NF Tables then disable the firewall.
 * Assign or remove DNS IP addresses:
-  * `nordvpn set dns 103.86.96.100, 103.86.99.100`
+  * `nordvpn set dns 103.86.96.100 103.86.99.100`
   * `nordvpn set dns off`
 * Print current settings:
   * `nordvpn settings`
@@ -125,8 +143,7 @@ The DNS could be configured with:
     Firefox. The default service provider is Cloudflare. Disable DNS over HTTPS.
 * The DNS leak tests indicated that the DNS provider was NordVPN. However, it
   was not the same as the source of IP. That is, there weas a DNS leak. If on a
-  local network, perform the test both on the client
-and the server computers.
+  local network, perform the test both on the client and the server computers.
   * Two sources to the problem, both of which had to be remedied.
     1. The local name server `192.168.0.1` caused the selection of unintended
        DNS servers, which was the reason to explicitly configure
@@ -135,11 +152,12 @@ and the server computers.
        for DNS servers assigned to `0.0.0.0`, which caused the selection of DNS
        servers from the ISP provider. The value of the settings were changed to
        the NordVPN DNS servers.
-  * All tests successful.
+* All tests successful.
 
 ## Configure [nftables](nftables)
-The basic [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf) should
-suffice with the following modifications:
+The NordVPN login and condiguration requires an Internet connection. After that
+is done. The basic [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf)
+should suffice with the following modifications:
 1.  The forwarding rules must allow packages from LAN to VPN intefaces:
     * `iifname { "enp1s0", "enp2s0", ... } oifname "nordlynx" accept`
 2.  Masquerade LAN to VPN traffic:
