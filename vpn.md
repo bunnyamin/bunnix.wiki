@@ -9,6 +9,7 @@
   * `nordvpn disconnect`
 * Connection status:
   * `nordvpn status`
+
 ### Arch linux
 #### Installation
 1.  Download the latest [debian package](https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/).
@@ -35,12 +36,14 @@
     * `systemctl start nordvpnd`
 11. Login to NordVPN with account email and password:
     * `nordvpn login --nordaccount`
+
 #### NordLynx Wireguard configuration
 1.  Install Arch Linux Wiregueard package `wireguard-tools`.
 2.  The Wireguard protocol is implemented as "NordLynx". Enable it:
     * `nordvpn set technology nordlynx`
 3.  Print information about the Wireguard configuration:
     * `wg`
+
 #### Errors, problems, troubleshooting
 * Logs `journalctl -u nordvpnd`
 
@@ -75,6 +78,7 @@
   * `nordvpn set dns off`
 * Print current settings:
   * `nordvpn settings`
+
 ## Configure DNS
 A correct configured DNS is important in order to prevent "DNS leaks". According
 to NordVPN support (email 2021-12-12), the expected result should be:
