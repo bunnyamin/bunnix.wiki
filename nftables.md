@@ -1,4 +1,4 @@
-# nftables
+# Net Filter Table
 
 | command | example | comment
 | ------- | ------- | -------

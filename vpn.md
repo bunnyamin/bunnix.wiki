@@ -28,7 +28,7 @@
     * `g nordvpn - -`
 7.  Create NordVPN group:
     * `groupadd -r nordvpn`
-8.  Add relevatn users to group
+8.  Add relevant users to group
     * `gpasswd -a <USER NAME> nordvpn`
 9.  Reboot in order for the group to be created.
 10. Enable and start the NordVPN daemon:
@@ -38,7 +38,7 @@
     * `nordvpn login --nordaccount`
 
 #### NordLynx Wireguard configuration
-1.  Install Arch Linux Wiregueard package `wireguard-tools`.
+1.  Install Arch Linux Wireguard package `wireguard-tools`.
 2.  The Wireguard protocol is implemented as "NordLynx". Enable it:
     * `nordvpn set technology nordlynx`
 3.  Print information about the Wireguard configuration:
@@ -66,13 +66,13 @@
   * `nordvpn set firewall on`
 * Enable killswitch; requires that the firewall is enabled.
   * `nordvpn set killswitch on`
-  * Conversely, to disable the killwitch first disable the firewall:
+  * Conversely, to disable the killswitch first disable the firewall:
   * `nordvpn set killswitch off`
   * `nordvpn set firewall off`
   * If the firewall is enabled then: "... \[The\] NordVPN application sets up
     rules on your NF Tables. One of the consequences of this are closed ports -
     that is done for security reasons." NordVPN support, chat 2021-12-10.
-    If the firewall interferes with NF Tables then disable the firewall.
+    * If the firewall interferes with NF Tables then disable the firewall.
 * Assign or remove DNS IP addresses:
   * `nordvpn set dns 103.86.96.100, 103.86.99.100`
   * `nordvpn set dns off`
@@ -95,35 +95,33 @@ The DNS could be configured with:
 
 ### Test
 * The NordVPN support (email 2021-12-12) requested results from tests done with
-  [DNS Leak test](https://dnsleaktest.com/results.html).
-* For testing in terminal or console [DNS Leak Test](https://github.com/macvk/dnsleaktest).
+  [DNS Leak test](https://dnsleaktest.com/) "Extended test".
+* For testing in terminal or console, try [DNS Leak Test](https://github.com/macvk/dnsleaktest).
 
 ### Case (2021-12-10) Glibc and router
-* Assigning the nameservers to the DNS setting in the NordVPN program did not
-  seem to be neither sufficent nor necessary, why it was set to `off`.
-* The NordVPN program seems to automatically add the nameservers to
-  [/etc/resolv.conf](../blob/master/fhs/etc/resolvconf.conf).
-* However, I explicitly assigned the nameservers
-  * in [/etc/resolv.conf](../blob/master/fhs/etc/resolvconf.conf) as
+* Assigning the NordVPN name servers to the DNS setting in the NordVPN program
+  seems to be neither sufficent nor necessary, why it was set to `off`.
+* The NordVPN program seems to automatically add the name servers to
+  `/etc/resolv.conf`.
+* However, I explicitly assigned the name servers
+  * in [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf) as
   * `name_servers="10.5.0.2 103.86.96.100 103.86.99.100"`
-  * and then updated  [/etc/resolv.conf](../blob/master/fhs/etc/resolvconf.conf)
-    with `resolvconf -u`.
+  * and then updated  `/etc/resolv.conf` with `resolvconf -u`.
     * If error message `/usr/lib/resolvconf/libc: line 230: /etc/resolv.conf: Operation not permitted`
-      then possibly because `nordvpn` locks [/etc/resolv.conf](../blob/master/fhs/etc/resolvconf.conf).
-* The webbased DNS leak tests indicated that the DNS came from cloudflare.
+      then possibly because `nordvpn` locks `/etc/resolv.conf`.
+* The webbased DNS leak tests indicated that the DNS provider was cloudflare.
   NordVPN support (email 2021-12-12) confirmed that they use neither Cloudflare
   nor any other third party DNS servers. That is, there was a DNS leak. Compare
   answer by [Cat](https://security.stackexchange.com/a/244764/247436) (2021-02-
   13) to question [Does it make sense to use CloudFlare's DNS in addition to NordVPN?](https://security.stackexchange.com/questions/234565/does-it-make-sense-to-use-cloudflares-dns-in-addition-to-nordvpn)
   on Stackexhange Information Security.
   * The source of the problem was that "Enable DNS over HTTPS" was enabled in
-    Firefox. The default service provider is Cloudflare. Disabling DNS over
-    HTTPS.
-* The DNS leak tests indicated that the DNS came from NordVPN. However, it was
-  not the same as the source of IP. That is, there weas a DNS leak. If on a
+    Firefox. The default service provider is Cloudflare. Disable DNS over HTTPS.
+* The DNS leak tests indicated that the DNS provider was NordVPN. However, it
+  was not the same as the source of IP. That is, there weas a DNS leak. If on a
   local network, perform the test both on the client
 and the server computers.
-  * Two sources to the problem, both of which had to be adjusted.
+  * Two sources to the problem, both of which had to be remedied.
     1. The local name server `192.168.0.1` caused the selection of unintended
        DNS servers, which was the reason to explicitly configure
        [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf).
