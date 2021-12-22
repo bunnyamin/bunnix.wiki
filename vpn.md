@@ -14,8 +14,14 @@
 #### Installation
 1.  Download the latest [debian package](https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/).
 2.  [Unpack the debian package](dpkg).
-3.  Control the data integrity of the package using [NordVPN public key](https://downloads.nordvpn.com/keys/pgp.pub).
-    * The format of "Files:" in `_gpgbuilder` is `<md4> <sha1> <bytes> <file name>`.
+3.  Control the data integrity of the package.
+    * The public key from [NordVPN public key](https://downloads.nordvpn.com/keys/pgp.pub)
+      belongs to `support@nordvpn.com`. Importing the key to GPG and then
+      veryfing the `_gpgbuilder` (signed message) results in
+      `Can't check signature: No public key`.
+    * Instead, `gpg --verify _gpgbuilder` returns information about the RSA key
+      `6B219E535C964CA1`. Use it to download the public key that belongs to
+      `admin@nordvpn.com`, `gpg --receive-keys 6B219E535C964CA1`.
 4.  Extract `data.tar.gz`:
     * `var/lib/nordvpn/data`             to `/var/lib/nordvpn/`
     * `usr/bin/nordvpn`                  to `/usr/bin/`
