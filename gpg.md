@@ -1,7 +1,7 @@
 # GPG (GNU Privacy Guard)
 
 ## Delete key from keyring
-List all keys `gpg --list-keys` with output example:
+List all keys `gpg --list-keys`, output example:
 
 ```
 ...
@@ -24,16 +24,18 @@ Verify file:
 ## import public key
 From data file:
 * `gpg --import key.pub.pgp`
+
 From input:
 * `gpg --import < '...'`
+
 From keyserver:
 * `gpg --recv-keys <fingerprint>`
+
 From specific keyserver, note the key server is represented as a string:
 * `gpg --keyserver '<key server>' --recv-keys <fingerprint>`
-* For key servers, see `https://sks-keyservers.net/`, for example, `hkp://pool.sks-keyservers.net:80`.
+* For key servers, see `https://sks-keyservers.net/`. For example, `hkp://pool.sks-keyservers.net:80`.
 
 # error, problem, troubleshoot
-gpg: deleting secret key failed: No pinentry
 
 | error | cause | remedy
 | ----- | ----- | ------
