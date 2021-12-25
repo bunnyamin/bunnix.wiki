@@ -1,23 +1,22 @@
-# Audio
 
 * [Patrick Louis (2021-02-07) Making Sense of The Audio Stack On Unix](https://venam.nixers.net/blog/unix/2021/02/07/audio-stack.html)
 
-## Device
+# Device
 | command | example
 | ------- | -------
 | list all soundcards | `$ cat /proc/asound/cards`
-| list platback hardware devices | `aplay --list-devices`
+| list platback hardware devices | `$ aplay --list-devices`
 | list programs using sound drivers | `$ fuser -v /dev/snd/*`
 | list sound PCI devices | `$ lspci \| grep -i audio`
 | list soundcard codecs | `$ cat /proc/asound/<CARD>/codec* \| grep Codec`
-| loaded sound drivers | `$ /sbin/lsmod | grep snd`
+| loaded sound drivers | `$ /sbin/lsmod \| grep snd`
 
-## ALSA (Advanced Linux Sound Architecture)
+# ALSA (Advanced Linux Sound Architecture)
 | command | example
 | ------- | -------
 | restart | `alsactl restore`
 
-### Configuration
+## Configuration
 
 | file | comment
 | ---- | -------
@@ -25,15 +24,15 @@
 | `/etc/asound.conf` | Generic user configuration.
 | `~/.asoundrc` | Specefic user configuration.
 
-#### Amplify
-Amplify the sound in order to increease the maximal sound level if it is
+### Amplify
+Amplify the sound in order to increase the maximal sound level if it is
 perceived as too low.
 * [alienbob (2010-08-05) Low sound volume in Linux?](https://alien.slackbook.org/blog/adding-an-alsa-software-pre-amp-to-fix-low-sound-levels/)
 
-##### Case (2021-12-24) Arch Linux, device (0) HDA Intel PCH, codec  Realtek ALC887-VD
+#### Case (2021-12-24) Arch Linux, device (0) HDA Intel PCH, codec  Realtek ALC887-VD
 Added the following code to `~/.asoundrc` and closed Alsa mixer and any program
-that use audio, whereafter restarting Alsa mixer the new "pre-amp" controller
-was available. That is, no reboot was required, although I did restart Alsa.
+that use audio, whereafter restarting Alsa and then the Alsa mixer the new
+"pre-amp" controller was available. That is, no reboot was required.
 
 ```
 pcm.!default {
@@ -55,7 +54,7 @@ pcm.softvol {
 }
 ```
 
-### Debug
+## Debug
 Verfiy playback from device.
 
 * `# aplay -l`
@@ -109,7 +108,7 @@ card 0: PCH [HDA Intel PCH], device 9: HDMI 3 [HDMI 3]
 * `pacmd list-cards`
 * `pacmd list-sinks`
 
-# error, problem, troubleshoot
+## error, problem, troubleshoot
 
 | error | cause | remedy
 | ----- | ----- | ------
