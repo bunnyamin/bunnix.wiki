@@ -1,40 +1,83 @@
 # Audio
 
+* [Patrick Louis (2021-02-07) Making Sense of The Audio Stack On Unix](https://venam.nixers.net/blog/unix/2021/02/07/audio-stack.html)
+
 ## Device
 | command | example
 | ------- | -------
-| list sound PCI devices | `$ lspci \| grep -i audio`
 | list all soundcards | `$ cat /proc/asound/cards`
-| list soundcard codecs | `$ cat /proc/asound/<CARD>/codec* \| grep Codec`
+| list platback hardware devices | `aplay --list-devices`
 | list programs using sound drivers | `$ fuser -v /dev/snd/*`
+| list sound PCI devices | `$ lspci \| grep -i audio`
+| list soundcard codecs | `$ cat /proc/asound/<CARD>/codec* \| grep Codec`
+| loaded sound drivers | `$ /sbin/lsmod | grep snd`
 
 ## ALSA (Advanced Linux Sound Architecture)
+| command | example
+| ------- | -------
+| restart | `alsactl restore`
+
 ### Configuration
-* `/etc/modprobe.d/alsa-base.conf`
-* `/etc/modprobe.d/snd-hda-intel.conf`
-  * Change index order of sound cards `options snd_hda_intel index=1,0`.
-* `/etc/asound.conf`, `~/.asoundrc`
+
+| file | comment
+| ---- | -------
+| `/etc/modprobe.d/alsa-base.conf` |
+| `/etc/asound.conf` | Generic user configuration.
+| `~/.asoundrc` | Specefic user configuration.
+
+#### Amplify
+Amplify the sound in order to increease the maximal sound level if it is
+perceived as too low.
+* [alienbob (2010-08-05) Low sound volume in Linux?](https://alien.slackbook.org/blog/adding-an-alsa-software-pre-amp-to-fix-low-sound-levels/)
+
+##### Case (2021-12-24) Arch Linux, device (0) HDA Intel PCH, codec  Realtek ALC887-VD
+Added the following code to `~/.asoundrc` and closed Alsa mixer and any program
+that use audio, whereafter restarting Alsa mixer the new "pre-amp" controller
+was available. That is, no reboot was required, although I did restart Alsa.
+
+```
+pcm.!default {
+  type plug
+  slave.pcm "softvol"
+}
+pcm.softvol {
+  type softvol
+  slave {
+    pcm "dmix"
+  }
+  control {
+    name "Pre-Amp"
+    card 0
+  }
+  min_dB -5.0
+  max_dB 20.0
+  resolution 6
+}
+```
 
 ### Debug
 Verfiy playback from device.
+
 * `# aplay -l`
 
-      **** List of PLAYBACK Hardware Devices ****
-      card 0: PCH [HDA Intel PCH], device 0: ALC887-VD Analog [ALC887-VD Analog]
-        Subdevices: 1/1
-        Subdevice #0: subdevice #0
-      card 0: PCH [HDA Intel PCH], device 3: HDMI 0 [HDMI 0]
-        Subdevices: 1/1
-        Subdevice #0: subdevice #0
-      card 0: PCH [HDA Intel PCH], device 7: HDMI 1 [HDMI 1]
-        Subdevices: 1/1
-        Subdevice #0: subdevice #0
-      card 0: PCH [HDA Intel PCH], device 8: HDMI 2 [HDMI 2]
-        Subdevices: 1/1
-        Subdevice #0: subdevice #0
-      card 0: PCH [HDA Intel PCH], device 9: HDMI 3 [HDMI 3]
-        Subdevices: 1/1
-        Subdevice #0: subdevice #0
+```
+**** List of PLAYBACK Hardware Devices ****
+card 0: PCH [HDA Intel PCH], device 0: ALC887-VD Analog [ALC887-VD Analog]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: PCH [HDA Intel PCH], device 3: HDMI 0 [HDMI 0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: PCH [HDA Intel PCH], device 7: HDMI 1 [HDMI 1]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: PCH [HDA Intel PCH], device 8: HDMI 2 [HDMI 2]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: PCH [HDA Intel PCH], device 9: HDMI 3 [HDMI 3]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+```
 
 * `aplay -D plughw:<CARD>,<DEVICE> /usr/share/sounds/alsa/Noise.wav`
 
@@ -66,7 +109,7 @@ Verfiy playback from device.
 * `pacmd list-cards`
 * `pacmd list-sinks`
 
-# Debug
+# error, problem, troubleshoot
 
 | error | cause | remedy
 | ----- | ----- | ------

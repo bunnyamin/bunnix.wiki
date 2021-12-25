@@ -48,7 +48,7 @@
       1. `nordvpn login --nordaccount` returns
       2. `Continue in the browser: https://zwyr157wwiu6eior.com/v1/users/oauth/login-redirect?attempt=f26...e6`.
       3. Open a browser and enter the link, login.
-      4. On successful login, right click on the bitton "Return to the app" and
+      4. On successful login, right click on the button "Return to the app" and
          copy link.
       5. Paste link as `nordvpn login --callback <link>`.
     * I have not been able to login with the new method; receiving the error
@@ -155,8 +155,8 @@ The DNS could be configured with:
 * All tests successful.
 
 ## Configure [nftables](nftables)
-The NordVPN login and condiguration requires an Internet connection. After that
-is done. The basic [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf)
+The NordVPN login and configuration requires an Internet connection. After that
+is done, the basic [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf)
 should suffice with the following modifications:
 1.  The forwarding rules must allow packages from LAN to VPN intefaces:
     * `iifname { "enp1s0", "enp2s0", ... } oifname "nordlynx" accept`
