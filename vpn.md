@@ -12,6 +12,10 @@
 
 ### Arch linux
 #### Installation
+The installation instructions (1-6) are basically a manual procedure of the Arch
+Linux AUR package [nordvpn-bin](https://aur.archlinux.org/packages/nordvpn-bin/)
+as described in [PKGBUUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=nordvpn-bin).
+
 1.  Download the latest [debian package](https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/).
 2.  [Unpack the debian package](dpkg).
 3.  Control the data integrity of the package.
