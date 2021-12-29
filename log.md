@@ -11,7 +11,7 @@ The `journalctl` cannot delete logs belonging to a specific service.
 * Compare answers to question [How do I clear journalctl entries for a specific unit only?](https://unix.stackexchange.com/questions/272662/how-do-i-clear-journalctl-entries-for-a-specific-unit-only/)
 
 | command | example
-| ------- | ------- | -------
+| ------- | -------
 | Delete all logs except for the last time span. | `journalctl --vacuum-time=2weeks`
 | Delete all logs except for the last byte size. | `journalctl --vacuum-size=100M`
 

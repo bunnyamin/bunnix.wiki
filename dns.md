@@ -2,7 +2,7 @@
 Changes to `/etc/resolv.conf` seem to take
 effect immediatly.
 
-# NSCD (Name service cache daemon)
+# NSCD (Name Service Cache Daemon)
 [LDAP wiki NSCD](https://ldapwiki.com/wiki/NSCD)
 >NSCD doesn't know anything about the underlying protocols for a service. This
 >also means, that if you change /etc/resolv.conf for DNS queries, nscd will
