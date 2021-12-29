@@ -11,7 +11,7 @@ effect immediatly.
 * Shutdown the server `nscd -K`.
 * Start the server `nscd`.
 
-# openresolv
+# Open resolv
 Openresolv is a program to manage `/etc/resolv.conf`.
 In particular, enabling multiple processes to write to `/etc/resolv.conf`.
 
@@ -40,6 +40,11 @@ Information about DNS:
 
 Flush DNS cache
 * `systemd-resolve --flush-cache`
+
+# Debug
+| command | example
+| ------- | -----
+| Resolve hostname | `getent hosts example.org`
 
 # Errors, problems, troubleshooting
 
