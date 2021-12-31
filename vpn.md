@@ -57,7 +57,7 @@ as described in [PKGBUUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD
       5. Paste link as `nordvpn login --callback <link>`.
     * I have not been able to login with the new method; receiving the error
       `Exchange token not provided.`. However, there is an undocumentet
-      parameter that enables the login in terminal `nordvpn account --legacy`.
+      parameter that enables the login in terminal `nordvpn login --legacy`.
 
 #### NordLynx Wireguard configuration
 1.  Install Arch Linux Wireguard package `wireguard-tools`.
@@ -133,7 +133,7 @@ The DNS could be configured with:
   `/etc/resolv.conf`.
 * However, I explicitly assigned the name servers
   * in [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf) as
-  * `name_servers="10.5.0.2 103.86.96.100 103.86.99.100"`
+  * `name_servers="103.86.96.100 103.86.99.100"`
   * and then updated  `/etc/resolv.conf` with `resolvconf -u`.
     * If error message `/usr/lib/resolvconf/libc: line 230: /etc/resolv.conf: Operation not permitted`
       then possibly because `nordvpn` locks `/etc/resolv.conf`.
