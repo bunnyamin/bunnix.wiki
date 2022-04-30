@@ -8,6 +8,8 @@ Set up a VNC server that can only be connected to locally. Remote connection onl
 * Start the server, await connection only from localhost `$ x0vncserver -display :0 -rfbport=5901 -ZlibLevel=9 -ImprovedHextile -localhost`.
 * The `x0vncserver` requires a running X Window System session, therefore, start `x0vncserver` after the user is logged in.
 
+* tigervnc
+
 #### SHH
 * Configure the [SSH] server, and start it as as service.
 * Connect to the remote server `ssh -vvx -p <SSH PORT>49999 -i ~/.ssh/prv/user@host.domain user@192.168.1.101 -L <SSH PORT>49999:localhost:<VNC PORT>5901`.

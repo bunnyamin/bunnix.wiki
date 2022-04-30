@@ -20,7 +20,7 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
    * The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](../blob/master/fhs/etc/fstab).
    * Example of recommended mount order:
      * `# mount /dev/<device> /mnt`
-        * `mkdir -p /mnt/boot/{esp,grub}`.
+        * `mkdir -p /mnt/boot/{esp,grub}`
      * `# mount /dev/<device> /mnt/boot`
      * `# swapon /dev/<device>`
      * Mount or activate other devices.
@@ -52,12 +52,17 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 * Make package as normal user `$ makepkg -isrc`.
 * Install package `# pacman -U <package name>.pkg.tar.xz`.
 
-Other useful commands to keep in mind:
+Other useful commands to note:
 * Query the package database (`-Q`) and print installed packages (`-d`) neither required nor optionally required by any currently installed package (`-t`) `pacman -Qdt <package name>`.
 * Query the package database (`-Q`) for owner (`-o`) of program `pacman -Qo <program name>`.
 * Query the package database (`-Q`) and list all of its paths (`-l`) of program `pacman -Ql <package name>`.
-* Remove package, but not its dependencies `pacman -R <package name>`.
-* Remove package, and its dependencies `pacman -Rcns <package name>`.
+* Query the package database (`-Q`) quietly (`-q`) for packages that are dependencies (`-d`) but are not required (`-t`) `pacman -Qdtq`.
+* Query the package database (`-Q`) and check if installed packages are missing any files (`-k`) `pacman -Qk`.
+* Remove all packages (`-R`) and their dependencies (`-s`) which are no longer necessary `pacman -Rs $(pacman -Qdtq)`.
+* Remove specific package (`-R`), but not its dependencies `pacman -R <package name>`.
+* Remove specific package (`-R`), and its dependencies (`-s`) `pacman -Rs <package name>`.
+* Remove specific package (`-R`), its dependencies (`-s`) without checking their versions (`-d`), and all configuration files (`-n`) `pacman -Rcns <package name>`.
+* Remove all cached (`-cc`) packages `pacman -Scc`.
 * Remove all cached packages `paccache -rk0`.
 
 ### Mirrorlist
@@ -90,9 +95,17 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [libpulse](https://archlinux.org/packages/extra/x86_64/libpulse/) | A featureful, general-purpose sound server (client library). Includes `pactl`.
 | [pulseaudio](https://www.archlinux.org/packages/extra/x86_64/pulseaudio/) | A featureful, general-purpose sound server.
 | [pulseaudio-alsa](https://archlinux.org/packages/extra/x86_64/pulseaudio-alsa/) | ALSA Configuration for PulseAudio.
+| [pulseaudio-bluetooth](https://archlinux.org/packages/extra/x86_64/pulseaudio-bluetooth/) | Bluetooth support for PulseAudio.
+| [pulseaudio-jack](https://archlinux.org/packages/extra/x86_64/pulseaudio-jack/) | Jack support for PulseAudio. For example, 3.5 mm jacks.
 | [Pulseaudio-rtp](https://archlinux.org/packages/extra/x86_64/pulseaudio-rtp/) | RTP and RAOP support for PulseAudio.
 | [pavucontrol](https://archlinux.org/packages/extra/x86_64/pavucontrol/) | PulseAudio Volume Control.
 | [pulsemixer](https://archlinux.org/packages/community/any/pulsemixer/) | CLI and curses mixer for pulseaudio.
+
+### Connection
+| package | description
+| ------- | -----------
+| [bluez](https://archlinux.org/packages/extra/x86_64/bluez/) | Daemons for the bluetooth protocol stack.
+| [bluez-utils](https://archlinux.org/packages/extra/x86_64/bluez-utils/) | Development and debugging utilities for the bluetooth protocol stack. Contains the program `bluetoothctl`.
 
 ### Diskless
 | package | description
@@ -417,7 +430,7 @@ A SYN scan that results in "filtered", which can be because of a firewall.
 
 ## Xorg
 Expanded from the [basic configuration](#basic).
-
+https://tracking.postnord.com/se/?id=00373501093073262856
 | file | package | configure
 | ---- | ------- | ---------
 | [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/fhs/etc/x11/xorg.conf.d/00-keyboard.conf) | (xorg) | Configure input devices: [keyboard](keyboard#xorg).
@@ -427,6 +440,7 @@ Careful, read all instructions before upgrade:
 * [System maintenance](https://wiki.archlinux.org/index.php/System_maintenance) -- [Upgrading the system](https://wiki.archlinux.org/index.php/System_maintenance#Upgrading_the_system) (20171226)
 * [pacman](https://wiki.archlinux.org/index.php/pacman) -- [Usage](https://wiki.archlinux.org/index.php/pacman#Usage) -- [Upgrading packages](https://wiki.archlinux.org/index.php/pacman#Upgrading_packages) (20171226)
 * Sync packages (`S`), and update package database even if the local database is updated (`yy`) `# pacman -Syy`.
+* Update Arch Linux key ring `# pacman -Sy archlinux-keyring`.
 * Execute system wide upgrade `# pacman -Syu`.
 
 ## Custom mkinitcpio
@@ -455,6 +469,7 @@ If problems occur at the boot up stage then add the arguments `debug` amd `ignor
 | `pacman -S <package>` | `[package]: signature from "[developer] <developer>" is unknown trust` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
 | `pacman -S <package>` | `error: lib__: signature from "Author <author@arhclinux.org>" is unknown truest`<br/>`FIile /var/cache/pacman/pkg/lib__.pkg.tar.xz is corrupted (invalid or corrupted package (PGP signature))` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
 | `pacman -S <package>` | `error: failed to init transaction (unable to lock database)`<br/>`error: could not lock database: File exists`<br/>`if you're sure a package manager is not already running, you can remove /var/lib/pacman/db.lck` | | | Remove file `rm /var/lib/pacman/db.lck`.
+| `pacman -Syu` | `Failed to sync all databases` (unable to lock database) | Database corruption or failure to close the database. For example, due to power failure during system update. | Cannot resume update | `rm /var/lib/pacman/db.lck`
 | `checking keys in keyring`<br/>`downloading required keys...` | `error: key "CEB167EFB5722BD6" could not be looked up remotely`<br/>`error: required key missing from keyring`<br/>`error: failed to commit transaction (unexpected error)`<br/>`Errors occurred, no packages were upgraded.` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
 
 

@@ -7,8 +7,11 @@ Control the system locale and keyboard [layout](keyboard#layout) settings.
 Display current system time.
 * `# timedatectl status`
 
-Update system time.
+Enable automatic NTP synchronization.
 * `# timedatectl set-ntp true`
+
+Force NTP synchronization.
+* `# systemctl restart systemd-timesyncd`
 
 # troubleshooting
 * https://freedesktop.org/wiki/Software/systemd/Debugging/
