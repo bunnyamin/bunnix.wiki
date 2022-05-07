@@ -461,7 +461,7 @@ Observed from `4.14.15-1-ARCH` upgrade `4.15.9-1-ARCH` to `4.17.2-1-ARCH`. The `
                      RTC in local TZ: no
 [Re-adjust the system clock](systemd#timedatectl) `# timedatectl set-ntp true`.
 
-# Troubleshooting
+# Error, problem, troubleshoot
 If problems occur at the boot up stage then add the arguments `debug` amd `ignore_loglevel` to the linux parameter in `grub.cfg`.
 
 | event | error | cause | consequence | remedy

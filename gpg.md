@@ -21,7 +21,7 @@ Verify message:
 Verify file:
 * `gpg --verify signature.sig <file>`
 
-## import public key
+## Import public key
 From data file:
 * `gpg --import key.pub.pgp`
 
@@ -35,7 +35,7 @@ From specific keyserver, note that the key server is represented as a string:
 * `gpg --keyserver '<key server>' --recv-keys <fingerprint>`
 * For key servers, see `https://sks-keyservers.net/`. For example, `hkp://pool.sks-keyservers.net:80`.
 
-# error, problem, troubleshoot
+# Error, problem, troubleshoot
 
 | error | cause | remedy
 | ----- | ----- | ------
