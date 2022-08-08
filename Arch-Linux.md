@@ -431,13 +431,13 @@ Expanded from the [basic configuration](#basic).
 
 | file | package | configure
 | ---- | ------- | ---------
-| [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/fhs/etc/x11/xorg.conf.d/00-keyboard.conf) | (xorg) | Configure input devices: [keyboard](keyboard#xorg).
+| [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/fhs/etc/X11/xorg.conf.d/00-keyboard.conf) | (xorg) | Configure input devices: [keyboard](keyboard#xorg).
 
 # General installation upgrade
 Careful, read all instructions before upgrade:
 * [System maintenance](https://wiki.archlinux.org/index.php/System_maintenance) -- [Upgrading the system](https://wiki.archlinux.org/index.php/System_maintenance#Upgrading_the_system) (20171226)
 * [pacman](https://wiki.archlinux.org/index.php/pacman) -- [Usage](https://wiki.archlinux.org/index.php/pacman#Usage) -- [Upgrading packages](https://wiki.archlinux.org/index.php/pacman#Upgrading_packages) (20171226)
-* Sync packages (`S`), and update package database even if the local database is updated (`yy`) `# pacman -Syy`.
+* Sync packages (`-S`), and update package database even if the local database is updated (`-yy`) `# pacman -Syy`.
 * Update Arch Linux key ring `# pacman -Sy archlinux-keyring`.
 * Execute system wide upgrade `# pacman -Syu`.
 

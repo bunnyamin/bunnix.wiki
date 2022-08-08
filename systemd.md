@@ -16,7 +16,7 @@ Applicable to all services.
 Control the system locale and keyboard [layout](keyboard#layout) settings.
 * `localectl set-x11-keymap <layout>`
 
-# `systemd-networkd`
+# NetworkD
 * `systemd-networkd` enables `systemd-networkd-wait-online.service`
 * Create configuration files in `/etc/systemd/network/`
 * Overview `networkctl list`
@@ -52,9 +52,9 @@ Example, match virtual devices.
 * Create a configuration `/etc/wpa_supplicant/wpa_supplicant-interface.conf`
 * `systemctl enable --now wpa_supplicant@interface`
 
-# `system-resolved`
+# ResolveD
 
-# `systemd-timesyncd`
+# TimesyncD
 
 # `timedatectl`
 Display current system time.
