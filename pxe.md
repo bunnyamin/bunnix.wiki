@@ -1,4 +1,4 @@
-# PXE (Preboot Execution Environment)
+PXE (Preboot Execution Environment)
 
 Example of expected DHCP serving an `IP` and [TFTP](tftp) booting [GRUB](grub).
 
@@ -10,8 +10,8 @@ Example of expected DHCP serving an `IP` and [TFTP](tftp) booting [GRUB](grub).
     GATEWAY IP: 192.168.1.0
     Welcome to GRUB!
 
-# troubleshooting
-| error | cause
+# Error, problem, troubleshooting
+| Error | Cause
 | ----- | ------
 | `PXE-E11: ARP timeout`<br/>`PXE-E11: ARP timeout`<br/>`PXE-E38: TFTP cannot open connection`<br/>`PXE-M0F: Exiting Intel PXE ROM.` | The network is not correctly configured.
 | `PXE-E51: No DHCP or proxyDHCP offers were received.`<br/>`PXE-M0F: Exiting Intel OXE ROM.` | The [DHCP server](dhcpd) is not running or configured to serve connections.

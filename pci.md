@@ -1,7 +1,7 @@
-# information
-| command | example | comment
+# Information
+| Command | Example | Comment
 | ------- | ------- | -------
-| bus tree | `lspci -t` | 
-| devices | `lspci`, `lspci -v`, `lspci -vv` |
+| Bus tree | `lspci -t` |
+| Devices | `lspci`, `lspci -v`, `lspci -vv` |
 
 

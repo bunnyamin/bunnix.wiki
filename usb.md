@@ -1,7 +1,7 @@
-# information
-| command | example | comment
+# Information
+| Command | Example | Comment
 | ------- | ------- | -------
-| usb tree | `lsusb -t` | 
-| devices | `lsusb`, `lsusb -v` |
+| USB tree | `lsusb -t` |
+| Devices | `lsusb`, `lsusb -v` |
 
 

@@ -1,4 +1,3 @@
-# GDM
 # Case (2020-2022) cannot login with X11
 
 Tried:

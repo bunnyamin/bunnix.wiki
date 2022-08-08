@@ -2,23 +2,23 @@
 * [Patrick Louis (2021-02-07) Making Sense of The Audio Stack On Unix](https://venam.nixers.net/blog/unix/2021/02/07/audio-stack.html)
 
 # Device
-| command | example
+| Command | Example
 | ------- | -------
-| list all soundcards | `$ cat /proc/asound/cards`
-| list platback hardware devices | `$ aplay --list-devices`
-| list programs using sound drivers | `$ fuser -v /dev/snd/*`
-| list sound PCI devices | `$ lspci \| grep -i audio`
-| list soundcard codecs | `$ cat /proc/asound/<CARD>/codec* \| grep Codec`
-| loaded sound drivers | `$ /sbin/lsmod \| grep snd`
+| List all soundcards | `$ cat /proc/asound/cards`
+| List platback hardware devices | `$ aplay --list-devices`
+| List programs using sound drivers | `$ fuser -v /dev/snd/*`
+| List sound PCI devices | `$ lspci \| grep -i audio`
+| List soundcard codecs | `$ cat /proc/asound/<CARD>/codec* \| grep Codec`
+| Loaded sound drivers | `$ /sbin/lsmod \| grep snd`
 
 # ALSA (Advanced Linux Sound Architecture)
-| command | example
+| Command | Example
 | ------- | -------
-| restart | `alsactl restore`
+| Restart | `alsactl restore`
 
 ## Configuration
 
-| file | comment
+| File | Comment
 | ---- | -------
 | `/etc/modprobe.d/alsa-base.conf` |
 | `/etc/asound.conf` | Generic user configuration.
@@ -108,10 +108,11 @@ card 0: PCH [HDA Intel PCH], device 9: HDMI 3 [HDMI 3]
 * `pacmd list-cards`
 * `pacmd list-sinks`
 
-## error, problem, troubleshoot
+## Error, problem, troubleshoot
 
-| error | cause | remedy
+| Error | Cause | Remedy
 | ----- | ----- | ------
 | Distortion, crackling reverb echo | The sound driver cannot handle the PulseAudio timer-based scheduling, which allows for better latency management and reduced CPU usage. | Disable timer-based scheduling and enable the classic interrupt-driven approach. In `/etc/pulse/default.pa`, add `tsched=0` to the line where `load-module module-udev-detect`, that is, `load-module module-udev-detect tsched=0` (see answer by [heftig 2011-04-19 10:57:50 to question concerning "PULSEAUDIO Crackling / Distortion"](https://bbs.archlinux.org/viewtopic.php?pid=921029#p921029)).
+| No sound | Unknown, "glitch"? | Go trough all relevant sound channels and mute, un-mute them.
 
 

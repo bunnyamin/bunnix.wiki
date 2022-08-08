@@ -1,5 +1,6 @@
-# DPMS (Display Power Management Signaling)
-| command | example
+DPMS (Display Power Management Signaling)
+
+| Command | Example
 | ------- | -------
-| turn off DPMS | `xset -dpms`
-| disable screen saver blanking | `xset s off`
+| Turn off DPMS | `xset -dpms`
+| Disable screen saver blanking | `xset s off`

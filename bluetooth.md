@@ -1,13 +1,12 @@
-# bluetooth
 
 ## ArchLinux
 * https://wiki.archlinux.org/title/Bluetooth_headset
 
 Required packages:
-* bluez
-* bluez-utils
-* pulseaudio-alsa
-* pulseaudio-bluetooth
+* `bluez`
+* `bluez-utils`
+* `pulseaudio-alsa`
+* `pulseaudio-bluetooth`
 
 ## `bluetoothctl`
 
@@ -24,11 +23,11 @@ Required packages:
    Add `load-module module-switch-on-connect`
 7. `scan off`
 
-## error, problem, troubleshoot
+## Error, problem, troubleshoot
 
-| event | error | cause | consequence | remedy
+| Event | Error | Cause | Consequence | Remedy
 | ----- | ----- | ----- | ----------- | ------
-| connect device | `Failed to connect: org.bluez.Error.NotReady br-connection-adapter-not-powered` | Controller is not powered on. | `power on`
-| connect device | `Failed to connect: org.bluez.Error.Failed br-connection-profile-unavailable` | Pulseaudio is not started. | `systemctl start --user pulseaudio`
+| Connect device | `Failed to connect: org.bluez.Error.NotReady br-connection-adapter-not-powered` | Controller is not powered on. | `power on`
+| Connect device | `Failed to connect: org.bluez.Error.Failed br-connection-profile-unavailable` | Pulseaudio is not started. | `systemctl start --user pulseaudio`
 
 

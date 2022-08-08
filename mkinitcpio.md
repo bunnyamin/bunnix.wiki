@@ -1,18 +1,19 @@
 # Build
-| configuration | example
+
+| Configuration | Example
 | ------------ | -------
 | Build from `/etc/mkinitcpio.conf`. | `# mkinitcpio -p linux`
 | Test configuration at different path. Excluding `-g <file>` will invoke a dry/test run. | `# mkinitcpio -c <file>`
 | Build configuration at different path. | `# mkinitcpio -c <file> -g /boot/initramfs-linux.img`
 
-| error | remedy
+| Error | Remedy
 | ----- | ------
 | `/lib/modules/4.8.11-1-ARCH' is not a valid kernel module directory` | Manually specify one of the available kernel version in mkinitcpio using `-k`, for example, list available kernel modules `ls -la /lib/modules` and provide one to `mkinitcpio -k 4.8.12-3-ARCH`.
 
 # Configuration
 Default configuration `/etc/mkinitcpio.conf`.
 
-| directory | description
+| Directory | Description
 | --------- | -----------
 | `/usr/lib/initcpio/install` | The directory `install` contains `bash scripts` that are to be built.
 | `/usr/lib/initcpio/hooks`   | The directory `hooks` contains runtime `bash scripts` that must have a corresponding build script.
@@ -54,7 +55,7 @@ For debugging purposes, in `/usr/lib/initcpio/hooks/net_nfs4` add the following
 > [archlinux efi netboot kernel “ip” does not work?; systemd “Failed to start Switch Root.” -- asked Dec 3 at 2:26 -- user212827](https://unix.stackexchange.com/questions/408477/archlinux-efi-netboot-kernel-ip-does-not-work-systemd-failed-to-start-switc)
 
 # Debug
-| examine | example
+| Examine | Example
 | ------- | -------
 | What is the content of `initramfs-linux.img`? | analyze `$ lsinitcpio -a /boot/initramfs-linux.img`
 | What is the content of `initramfs-linux.img`? | extract `$ lsinitcpio -x /boot/initramfs-linux.img`

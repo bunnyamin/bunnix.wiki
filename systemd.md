@@ -1,9 +1,62 @@
+# Debug
+* https://freedesktop.org/wiki/Software/systemd/Debugging/
 
-# localectl
+Applicable to all services.
+
+* `journalctl -b0 -u <SERVICE>`
+
+## Enable debugging log level for a servie
+* `systemctl edit <SERVICE>`
+* Add new section `[SERVICE]` and define thereunder `Environment=SYSTEMD_LOG_LEVEL=debug`
+* Restart service `systemctl restart <SERVICE>`
+* Revert changes  `systemctl revert <SERVICE>`
+* `systemctl restart <SERVICE>`
+
+# `localectl`
 Control the system locale and keyboard [layout](keyboard#layout) settings.
 * `localectl set-x11-keymap <layout>`
 
-# timedatectl
+# `systemd-networkd`
+* `systemd-networkd` enables `systemd-networkd-wait-online.service`
+* Create configuration files in `/etc/systemd/network/`
+* Overview `networkctl list`
+* `udevadm test-builtin net_setup_link /sys/class/net/<name of interface to test>`
+
+| Event | Error | Cause | Remedy
+| ----- | ----- | ----- | ------
+| Starting Network Configuration | `Network configuration changed, trying to establish connection` | Unknown | Wait until the configuration is done. It is observed to take around 10-20 minutes.
+| `networkctl` | Operational status is reported as `degraded` | Invalid configuration |
+| Starting Network Configuration | `Could not set hostname: Access denied` | Unknown | Change the hostname manually with `hostnamectl`.
+
+## Change MAC
+Create a link configuration that lexically comes before "99". For example, [00-mac-wlv.link](../blob/master/fhs/etc/systemd/network/00-mac-wlv.link).
+
+Example, match virtual devices.
+* Could not use `MACAddress` because "MAC address on the device already set by userspace.".
+* The `#PermanentMACAddress` matches the physical device, and from it all derived virtual interfaces.
+
+## Virtual Network Device
+* [Wireless example](../blob/master/fhs/etc/systemd/network/03-wlv0.link)
+
+| Event | Error | Cause | Remedy
+| ----- | ----- | ----- | ------
+| Initialization | `<interface>: Could not bring up interface: Name not unique on network` | The interface MAC address is not unique. | Assign a new MAC address to interface.
+| Initialization | `WLAN interface exists, using existing without changing its parameters.` | The interface MAC address is not unique. | Assign a new MAC address to interface.
+
+## Network interface
+* [Dynamic example #1](../blob/master/fhs/etc/systemd/network/10-interface-dynamic.network)
+* [Dynamic example #2](../blob/master/fhs/etc/systemd/network/30-ap.network)
+* [Static example](../blob/master/fhs/etc/systemd/network/20-interface-static.network)
+
+## WPA Supplicant
+* Create a configuration `/etc/wpa_supplicant/wpa_supplicant-interface.conf`
+* `systemctl enable --now wpa_supplicant@interface`
+
+# `system-resolved`
+
+# `systemd-timesyncd`
+
+# `timedatectl`
 Display current system time.
 * `# timedatectl status`
 
@@ -13,22 +66,22 @@ Enable automatic NTP synchronization.
 Force NTP synchronization.
 * `# systemctl restart systemd-timesyncd`
 
-# troubleshooting
-* https://freedesktop.org/wiki/Software/systemd/Debugging/
+# Error, problem, troubleshooting
 
-| error | remedy
-| ----- | ------
-| `[FAILED] Failed to start Network Time Synchronization.` | Update [timedatectl](#timedatectl) system time.
+| Error | Cause | Remedy
+| ----- | ----- | ------
+| `[FAILED] Failed to start Network Time Synchronization.` | | Update [timedatectl](#timedatectl) system time.
 
-# unit
+# Unit
 * `/etc/system/system/<unit>`
-## automount
-### [fstab](../blob/master/fhs/etc/fstab)
-When inserting the device, automount it. When removing the device, auto-unmount it.
+
+## Auto-mount
+### `[fstab](../blob/master/fhs/etc/fstab)`
+When inserting the device, auto-mount it. When removing the device, auto-unmount it.
 
 The distinct behaviour from [unit.mount, unit.automount](#unitmount-unitautomount) is important. If attempting to access the mount point when the device is not mounted, the program accessing the mount point as is, for example, an empty directory.
 
-### [unit.mount](../blob/master/fhs/etc/systemd/system/mnt-storage.mount), [unit.automount](../blob/master/fhs/etc/systemd/system/mnt-storage.automount)
+### `[unit.mount](../blob/master/fhs/etc/systemd/system/mnt-storage.mount)`, `[unit.automount](../blob/master/fhs/etc/systemd/system/mnt-storage.automount)`
 Whether the device is inserted or not, when accessing the device, attempt to mount it. If the device is not inserted then the program attempting to access the device may return with error.
 
-The distinct behaviour from [fstab](#fstab) is important. If attempting to access the mount point when the device is not mounted, the program accessing the mount point will not find any valid storage, that is, not even an empty mount point.
+The distinct behaviour from [Fstab](#fstab) is important. If attempting to access the mount point when the device is not mounted, the program accessing the mount point will not find any valid storage, that is, not even an empty mount point.

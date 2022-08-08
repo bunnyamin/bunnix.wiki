@@ -6,11 +6,11 @@ Current running kernel parameter configuration
 * `zgrep CONFIG_NFS_FS= /proc/config.gz` (4.13.12-1-ARCH)
 
 # Debug
-| command | example
+| Command | Example
 | ------- | -------
-| kernel release | `$ uname -r` -> `4.17.4-1-ARCH`
+| Kernel release | `$ uname -r` -> `4.17.4-1-ARCH`
 
-| error | cause | consequence | remedy
+| Error | Cause | Consequence | Remedy
 | ----- | ----- | ----------- | ------
 | `ACPI Error: Needed type [Reference], found [Integer] ffff909a64f14048 (20170531/exresop-103)`<br/>`ACPI Exception: AE_AML_OPERAND_TYPE, While resolving operands for [OpcodeName unavailable] (20170531/dswexec-461)`<br/>`ACPI Error: Method parse/execution failed \_PR.CPU0._PDC, AE_AML_OPERAND_TYPE (20170531/psparse-550)`<br/> | outdated `BIOS`, incompatibility issue | | **(1)** update BIOS  **(2)** adjust kernel parameters; `acpi=off` may have unintended consequences, for example `ASUS u500vz ch08m` the keyboard ceased to function.
 | `Cannot switch tty (ctrl+alt+f[1-6])` | | | Ensure user `root` has permission `755` on root `/`.

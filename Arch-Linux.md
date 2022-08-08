@@ -1,7 +1,7 @@
 # General installation
 Always do a quick comparison to the official Arch Linux [Installation guide](https://wiki.archlinux.org/index.php/installation_guide) before a new complete installation.
 
-## Distribution and version, and other system information
+## Current distribution, version, and other information about the operative system
 * `lsb_release -a`
 * `cat /etc/*-release`
 * `hostnamectl`
@@ -48,11 +48,7 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
     * [xorg](#xorg)
 
 ## Pacman
-### [AUR](https://wiki.archlinux.org/index.php/Arch_User_Repository)
-* Make package as normal user `$ makepkg -isrc`.
-* Install package `# pacman -U <package name>.pkg.tar.xz`.
-
-Other useful commands to note:
+### Useful commands
 * Query the package database (`-Q`) and print installed packages (`-d`) neither required nor optionally required by any currently installed package (`-t`) `pacman -Qdt <package name>`.
 * Query the package database (`-Q`) for owner (`-o`) of program `pacman -Qo <program name>`.
 * Query the package database (`-Q`) and list all of its paths (`-l`) of program `pacman -Ql <package name>`.
@@ -60,10 +56,13 @@ Other useful commands to note:
 * Query the package database (`-Q`) and check if installed packages are missing any files (`-k`) `pacman -Qk`.
 * Remove all packages (`-R`) and their dependencies (`-s`) which are no longer necessary `pacman -Rs $(pacman -Qdtq)`.
 * Remove specific package (`-R`), but not its dependencies `pacman -R <package name>`.
-* Remove specific package (`-R`), and its dependencies (`-s`) `pacman -Rs <package name>`.
-* Remove specific package (`-R`), its dependencies (`-s`) without checking their versions (`-d`), and all configuration files (`-n`) `pacman -Rcns <package name>`.
+* Remove specific package (`-R`), and its dependencies (`-s`) and configuration files (`-n`) `pacman -Rns <package name>`.
 * Remove all cached (`-cc`) packages `pacman -Scc`.
 * Remove all cached packages `paccache -rk0`.
+
+### [AUR](https://wiki.archlinux.org/index.php/Arch_User_Repository)
+* Make package as normal user `$ makepkg -isrc`.
+* Install package `# pacman -U <package name>.pkg.tar.xz`.
 
 ### Mirrorlist
 * The mirrorlist directory `/etc/pacman.d/mirrorlist`.
@@ -177,14 +176,15 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [dhclient](https://www.archlinux.org/packages/extra/x86_64/dhclient/) | A standalone `DHCP` client from the `dhcp` package.
 | [dhcpc](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | A DHCP **server daemon**, and relay agent.
 | [dhcpcd](https://www.archlinux.org/packages/core/x86_64/dhcpcd/) | RFC2131 compliant DHCP **client daemon**.
+| [hostapd](https://archlinux.org/packages/community/x86_64/hostapd/) | IEEE 802.11 AP, IEEE 802.1X/WPA/WPA2/EAP/RADIUS Authenticator.
 | [inetutils](https://www.archlinux.org/packages/core/x86_64/inetutils/) | A collection of common network programs, such as `hostname`.
 | [ldns](https://www.archlinux.org/packages/core/x86_64/ldns/) | Fast [DNS](dns) library supporting recent RFCs.
 | `netcat` | To verify [ports](network#port); GNU ([gnu-netcat](https://www.archlinux.org/packages/extra/x86_64/gnu-netcat/)) or BSD ([openbsd-netcat](https://www.archlinux.org/packages/community/x86_64/openbsd-netcat/)).
-| [netctl](https://www.archlinux.org/packages/core/any/netctl/) | Profile based systemd [network](network) management ([netctl](netctl)).
+| ~~[netctl](https://www.archlinux.org/packages/core/any/netctl/) | Profile based systemd [network](network) management ([netctl](netctl)).~~ `systemd-networkd` is now preferred because it was easier to configure, especially for a a network with multiple device interfaces.
 | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | [Netfilter tables](nftables) userspace tools, for example, ip forwarding and firewall.
 | [nmap](https://www.archlinux.org/packages/extra/x86_64/nmap/) | Utility for [network](network) discovery and security auditing.
 | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Free version of the [SSH](ssh) connectivity tools.
-| [openresolv](https://www.archlinux.org/packages/core/any/openresolv/) | resolv.conf management framework (resolvconf).
+| ~~[openresolv](https://www.archlinux.org/packages/core/any/openresolv/) | resolv.conf management framework (resolvconf).~~ `systemd-resolvectl` is now preferred because it was easier to configure together with `systemd-networkd`.
 | [tcpdump](https://www.archlinux.org/packages/extra/x86_64/tcpdump/) | Powerful command-line packet analyzer.
 | [wireguard-tools](https://archlinux.org/packages/extra/x86_64/wireguard-tools/) | Next generation secure network tunnel - tools for configuration.
 | [wireshark-cli](https://www.archlinux.org/packages/community/x86_64/wireshark-cli/) | Network traffic and protocol analyzer/sniffer - CLI tools and data files.
@@ -211,8 +211,9 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | package | description
 | ------- | -----------
 | [edk2-ovmf](https://www.archlinux.org/packages/extra/any/edk2-ovmf/) | Open Virtual Machine Firmware to support firmware for Virtual Machines.
-| [Qemu (headless)](https://www.archlinux.org/packages/extra/x86_64/qemu-headless/) | QEMU without GUI.
-| [Qemu (gui)](https://www.archlinux.org/packages/extra/x86_64/qemu-headless/) | A generic and open source machine emulator and virtualizer.
+| [qemu-base](https://archlinux.org/packages/extra/x86_64/qemu-base/) | QEMU without GUI. Prior to Qemu 7.0 the package was named [Qemu (headless)](https://www.archlinux.org/packages/extra/x86_64/qemu-headless/).
+| [qemu-common](https://archlinux.org/packages/extra/x86_64/qemu-common/) | A generic and open source machine emulator and virtualizer. Package named as of Qemu 7.0.
+
 
 # Configuration
 
@@ -249,7 +250,7 @@ Expanded from the [basic configuration](#basic), [xorg](#xorg).
 | ---- | ------- | ---------
 | `/etc/bumblebee/xorg.conf.nvidia` | [bumblebee](https://www.archlinux.org/packages/community/x86_64/bumblebee/) | Configure [bumblebee](bumblebee#troubleshooting) if necessary.
 
-## [diskless node, workstation](https://en.wikipedia.org/wiki/Diskless_node), [system](https://wiki.archlinux.org/index.php/Diskless_system)
+## [Diskless node, workstation](https://en.wikipedia.org/wiki/Diskless_node), [system](https://wiki.archlinux.org/index.php/Diskless_system)
 Expanded from the [basic configuration](#basic). The diskless node, workstation, system is a minimal configuration that enables a [client](#client) to boot over the network to a [server](#server) using a `PXE`. The Linux OS root is mounted on the client over the network using `NFS` or `NBD`. Although the OS and all data are stored on the [server](#server), the OS and subsequent programs are executed on the client hardware.
 
 Source:
@@ -276,10 +277,8 @@ Assuming network configuration:
    * `tcpdump` to debug network traffic.
    * `wireshark-cli` to debug network traffic.
 2. Configure network for 2 or more static interfaces:
-   1. Create `<devicename>.static` for each [ethernet device](../blob/master/fhs/etc/netctl/ethernet.static) or [wireless device](../blob/master/fhs/etc/netctl/wireless.static), and `netctl enable <devicename>`.
-   2. Create the [netctl.static.service](../blob/master/fhs/etc/systemd/system/netctl.static.service), and `systemctl enable netctl.static.service`.
-   3. Test:
-      * ping the IP addresses.
+   1. Configure [systemd-networkd](systemd#networkd).
+   2. ping the IP addresses.
 3. Configure the DNS [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf).
 4. Configure [/etc/conf.d/atftpd](../blob/master/fhs/etc/conf.d/atftpd):
    1. Enable logging to file. Recommended to disable when the ATFTP server has been proparly configured.
@@ -329,7 +328,7 @@ Assuming network configuration:
         * If error `No such file or directory`, ensure that the export paths are correctly requested.
 
 #### Verify configuration
-* `systemctl status netctl.static`
+* `systemctl status systemd-networkd`
 * `systemctl status atftpd`
 * `systemctl status dhcpd4`
 * `systemctl status nfs-server`
@@ -349,15 +348,14 @@ Assuming network configuration:
 | [/etc/mkinitcpio.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
 | [/etc/modprobe.d/nfs.conf](../blob/master/fhs/etc/modprobe.d/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
 | [/etc/modprobe.d/nfsd.conf](../blob/master/fhs/etc/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
-| [/etc/netctl/ethernet.static](../blob/master/fhs/etc/netctl/ethernet.static) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Example of a [netctl](netctl) wired `LAN` static connection.
-| [/etc/netctl/wireless.static](../blob/master/fhs/etc/netctl/wireless.static) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Example of a [netctl](netctl) wireless `WAN` static connection.
+| [/usr/lib/systemd/network/10-interface-dynamic.network](../blob/master/fhs/usr/lib/systemd/network/10-interface-dynamic.network) | (base) | Example of a [systemd#networkd](systemd-networkd) DHCP connection.
+| [/usr/lib/systemd/network/20-interface-static.network](../blob/master/fhs/usr/lib/systemd/network/20-interface-static.network) | (base) | Example of a [systemd#networkd](systemd-networkd) static connection.
 | `/etc/nbd-server/config` | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Not tested. Enable and start `systemctl enable nbd` and `systemctl start nbd`.
 | [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf) | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | In [nftables](nftables), allow [TFTP](tftp), [NFS](nfs), [SSH](ssh), packages from/to `WAN`/`LAN`, and `masquerade` `WAN`.
 | [/etc/nfs.conf](../blob/master/fhs/etc/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfsconf).
 | [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 | [/etc/nsswitch](../blob/master/fhs/etc/nsswitch.conf) | (base?) | Should not be necessary to configure.
 | [/root/.ssh/sshd_config](../blob/master/fhs/etc/ssh/sshd_config) | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Activate service, either `systemctl enable sshd.service`, which is appropriate for servers with high [SSH](ssh) traffic.
-| [/etc/systemd/system/netctl.static.service](../blob/master/fhs/etc/systemd/system/netctl.static.service) | (systemd, [netctl](https://www.archlinux.org/packages/core/any/netctl/)) | Configure default router and gateway for wired and wireless devices with static IP addresses.
 | [/etc/udev/rules.d/10-network.rules](../blob/master/fhs/etc/udev/rules.d/10-network.rules) | (base) | Ensure that the device names are constant, that is, do not change after reboot. On computer with 2 Ethernet devices, booting with `Archlinux 4.13.11-1-ARCH`, the device names randomly switched between the devices, for example, on boot: `dev 1` is `eno1`, `dev 2` is `eno2`, after reboot: `dev 1` became `eno2`, `dev 2` became `eno1`.
 | [/srv/tftp/netboot/grub/grub.cfg](../blob/master/fhs/srv/tftp/netboot/grub/grub.cfg) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | [grub.cfg](grub#bootgrubgrubcfg)
 
@@ -381,7 +379,7 @@ Setup a [VNC](vnc).
 
 ## Server
 ### VPS
-Expanded from the [basic configuration](#basic). 
+Expanded from the [basic configuration](#basic).
 
 Assuming
 * deployment on a minimal, basic or simple plan, where
@@ -400,22 +398,22 @@ to expand and shrink it as needed.
     └─sdb1  ext4  1.0   data  abcdef01-2345-6789-abcd-ef0123456789  40G  10% /
 
 Install packages for VPS configuration:
-* dhcpcd (`# systemctl enable dhcpcd`)
-* man-db
-* mc
-* nano
-* ncdu
-* nftables
-* openresolv
-* openssh
-* pacman-contrib
-* rsync (for user `admin`)
+* `dhcpcd` (`# systemctl enable dhcpcd`)
+* `man-db`
+* `mc`
+* `nano`
+* `ncdu`
+* `nftables`
+* `openresolv`
+* `openssh`
+* `pacman-contrib`
+* `rsync` (for user `admin`)
 
 ### Security
 * StackExchange Information Security [NMAP - Closed vs Filtered](https://security.stackexchange.com/questions/182504/nmap-closed-vs-filtered)
 * StackExchange Unix & Linux [Why are some ports reported by nmap filtered and not the others?](https://unix.stackexchange.com/questions/136683/why-are-some-ports-reported-by-nmap-filtered-and-not-the-others)
 
-The result of a scan depents on the type of scan. Multiple options may be required for a conclusive result.
+The result of a scan depends on the type of scan. Multiple options may be required for a conclusive result.
 For example, a reported state of "filtered" indicates that `nmap` could not determine whether or not the port is open because packet filtering prevents its probes from reaching the port.
 
 * Scan server for selected open ports `nmap <SERVER IP>`.
@@ -443,7 +441,7 @@ Careful, read all instructions before upgrade:
 * Update Arch Linux key ring `# pacman -Sy archlinux-keyring`.
 * Execute system wide upgrade `# pacman -Syu`.
 
-## Custom mkinitcpio
+## Custom `mkinitcpio`
 If Linux boot depends on a custom `initramfs` image, then manually update the mkinitcpio accordingly before restarting the system after system upgrade.
 * [portable.conf](../blob/master/fhs/etc/mkinitcpio.portable.conf)
 * [nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf)

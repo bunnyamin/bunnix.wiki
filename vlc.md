@@ -1,7 +1,9 @@
 # VLC media player
-## command line
-| command | example
+## Command line
+
+| Command | Example
 | ------- | -------
-| stream http | `vlc http://`
-| hardware device | `--aout=alsa --alsa-audio-device=hw:1`
+| Stream http | `vlc http://`
+| Hardware device | `--aout=alsa --alsa-audio-device=hw:1`
+
 

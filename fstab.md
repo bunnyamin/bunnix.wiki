@@ -14,4 +14,4 @@ If the genstab is created in the system then strange entries are added, for exam
 * `# resolveconf \n resolve.conf /etc/resolveconf ...`
 * `# tracefs \n tracefs /sys/kernel/tracing  tracefs  rw,nosuid,nodev,noexec 0 0`
 
-Esure that options are provided for the basic devices or paths, such as `/boot` and `/`.
+Ensure that options are provided for the basic devices or paths, such as `/boot` and `/`.

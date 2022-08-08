@@ -3,7 +3,7 @@
 * `/dev/nvme0n1p1` corresponds to the format `/dev/sda1`
 
 # Information
-| command | example | comment
+| Command | Example | Comment
 | ------- | ------- | -------
 | List block devices | `lsblk -f` | 
 
@@ -19,25 +19,25 @@ After partition:
 ## Format
 Make sure mounted devices are unmounted.
 
-| command | example
+| Command | Example
 | ------- | -------
-| fat32   | `mkfs.msdos -F 32 /dev/<DEVICE>`
-| fat32 label | `dosfslabel /dev/<DEVICE> <NAME>`
-| destroy filesystem | `wipefs -a /dev/<DEVICE>`, then create a new filesystem over the entire device, and if necesary delete the new filesystem.
-| ext4 | `mkfs.ext4 /dev/<DEVICE>`
-| ext4 label | `e2label /dev/<DEVICE> <NAME>`
-| swap | `mkswap /dev/<DEVICE>`
-| swap label | `swaplabel -L <NAME> /dev/<DEVICE>`
-| swap "mount" | `swapon <DEVICE>`
-| swap "umount" | `swapoff -a`
+| Fat32   | `mkfs.msdos -F 32 /dev/<DEVICE>`
+| Fat32 label | `dosfslabel /dev/<DEVICE> <NAME>`
+| Destroy filesystem | `wipefs -a /dev/<DEVICE>`, then create a new filesystem over the entire device, and if necesary delete the new filesystem.
+| EXT4 | `mkfs.ext4 /dev/<DEVICE>`
+| EXT4 label | `e2label /dev/<DEVICE> <NAME>`
+| Swap | `mkswap /dev/<DEVICE>`
+| Swap label | `swaplabel -L <NAME> /dev/<DEVICE>`
+| Swap "mount" | `swapon <DEVICE>`
+| Swap "umount" | `swapoff -a`
 
 ## Multiboot
-| #  | start (sector) | end (sector) | size   | file system (gdisk / parted)           | name | flags (parted) | label   | comment
+| #  | Start (sector) | End (sector) | Size   | File system (gdisk / parted)           | Name | Flags (parted) | Label   | Comment
 | -- | -------------- | ------------ | ----   | ----------------------------           | ---- | ----           | ------- | -------
 | 1. | 2048           | 4095         | 1MiB   | EF02 BIOS boot partition / unformatted | bios | bios_grub      | (none)  | The `BIOS` boot partition. Used by [GRUB](grub) to store the boot code. Only switching on the boot flag on the protective `MBR` partition might not be enough.
 | 2. | 4096           | 1052671      | 512MiB | EF00 EFI System / fat32                | esp  | boot, esp      | ESP     | The `ESP` stores `EFI` boot loaders.
-| 3. | 1052672        | 9441279      | 4GiB   | 8200 Linux swap / linux-swap(v1)       | swap | swap           |         | 
-| 4. | 9441280        | ...          | 2GiB   | ext4                                   | data | data           |         | 
+| 3. | 1052672        | 9441279      | 4GiB   | 8200 Linux swap / linux-swap(v1)       | swap | swap           |         |
+| 4. | 9441280        | ...          | 2GiB   | ext4                                   | data | data           |         |
 
 ### Gdisk
 For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php/Multiboot_USB_drive#Hybrid_UEFI_GPT_.2B_BIOS_GPT.2FMBR_boot), partitions 1-3 are required as minimum.
@@ -58,21 +58,21 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
     Creating entry for GPT partition #1 (MBR partition #1)
 
     # Accept the default.
-    Enter an MBR hex code (default EF):     
-    
+    Enter an MBR hex code (default EF):
+
     Set the bootable flag? (Y/N): N
 
     Creating entry for GPT partition #2 (MBR partition #2)
 
     # Accept the default.
-    Enter an MBR hex code (default EF): 
+    Enter an MBR hex code (default EF):
 
     Set the bootable flag? (Y/N): N
 
     Creating entry for GPT partition #3 (MBR partition #3)
 
     # Accept the default.
-    Enter an MBR hex code (default 82): 
+    Enter an MBR hex code (default 82):
     Set the bootable flag? (Y/N): Y
 
     # Enter "extra functionality (experts only)".
@@ -169,17 +169,17 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
     4       1538MiB  20479MiB  18941MiB  ext4                data
 
 ## Verify alignment of partitions
-| program | example
+| Program | Example
 | ------- | -------
-| blockdev | `# blockdev --getalignoff /dev/<DEVICE>` -> `0`
-| gdisk | Command (? for help): v -> `No problems found. 2014 free sectors (1007.0 KiB) available in 1 segments, the largest of which is 2014 (1007.0 KiB) in size.`
+| `blockdev` | `# blockdev --getalignoff /dev/<DEVICE>` -> `0`
+| `gdisk` | Command (? for help): v -> `No problems found. 2014 free sectors (1007.0 KiB) available in 1 segments, the largest of which is 2014 (1007.0 KiB) in size.`
 | GNU parted | `parted /dev/<DEVICE>`, `(parted) align-check minimal 1` -> `1 aligned`
 | GNU parted | `parted /dev/<DEVICE>`,`(parted) align-check optimal 1` -> `1 aligned`
 
 ### Calculate
 Retrieve all necessary variables.
 
-| query | example
+| Query | Example
 | ----- | -------
 | `cat /sys/block/sdb/alignment_offset`          | 0
 | `cat /sys/block/sdb/queue/minimum_io_size`     | 512
@@ -233,6 +233,7 @@ than the high water mark in a zone.
 * Before deleting the swap file, disable it; `# swapoff /swap`.
 
 # Test
-| command | example | comment
+| Command | Example | Comment
 | ------- | ------- | -------
-| test for bad blocks on device | `badblocks -s /dev/sdx` | 
+| Test for bad blocks on device | `badblocks -s /dev/sdx` |
+

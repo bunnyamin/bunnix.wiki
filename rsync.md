@@ -12,7 +12,7 @@
 ## Criteria
 
     -a, --archive            Archive mode; equals -Dgloprt, that is, no -H,-A,-X.
-    
+
     -D                       Same as --devices and --specials.
         --devices            Preserve device files (super-user only).
         --specials           Preserve special files.
@@ -57,13 +57,13 @@ Note: the --exclude "path" is relative to the source, for example, `"--exclude '
 
 Mirror *content* of source directory *in* target directory:
 
-* locally `rsync -avxHAXn --progress --delete-before /source/ /target`
-* remote `rsync -avxHAXn --progress --delete-before -e "ssh -vx -p 49999 -F ~/.ssh/ssh_config -i ~/.ssh/prv/user@host" /source/ user@host:/target`
-* remote sudo `rsync -avxHAXn --progress --delete-before -e "ssh -vx -p 49999 -F ~/.ssh/ssh_config -i ~/.ssh/prv/user@host" --rsync-path="sudo -u <admin> rsync" /source/ user@host:/target`
+* Locally `rsync -avxHAXn --progress --delete-before /source/ /target`
+* Remote `rsync -avxHAXn --progress --delete-before -e "ssh -vx -p 49999 -F ~/.ssh/ssh_config -i ~/.ssh/prv/user@host" /source/ user@host:/target`
+* Remote sudo `rsync -avxHAXn --progress --delete-before -e "ssh -vx -p 49999 -F ~/.ssh/ssh_config -i ~/.ssh/prv/user@host" --rsync-path="sudo -u <admin> rsync" /source/ user@host:/target`
   * Required that `rsync` is installed both locally and remotely.
   * Required to explicitly provide password for `sudo` unless sudo is allowed without password.
-* show progress `rsync -avxHAXn --delete-before --info=progress2 /source/ /target`
-* show progress `rsync -avxHAXn --delete-before --stats --progress --out-format='[%t] [%i] (Last Modified: %M) (bytes: %-10l) %-100n' /source/ /target`
+* Show progress `rsync -avxHAXn --delete-before --info=progress2 /source/ /target`
+* Show progress `rsync -avxHAXn --delete-before --stats --progress --out-format='[%t] [%i] (Last Modified: %M) (bytes: %-10l) %-100n' /source/ /target`
 
 Allowing remote `sudo` for `rsync` may not be generally recommended as it may cause security issues.
 Therefore, a specific system user "admin" could be created, and assigned the owner of the files to be copied.

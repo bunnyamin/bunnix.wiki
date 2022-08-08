@@ -87,6 +87,7 @@ The method has some limitations, for example,
 
 # Debug
 
-| event | error | cause | consequence | remedy
+| Event | Error | Cause | Consequence | Remedy
 | ----- | ----- | ----- | ----------- | ------
-| Initializing the VM. | `Could not set up host forwarding rule 'tcp::<HOST PORT>-:<GUEST PORT>'` | The port is already in use. | Cannot initialize VM. | Close or change the port.
+| Initializing the VM. | `Could not set up host forwarding rule 'tcp::<HOST PORT>-:<GUEST PORT>'` | The port is already in use. | Cannot initialize VM. | Release or change the port.
+

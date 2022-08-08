@@ -1,13 +1,13 @@
 # MariaDB
-# administrate
-| command | example
+# Administrate
+| Command | Example
 | ------- | -------
-| install `root` | `# './bin/mysqladmin' -u root [-h <HOSTNAME>] password '<PASSWORD>'`
-| user, create, ordinary | `CREATE USER '<USER>'@'<HOST>' [IDENTIFIED BY '<PASSWORD>'];`<br/>`GRANT CREATE, DROP, DELETE, INSERT, SELECT, UPDATE ON * . * TO '<USER>'@'<HOST>';`<br/>`GRANT ALL PRIVILEGES ON * . * TO ''<USER>'@'<HOST>';`<br/>`GRANT SHUTDOWN ON * . * TO ''<USER>'@'<HOST>';`<br/>`FLUSH PRIVILEGES;`<br/>
-| user, rename | `RENAME user '<user>' TO '<USER>'@'<HOST>';`
-| user, delete | `DROP USER '<USER>'@'<HOST>';`
+| Install `root` | `# './bin/mysqladmin' -u root [-h <HOSTNAME>] password '<PASSWORD>'`
+| User, create, ordinary | `CREATE USER '<USER>'@'<HOST>' [IDENTIFIED BY '<PASSWORD>'];`<br/>`GRANT CREATE, DROP, DELETE, INSERT, SELECT, UPDATE ON * . * TO '<USER>'@'<HOST>';`<br/>`GRANT ALL PRIVILEGES ON * . * TO ''<USER>'@'<HOST>';`<br/>`GRANT SHUTDOWN ON * . * TO ''<USER>'@'<HOST>';`<br/>`FLUSH PRIVILEGES;`<br/>
+| User, rename | `RENAME user '<user>' TO '<USER>'@'<HOST>';`
+| User, delete | `DROP USER '<USER>'@'<HOST>';`
 
-# setup
+# Setup
 ## 1. account
 1. Create `mariadb` group `# groupadd mariadb`.
 2. Create `mariadb` user `# useradd -r -g mariadb -s /bin/false mariadb`.
@@ -15,8 +15,10 @@
    * `-g, --gid GROUP`   `name or ID of the primary group of the new account`
    * `-s, --shell SHELL` `login shell of the new account`
 3. Change ownership to `mariadb` for all extracted files `# chown -R mariadb:mariadb <MARIADB DIRECTORY>`.
+
 ### SELinux
 If SELinux is enabled additional modifications may be required.
+
 ## 2. database
 1. Install `mariadb` database `# <MARIADB DIRECTORY>/scripts/mysql_install_db --user=mariadb --basedir="<MARIADB DIRECTORY>" --datadir="<DATABASE DIRECTORY>"`
     * `--user=mariadb` The login username to use for running `mysqld`. Files and directories created by `mysqld` will be owned by this user. You must be `root` to use this option. By default `mysqld` runs using your current login name and files and directories that it creates will be owned by you.
@@ -31,13 +33,14 @@ If SELinux is enabled additional modifications may be required.
 4. Assign user `sudo` privileges to `mysqld_safe` `# user ALL=(mariadb) NOPASSWD: <MARIADB DIRECTORY>/mysqld_safe`.
     * An ordinary user requires to `sudo` as user `mariadb` in order to start the server.
 5. Modify permission for files that files that are owned by `mariadb` but are allowed to be edited by an other user for administrative purposes, such as the `.mariadb.cnf` file; assign a group permission to the file that is shared by `mariadb` and the user, for example, `users`.
+
 ## 3. start server
 * `$ sudo -u mariadb <MARIADB DIRECTORY>/mysqld_safe --defaults-file="~/.mariadb.cnf" --ledir="/mariadb/bin/"`
     * NOTE Ensure the path to log allows `rw` for the `mariadb` user.
     * The defaults-file must come before `ledir`.
 
-# troubleshooting
-| event | error | cause | remedy
+# Error, problem, troubleshooting
+| Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
 | | `bin/mysql: error while loading shared libraries: libncurses.so.5: cannot open shared object file: No such file or directory` | | Build `libncurses.so.5.` and `ln -s /ncurses/libncurses.so.5 /usr/lib/libncurses.so.5`.
 | | `Cannot open table mysql/(innodb_(index_stats\|table_stats) \| s lave_(master_info\|relay_log_info\|worker_info)` | | Delete all binlogs. **(1)** Shutdown server. **(2)** Delete any and all:<br/>`gtid_slave_pos.frm`<br/>`gtid_slave_pos.ibd`<br/>`innodb_index_stats.frm`<br/>`innodb_index_stats.ibd`<br/>`innodb_table_stats.frm`<br/>`innodb_table_stats.ibd`<br/> **(3)** Start server `mysql_upgrade --defaults-file=mariadb.cnf`. **(4)** Restart server.

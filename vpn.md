@@ -56,7 +56,7 @@ as described in [PKGBUUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD
          copy link.
       5. Paste link as `nordvpn login --callback <link>`.
     * I have not been able to login with the new method; receiving the error
-      `Exchange token not provided.`. However, there is an undocumentet
+      `Exchange token not provided.`. However, there is an undocumented
       parameter that enables the login in terminal `nordvpn login --legacy`.
 
 #### NordLynx Wireguard configuration
@@ -66,10 +66,10 @@ as described in [PKGBUUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD
 3.  Print information about the Wireguard configuration:
     * `wg`
 
-#### Errors, problems, troubleshooting
+#### Error, problem, troubleshooting
 * Logs `journalctl -u nordvpnd`
 
-| error | example | cause | remedy
+| Error | Example | Cause | Remedy
 | ----- | ------- | ----- | ------
 | `Get "https://zwyr157wwiu6eior.com/v1/helpers/ips/insights": quic: performing request: curl: Failed sending data to the peer` | `systemctl start nordvpnd` | |
 | `Get "https://cdn.zwyr157wwiu6eior.com/configs/dns/cybersec.json": dial tcp: i/o timeout` | `systemctl start nordvpnd` | Invalid DNS name servers in `/etc/resolv.conf`. | For example, comment out `192.168.0.1`.
@@ -118,7 +118,8 @@ are `103.86.96.100`, `103.86.99.100`.
 The DNS could be configured with:
 * The NordVPN program DNS setting
 * [Glibc resolver](dns#glibc)
-* [Systemd Resolved Service](dns#systemd-resolved-service)
+* [SystemD Resolved Service](dns#systemd-resolved-service)
+* [SystemD NetworkD](systemd#networkd)
 * Routers connected to computer
 
 ### Test
@@ -137,7 +138,7 @@ The DNS could be configured with:
   * and then updated  `/etc/resolv.conf` with `resolvconf -u`.
     * If error message `/usr/lib/resolvconf/libc: line 230: /etc/resolv.conf: Operation not permitted`
       then possibly because `nordvpn` locks `/etc/resolv.conf`.
-* The webbased DNS leak tests indicated that the DNS provider was cloudflare.
+* The web-based DNS leak tests indicated that the DNS provider was cloudflare.
   NordVPN support (email 2021-12-12) confirmed that they use neither Cloudflare
   nor any other third party DNS servers. That is, there was a DNS leak. Compare
   answer by [Cat](https://security.stackexchange.com/a/244764/247436) (2021-02-
@@ -146,7 +147,7 @@ The DNS could be configured with:
   * The source of the problem was that "Enable DNS over HTTPS" was enabled in
     Firefox. The default service provider is Cloudflare. Disable DNS over HTTPS.
 * The DNS leak tests indicated that the DNS provider was NordVPN. However, it
-  was not the same as the source of IP. That is, there weas a DNS leak. If on a
+  was not the same as the source of IP. That is, there was a DNS leak. If on a
   local network, perform the test both on the client and the server computers.
   * Two sources to the problem, both of which had to be remedied.
     1. The local name server `192.168.0.1` caused the selection of unintended
@@ -158,9 +159,24 @@ The DNS could be configured with:
        the NordVPN DNS servers.
 * All tests successful.
 
-## Configure [nftables](nftables)
+### Case (2022-06-29) Update to NordVPN 3.14.1
+* Strange connection problems prompted me to update NordVPN.
+* The installation procedure was basically the same as last documented.
+* For unknown reasons the local name server `192.168.0.1` was being added to the
+  `/etc/resolv.conf` resulting in strange behaviors. I had to activate
+  `systemd-resolved` in order to generate a correct `/etc/resolv.conf`.
+
+### Case (2022-07-15) switching to SystemD NetworkD and ResolveD
+* Using `systemd-networkd` and DHCP, for the WAN network interface
+  configuration, set `UseDNS=false` under section `[DHCP]`.
+* Using `systemd-resolved`, set `DNS=` and `FallbackDNS=`in
+  `/etc/systemd/resolved.conf`.
+* A `resolvectl status` should show that the VPN DNS servers are provided by the
+  `nordlynx` interface. No other DNS servers should be present.
+
+## Configure [NFtables](nftables)
 The NordVPN login and configuration requires an Internet connection. After that
-is done, the basic [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf)
+is done, the basic `[/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf)`
 should suffice with the following modifications:
 1.  The forwarding rules must allow packages from LAN to VPN intefaces:
     * `iifname { "enp1s0", "enp2s0", ... } oifname "nordlynx" accept`

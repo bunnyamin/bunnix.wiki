@@ -1,6 +1,6 @@
-# GPG (GNU Privacy Guard)
+GPG (GNU Privacy Guard)
 
-## Delete key from keyring
+# Delete key from keyring
 List all keys `gpg --list-keys`, output example:
 
 ```
@@ -14,14 +14,14 @@ uid           [ unknown] Author <author@email.domain>
 Delete key:
 * `gpg --delete-key 25CB0F6456670C953391AD692907EA4B6387D34F`
 
-## Verify signature
+# Verify signature
 Verify message:
 * `gpg --verify signature.sig`
 
 Verify file:
 * `gpg --verify signature.sig <file>`
 
-## Import public key
+# Import public key
 From data file:
 * `gpg --import key.pub.pgp`
 
@@ -37,7 +37,7 @@ From specific keyserver, note that the key server is represented as a string:
 
 # Error, problem, troubleshoot
 
-| error | cause | remedy
+| Error | Cause | Remedy
 | ----- | ----- | ------
 | `WARNING: This key is not certified with a trusted signature! There is no indication that the signature belongs to the owner.` | No public key that you have trusted has signed the key in question. |
 | `gpg: there is a secret key for public key "25CB0F6456670C953391AD692907EA4B6387D34F"!` | | Delete the secret key: `gpg --delete-secret-key 25CB0F6456670C953391AD692907EA4B6387D34F`

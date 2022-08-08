@@ -1,39 +1,40 @@
-# Configuration
+# Network
 
 * [DNS](dns)
 
 ## ARP
-* [ip](ip#arp)
+* [IP](ip#arp)
 
-| command | example
+| Command | Example
 | ------- | -------
-| send request | `$ arping -I enp4s0 -c 3 192.168.1.1`
-| find duplicate IP | `$ arping -D -I <NETWORK DEVICE> -c 3 192.168.2.1`
-| ip neighbor | `$ ip n`
-
+| Send request | `$ arping -I enp4s0 -c 3 192.168.1.1`
+| Find duplicate IP | `$ arping -D -I <NETWORK DEVICE> -c 3 192.168.2.1`
+| IP neighbor | `$ ip n`
 
 ## Device
-| command | example 
+| Command | Example
 | ------- | -------
-| list USB devices (verbose) | `$ lsusb -v`
-| list PCI devices with kernel driver | `$ lspci -k`
-| list network interfaces | `$ ls -la /sys/class/net/` -> `eno1 -> ../../devices/pci0000:0`
-| list network interfaces (systemd, networkd) | `$ networkctl list`
-| list wireless interfaces | `$ iw dev`
+| List USB devices (verbose) | `$ lsusb -v`
+| List PCI devices with kernel driver | `$ lspci -k`
+| List network interfaces | `$ ls -la /sys/class/net/` -> `eno1 -> ../../devices/pci0000:0`
+| List network interfaces (systemd, networkd) | `$ networkctl list`
+| List wireless interfaces | `$ iw dev`
 | MAC address for interface | `$ cat /sys/class/net/eno1/address`
 
 ## Gateway
-* [ip](ip)
-* [netctl](netctl)
+* [IP](ip)
+* [NetCTL](netctl)
+* [SystemD NetworkD](systemd#networkd)
 
 ## IP
-* [ip](ip)
-* [netctl](netctl)
+* [IP](ip)
+* [NetCTL](netctl)
+* [SystemD NetworkD](systemd#networkd)
 
 ## Port
-| command | example
+| Command | Example
 | ------- | -------
-| list processes (`p`) listing (`l`) on numerical (`n`) ports for TCP (`t`) and UDP (`u`) | `ss -ltunp`
+| List processes (`p`) listing (`l`) on numerical (`n`) ports for TCP (`t`) and UDP (`u`) | `ss -ltunp`
 
 # Debug
 For the return values in the examples, given:
@@ -42,7 +43,7 @@ For the return values in the examples, given:
 * [/etc/netctl/wireless.static](../blob/master/fhs/etc/systemd/netctl/wireless.static)
 * [/etc/netctl/ethernet.static](../blob/master/fhs/etc/systemd/netctl/ethernet.static)
 
-| test | example
+| Test | Example
 | ---- | -------
 | What is the current host's `FQDN`? | `$ hostname -f` -> `nd1.localdomain`
 | What is the current host's `IP`? | `$ hostname -i` -> `192.168.0.101 192.168.1.101 192.168.2.101`
@@ -51,10 +52,22 @@ For the return values in the examples, given:
 | Is the `IP` reachable? | `$ ping -c 3 192.168.0.101` -> `... 3 packets transmitted, 3 received, 0% packet loss, time 2023ms`
 | Is the `IP` reachable through the `DNS`? | `$ ping -c 3 server.domain` -> `... 3 packets transmitted, 3 received, 0% packet loss, time 2017ms`
 
-| error | cause | remedy
+| Error | Cause | Remedy
 | ----- | ----- | ------
-|  `Code 1 "Unspecific Reason" "We don’t know what’s wrong"`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: authenticate with <MAC ADDRESS>`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: send auth to <MAC ADDRESS> (try 1/3)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: authenticated`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: associate with <MAC ADDRESS> (try 1/3)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: RX AssocResp from <MAC ADDRESS> (capab=0x431 status=0 aid=4)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: associated`<br/>`Nov 29 01:16:38 <hostname> kernel: <WIRELESS DEVICE>: Limiting TX power to 20 (20 - 0) dBm as advertised by <MAC ADDRESS>`<br/>`Nov 29 01:16:38 <hostname> kernel: <WIRELESS DEVICE>: deauthenticating from <MAC ADDRESS> by local choice (Reason: 1=UNSPECIFIED)`<br/> | unknown | [pinging?](https://forums.gentoo.org/viewtopic-p-7192006.html#7192006) Cannot confirm whether the connection worked or the ping caused the connection to work. The `ip addr` did not show an assigned IPv4 address for `<WIRELESS DEVICE>`. However, an attempt to test the connection with `ping -c 3 8.8.8.8` resulted in success.
+| `Code 1 "Unspecific Reason" "We don’t know what’s wrong"`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: authenticate with <MAC ADDRESS>`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: send auth to <MAC ADDRESS> (try 1/3)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: authenticated`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: associate with <MAC ADDRESS> (try 1/3)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: RX AssocResp from <MAC ADDRESS> (capab=0x431 status=0 aid=4)`<br/>`Nov 29 01:16:37 <hostname> kernel: <WIRELESS DEVICE>: associated`<br/>`Nov 29 01:16:38 <hostname> kernel: <WIRELESS DEVICE>: Limiting TX power to 20 (20 - 0) dBm as advertised by <MAC ADDRESS>`<br/>`Nov 29 01:16:38 <hostname> kernel: <WIRELESS DEVICE>: deauthenticating from <MAC ADDRESS> by local choice (Reason: 1=UNSPECIFIED)`<br/> | unknown | [pinging?](https://forums.gentoo.org/viewtopic-p-7192006.html#7192006) Cannot confirm whether the connection worked or the ping caused the connection to work. The `ip addr` did not show an assigned IPv4 address for `<WIRELESS DEVICE>`. However, an attempt to test the connection with `ping -c 3 8.8.8.8` resulted in success.
 | `RTNETLINK answers operation not possible due to RF-kill` | | `rfkill unblock all`
+
+## Ping
+| Test | Example
+| ---- | -------
+| Connection three times (`-c3`) and return failed responses (`-O`) while ignoring successful ones (`-q`). | `$ ping -Oqc3 example.org`
+
+| Error | Cause | Remedy
+| ----- | ----- | ------
+| `Destination Host Unreachable` | No Internet connection because of strict firewall rules. |
+| `Destination Host Unreachable` | No Internet connection because of wrong Gateway. |
+| `Name or service not known` | Unknown |
+| `System Error` | An invalid syntax in `/etc/nsswitch.conf` |
 
 ## Traffic
 * `tcpdump -i <NETWORK INTERFACE>eth0 -nn -s<INTEGER>0 -v -A port <PORT>80`
@@ -66,25 +79,6 @@ For the return values in the examples, given:
   * The `host` parameter captures all incoming and outcoming traffic to host. The parameters `src` and `dst` captures traffic to and from the host respectively.
 
 # Wireless
-* `iw` [Linux Wireless](https://wireless.wiki.kernel.org/en/users/documentation/iw)
+* [IW](iw)
+* [WPA Supplicant](wpa_supplicant)
 
-| command | example 
-| ------- | -------
-| scan internet Access Points | `# iw dev <DEVICE> scan \| less`
-| link status | `$ iw dev <DEVICE> link`
-
-## `wpa_supplicant`
-
-`wpa_supplicant -B -D nl80211,wext -i <device> -c <(wpa_passphrase "SSID" "key")`
-* `-B` run daemon in the background
-* `-D` driver name (can be multiple drivers: nl80211,wext)
-* `-i` interface name
-* `-c` configuration file
-
-| error | cause | remedy
-| ----- | ----- | ------
-| `Error: Nexthop has invalid gateway.` | The network interface assigned to be the Gateway has no associated IP. |
-| `Failed to connect to non-global ctrl_ifname: wlp0s0 error: No such file or directory` | | Add `ctrl_interface=/var/run/wpa_supplicant` in the beginning of the [/etc/wpa_supplicant/default.conf](../blob/master/fhs/etc/wpa_supplicant/default.conf).
-
-### Gotcha
-Observed in `Zsh`. If password contains `\x` or `$x` then `wpa_passphrase` will interpret `\x` as escaped and `$x` as a variable and print its value. Escape all special characters, that is, `\\x` and \$x`.

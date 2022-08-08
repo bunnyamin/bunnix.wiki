@@ -34,7 +34,7 @@ Set up a VNC server that can only be connected to locally. Remote connection onl
 * Connect to the server `ssh <SERVER IP>user@192.168.1.102 -L <SSH PORT>:localhost:<VNC PORT>`.
 
 ## Debug
-| event | error | cause | consequence | remedy
+| Event | Error | Cause | Consequence | Remedy
 | ----- | ----- | ----- | ----------- | ------
 | `vncviewer` | `<IP> 5900 (rfb): No route to host` | The IP or port may be unreachable. | | `$ nc -zv <IP> <PORT>` -> `<IP> 5900 (rfb) open`
 | `vncviewer` | `X Error of failed request: BadMatch` | The remote desktop is running `wayland` as display manager. | `vncviewer` is disconnected. | Change display manager to `Xorg`.

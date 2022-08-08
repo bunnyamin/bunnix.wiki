@@ -1,5 +1,5 @@
-# load keymap
-## loadkeys
+# Load keymap
+## Load keys
 `# loadkeys <keymap>`
 * `keymap = usr/share/kbd/keymaps/<isa>/<layout>/*[.map.gz]`
 * Available keymaps `localectl list-keymaps`
@@ -16,10 +16,11 @@ Temporarily set the keyboard layout for the current X session.
 Permanently set the keyboard layout
 * [systemd localectl](systemd#localectl)
 
-### layout
+### Layout
 * `ISO 3166-1 alpha-2 code`
 * Available layouts `localectl list-x11-keymap-layouts`
 * The source file `/usr/share/X11/xkb/rules/evdev.xml/xkbConfigRegistry/layoutList/layout[0-]/configItem/name`.
 
-### models
+### Models
 * Available models `localectl list-x11-keymap-models`
+

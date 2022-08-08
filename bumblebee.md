@@ -1,5 +1,5 @@
-# troubleshooting
-| event | error | cause | remedy
+# Error, problem, troubleshooting
+| Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
 | | If problem detecting correct device resolution. | | In `/etc/bumblebee/xorg.conf.nvidia`, `Section "ServerLayout"` -`Option "AutoAddDevices" "false"` +`Option "AutoAddDevices" "true"`
 | | If problem detecting correct device resolution. | | In `/etc/bumblebee/xorg.conf.nvidia`, `Section "Device"` -`UseEDID "false"` +`UseEDID "true"`
