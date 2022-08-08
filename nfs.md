@@ -19,7 +19,7 @@ Mount remote point `# mount -t nfs4 <SERVER IP>:/<SOURCE PATH> <TARGET PATH>`.
 
 # Server
 # Configuration
-## `[exports](../blob/master/fhs/etc/exports)`
+## [exports](../blob/master/fhs/etc/exports)
 
       # exportfs -v
       /srv        <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash,fsid=0)

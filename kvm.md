@@ -6,14 +6,14 @@ KVM (Kernel-based Virtual Machine)
 
 Verify hardware support for virtualization:
 
-* `$ LC_ALL=C lscpu | grep Virtualization` o.e. `Virtualization: VT-x`.
-* `$ grep -E --color=auto 'vmx|svm|0xc0f' /proc/cpuinfo` o.e. `flags : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp md_clear flush_l1d`.
+* `$ LC_ALL=C lscpu | grep Virtualization` -> `Virtualization: VT-x`.
+* `$ grep -E --color=auto 'vmx|svm|0xc0f' /proc/cpuinfo` -> `flags : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp md_clear flush_l1d`.
 
 # Kernel
 
 Verify kernel support for virtualization:
 
-* `$ zgrep CONFIG_KVM /proc/config.gz` o.e.
+* `$ zgrep CONFIG_KVM /proc/config.gz` ->
 
       CONFIG_KVM_GUEST=y
       CONFIG_KVM_MMIO=y
@@ -30,7 +30,7 @@ Verify kernel support for virtualization:
 
 Verify that the kernel loads modules automatically:
 
-* `$ lsmod | grep kvm` o.e.
+* `$ lsmod | grep kvm` ->
 
       kvm_intel             323584  0
       kvm                   847872  1 kvm_intel
@@ -47,7 +47,7 @@ Verify that enabled
 
 Test if nested virtualization is supported by KVM:
 
-* `$ cat /sys/module/kvm_intel/parameters/nested` o.e. `Y`
+* `$ cat /sys/module/kvm_intel/parameters/nested` -> `Y`
 
 Enable nested virtualization permanently:
 

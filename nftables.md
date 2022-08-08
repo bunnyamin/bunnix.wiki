@@ -3,7 +3,6 @@
 | Command | Example | Comment
 | ------- | ------- | -------
 | List current parsed and loaded rules. | `nft list ruleset` |
-| Parse and load [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf). | `systemctrl start nftables` |
 | Send variable to configuration file | `nft -D var1=value -D var2=1.2.3.4 -f /etc/nftables.conf` |
 | Test configuration | `nft -cf /etc/nftables.conf` |
 
@@ -43,8 +42,8 @@ If the secondary configuration fails for any reason the default configuration is
 always applied.
 
 The default configuration lock downs all connections.
-* [/etc/nftables.conf](../blob/master/fhs/etc/nftables/default.conf).
+* [/etc/nftables.conf](../blob/master/fhs/etc/nftables/default.conf)
 
 The configuration that extends or replaces the default configuration. It requires information about network IP addresses.
-* [/etc/nftables.conf](../blob/master/fhs/etc/nftables/reouter.conf).
+* [/etc/nftables.conf](../blob/master/fhs/etc/nftables/router.conf)
 

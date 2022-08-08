@@ -8,15 +8,15 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 * `uname -a`
 
 ## Preparation
-* Decide on an init system: [init](https://wiki.archlinux.org/index.php/Init), [systemd](https://wiki.archlinux.org/index.php/Systemd), [SysVinit](https://wiki.archlinux.org/index.php/SysVinit).
+* Decide on an init system: [init](https://wiki.archlinux.org/index.php/Init), [SystemD](https://wiki.archlinux.org/index.php/Systemd), [SysVinit](https://wiki.archlinux.org/index.php/SysVinit).
 * Decide on `Instruction Set Architecture`: **i686**, **x86_64**, [Multilib](https://wiki.archlinux.org/index.php/multilib).
 * If Internet connection requires login, make sure to note all required credentials.
 
 ## Setup
-1. [load keymap for keyboard](keyboard#load-keymap)
+1. [Load keymap for keyboard](keyboard#load-keymap)
 2. Verify [boot mode](boot#uefi): BIOS or UEFI
-3. [partition](storage#partition) devices
-4. [mount](mount) devices
+3. [Partition](storage#partition) devices
+4. [Mount](mount) devices
    * The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](../blob/master/fhs/etc/fstab).
    * Example of recommended mount order:
      * `# mount /dev/<device> /mnt`
@@ -25,16 +25,16 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
      * `# swapon /dev/<device>`
      * Mount or activate other devices.
 5. Connect to the Internet
-   * [wireless](wireless)
+   * [Wireless](network#wireless)
 6. Adjust system clock
-   * [timedatectl](systemd#timedatectl)
+   * `[timedatectl](systemd#timedatectl)`
 7. Select pacman [mirrorlist](#mirrorlist)
-8. [pacstrap](#pacstrap)
+8. `[pacstrap](#pacstrap)`
 9. `genfstab -U /mnt >> /mnt/etc/fstab`
-    * This could be done after changed root, however see [fstab](fstab) for possible problems.
+    * This could be done after changed root, however see [Fstab](fstab) for possible problems.
 10. Change root `arch-chroot /mnt`
 11. Install [packages](#package) necessary for [configuration](#configuration).
-12. [Configure](#configuration) [basic](#basic) installation.
+12. [Configure basic](#basic) installation.
 13. Before reboot:
     * Assign password for root [user](user).
     * Configure not-root [user](user).
@@ -43,7 +43,7 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 15. Expand [basic configuration](#basic) as needed:
     * [bumblebee](#bumblebee)
     * [diskless node, workstation](#diskless-node-workstation-system)
-    * [kvm](#kvm)
+    * [kvm](kvm)
     * [server](#server)
     * [xorg](#xorg)
 
@@ -90,13 +90,13 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [alsa-topology-conf](https://archlinux.org/packages/extra/any/alsa-topology-conf/) | ALSA topology configuration files.
 | [alsa-utils](https://archlinux.org/packages/extra/x86_64/alsa-utils/) | Advanced Linux Sound Architecture - Utilities.
 | [alsa-ucm-conf](https://archlinux.org/packages/extra/any/alsa-ucm-conf/) | ALSA Use Case Manager configuration (and topologies).
-| [asoundconf](https://archlinux.org/packages/community/any/asoundconf/) | Utility to read and change the user's ALSA library configuration.
+| [asoundconf (AUR)](https://aur.archlinux.org/packages/asoundconf) | Utility to read and change the user's ALSA library configuration.
 | [libpulse](https://archlinux.org/packages/extra/x86_64/libpulse/) | A featureful, general-purpose sound server (client library). Includes `pactl`.
 | [pulseaudio](https://www.archlinux.org/packages/extra/x86_64/pulseaudio/) | A featureful, general-purpose sound server.
 | [pulseaudio-alsa](https://archlinux.org/packages/extra/x86_64/pulseaudio-alsa/) | ALSA Configuration for PulseAudio.
 | [pulseaudio-bluetooth](https://archlinux.org/packages/extra/x86_64/pulseaudio-bluetooth/) | Bluetooth support for PulseAudio.
 | [pulseaudio-jack](https://archlinux.org/packages/extra/x86_64/pulseaudio-jack/) | Jack support for PulseAudio. For example, 3.5 mm jacks.
-| [Pulseaudio-rtp](https://archlinux.org/packages/extra/x86_64/pulseaudio-rtp/) | RTP and RAOP support for PulseAudio.
+| [pulseaudio-rtp](https://archlinux.org/packages/extra/x86_64/pulseaudio-rtp/) | RTP and RAOP support for PulseAudio.
 | [pavucontrol](https://archlinux.org/packages/extra/x86_64/pavucontrol/) | PulseAudio Volume Control.
 | [pulsemixer](https://archlinux.org/packages/community/any/pulsemixer/) | CLI and curses mixer for pulseaudio.
 
@@ -111,7 +111,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | ------- | -----------
 | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Client/server implementation of the [TFTP](tftp) protocol that implements RFCs [1350](https://tools.ietf.org/html/rfc1350), [2090](https://tools.ietf.org/html/rfc2090), [2347](https://tools.ietf.org/html/rfc2347), [2348](https://tools.ietf.org/html/rfc2348), and [2349](https://tools.ietf.org/html/rfc2349).
 | [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | A [DHCP server](dhcpd), client, and relay agent.
-| [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | [mkinitcpio](mkinitcpio) hook to boot from a [Network Block Device (NBD)](nbd).
+| [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | [mkinitcpio](mkinitcpio) hook to boot from a NBD (Network Block Device).
 | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | `ipconfig` and `nfsmount` tools for [NFS](nfs) root support in [mkinitcpio](mkinitcpio). Necessary for [NFS](nfs) client.
 | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Tools for network block devices, allowing you to use remote block devices over `TCP/IP`. Necessary for the server and the client [mkinitcpio hook nbd](mkinitcpio#nbd).
 | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Support programs for [Network File Systems](nfs). Necessary for [NFS](nfs) server and client.
@@ -180,7 +180,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [inetutils](https://www.archlinux.org/packages/core/x86_64/inetutils/) | A collection of common network programs, such as `hostname`.
 | [ldns](https://www.archlinux.org/packages/core/x86_64/ldns/) | Fast [DNS](dns) library supporting recent RFCs.
 | `netcat` | To verify [ports](network#port); GNU ([gnu-netcat](https://www.archlinux.org/packages/extra/x86_64/gnu-netcat/)) or BSD ([openbsd-netcat](https://www.archlinux.org/packages/community/x86_64/openbsd-netcat/)).
-| ~~[netctl](https://www.archlinux.org/packages/core/any/netctl/)~~ | ~~Profile based systemd [network](network) management ([netctl](netctl)).~~ `systemd-networkd` is now preferred because it was easier to configure, especially for a a network with multiple device interfaces.
+| ~~[netctl](https://www.archlinux.org/packages/core/any/netctl/)~~ | ~~Profile based systemd [network](network) management ([netctl](netctl)).~~ `systemd-networkd` is now preferred because it was easier to configure, especially for a network with multiple device interfaces.
 | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | [Netfilter tables](nftables) userspace tools, for example, ip forwarding and firewall.
 | [nmap](https://www.archlinux.org/packages/extra/x86_64/nmap/) | Utility for [network](network) discovery and security auditing.
 | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Free version of the [SSH](ssh) connectivity tools.
@@ -228,12 +228,12 @@ A minimal configuration to expand depending on additional functional requirement
 | `/etc/adjtime` | (base) | Adjust the hardware clock from the system clock with the assumption that the hardware clock is in UTC: `# hwclock --systohc --utc`.
 | `/boot/grub/grub.cfg` | [grub-install](grub#install), generate a grub configuration file with [grub-mkconfig](grub#grub-mkconfig).
 | [/etc/default/grub](../blob/master/fhs/etc/default/grub) | [grub](https://www.archlinux.org/packages/core/x86_64/grub/) | Install [grub](grub), and configure grub.
-| `/etc/fstab` | (base) | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where `-U` to use UUID or `-L` to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab). Ensure that options are provided for basic devices ands paths, especially `/boot`. If using [swap file](swap#file) add its entry to the fstab `/swap none swap defaults 0 0 >> /etc/fstab`.
-| `/etc/hostname` | (base) | Edit file in a text editor; add `<hostname>`. Alternatively, use [systemd](systemd) `# hostnamectl set-hostname <hostname>`.
+| `/etc/fstab` | (base) | Generate [fstab](fstab) `# genfstab -U /mnt >> /mnt/etc/fstab`, where `-U` to use UUID or `-L` to use labels. The order devices or partitions are mounted or activated is the order `genfstab` arranges devices in [fstab](fstab). Ensure that options are provided for basic devices ands paths, especially `/boot`. If using [swap file](storage#swap) add its entry to the fstab `/swap none swap defaults 0 0 >> /etc/fstab`.
+| `/etc/hostname` | (base) | Edit file in a text editor; add `<hostname>`. Alternatively, use [SystemD](systemd) `# hostnamectl set-hostname <hostname>`.
 | `/etc/hosts` | (base) | Edit file in a text editor: `127.0.0.1 <hostname>.localdomain <hostname>`.
 | `/etc/localtime` | (base) | A syslink from the [Time Zone Database](https://www.iana.org/time-zones) database to localtime: `$ ln -sf /usr/share/zoneinfo/<region>/<city> /etc/localtime`.
 | `/etc/locale.conf` | (base) | Add locale, for example, `LANG=en_US.UTF-8`.
-| `/etc/locale.gen` | (base) | Uncomment [locale](locale) in `locale.gen` and generate [locale.conf](../blob/master/fhs/etc/locale.conf) and resources in `/usr/lib/locale` with `locale-gen`. Remember, any additional language later assigned requires to be uncomment in the `locale.gen` and `locale-gen` re-generated.
+| `/etc/locale.gen` | (base) | Uncomment locale in `locale.gen` and generate [locale.conf](../blob/master/fhs/etc/locale.conf) and resources in `/usr/lib/locale` with `locale-gen`. Remember, any additional language later assigned requires to be uncomment in the `locale.gen` and `locale-gen` re-generated.
 | `/etc/mkinitcpio.conf` | (base) | For example, [/etc/mkinitcpio.portable.conf](../blob/master/fhs/etc/mkinitcpio.portable.conf), [/etc/mkinitcpio.netboot.nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf).
 | [/etc/vconsole.conf](../blob/master/fhs/etc/vconsole.conf) | (base) | Add keyboard [loadkeys keymap](keyboard#loadkeys) as `KEYMAP`.
 
@@ -248,7 +248,7 @@ Expanded from the [basic configuration](#basic), [xorg](#xorg).
 
 | file | package | configure
 | ---- | ------- | ---------
-| `/etc/bumblebee/xorg.conf.nvidia` | [bumblebee](https://www.archlinux.org/packages/community/x86_64/bumblebee/) | Configure [bumblebee](bumblebee#troubleshooting) if necessary.
+| `/etc/bumblebee/xorg.conf.nvidia` | [bumblebee](https://www.archlinux.org/packages/community/x86_64/bumblebee/) | Configure [bumblebee](bumblebee#error-problem-troubleshooting) if necessary.
 
 ## [Diskless node, workstation](https://en.wikipedia.org/wiki/Diskless_node), [system](https://wiki.archlinux.org/index.php/Diskless_system)
 Expanded from the [basic configuration](#basic). The diskless node, workstation, system is a minimal configuration that enables a [client](#client) to boot over the network to a [server](#server) using a `PXE`. The Linux OS root is mounted on the client over the network using `NFS` or `NBD`. Although the OS and all data are stored on the [server](#server), the OS and subsequent programs are executed on the client hardware.
@@ -278,7 +278,7 @@ Assuming network configuration:
    * `wireshark-cli` to debug network traffic.
 2. Configure network for 2 or more static interfaces:
    1. Configure [systemd-networkd](systemd#networkd).
-   2. ping the IP addresses.
+   2. Ping the IP addresses.
 3. Configure the DNS [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf).
 4. Configure [/etc/conf.d/atftpd](../blob/master/fhs/etc/conf.d/atftpd):
    1. Enable logging to file. Recommended to disable when the ATFTP server has been proparly configured.
@@ -297,7 +297,7 @@ Assuming network configuration:
    2. Enable `systemctl enable dhcpd4` (`IPv4`).
    3. Test:
       * Verify that the DHCP server is listening on port `67`, e.g. `ss -aln | grep -w 67`.
-6. Configure [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf):
+6. Configure [/etc/nftables/router.conf](../blob/master/fhs/etc/nftables/router.conf):
    1. Enable IP forwarding `/etc/sysctl.d/30-ipforward.conf`.
    2. Ensure port (`2049`) is open for NFS server.
    3. Enable `systemctl enable nftables` (`IPv4`).
@@ -348,10 +348,10 @@ Assuming network configuration:
 | [/etc/mkinitcpio.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf) | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | If `root` is served over [NFS](nfs), setup [mkinitcpio nfs](mkinitcpio#nfs).
 | [/etc/modprobe.d/nfs.conf](../blob/master/fhs/etc/modprobe.d/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
 | [/etc/modprobe.d/nfsd.conf](../blob/master/fhs/etc/modprobe.d/nfsd.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | If [enabling or disabling idmapping for NFS](nfs#enable-or-disable) using `modprobe.d`.
-| [/usr/lib/systemd/network/10-interface-dynamic.network](../blob/master/fhs/usr/lib/systemd/network/10-interface-dynamic.network) | (base) | Example of a [systemd#networkd](systemd-networkd) DHCP connection.
-| [/usr/lib/systemd/network/20-interface-static.network](../blob/master/fhs/usr/lib/systemd/network/20-interface-static.network) | (base) | Example of a [systemd#networkd](systemd-networkd) static connection.
+| [/etc/systemd/network/10-interface-dynamic.network](../blob/master/fhs/etc/systemd/network/10-interface-dynamic.network) | (base) | Example of a [SystemD NetworkD](systemd#networkd) DHCP connection.
+| [/etc/systemd/network/20-interface-static.network](../blob/master/fhs/etc/systemd/network/20-interface-static.network) | (base) | Example of a [SystemD NetworkD](systemd#networkd) static connection.
 | `/etc/nbd-server/config` | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Not tested. Enable and start `systemctl enable nbd` and `systemctl start nbd`.
-| [/etc/nftables.conf](../blob/master/fhs/etc/nftables.conf) | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | In [nftables](nftables), allow [TFTP](tftp), [NFS](nfs), [SSH](ssh), packages from/to `WAN`/`LAN`, and `masquerade` `WAN`.
+| [/etc/nftables.conf](../blob/master/fhs/etc/nftables/default.conf) | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | In [nftables](nftables), allow [TFTP](tftp), [NFS](nfs), [SSH](ssh), packages from/to `WAN`/`LAN`, and `masquerade` `WAN`.
 | [/etc/nfs.conf](../blob/master/fhs/etc/nfs.conf) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | All settings commented out for [nfs.conf](nfs#nfsconf).
 | [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf) | (base) | Assign the local [network](network) DNS.
 | [/etc/nsswitch](../blob/master/fhs/etc/nsswitch.conf) | (base?) | Should not be necessary to configure.
@@ -428,7 +428,7 @@ A SYN scan that results in "filtered", which can be because of a firewall.
 
 ## Xorg
 Expanded from the [basic configuration](#basic).
-https://tracking.postnord.com/se/?id=00373501093073262856
+
 | file | package | configure
 | ---- | ------- | ---------
 | [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/fhs/etc/x11/xorg.conf.d/00-keyboard.conf) | (xorg) | Configure input devices: [keyboard](keyboard#xorg).
