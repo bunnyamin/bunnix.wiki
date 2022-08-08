@@ -180,11 +180,11 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [inetutils](https://www.archlinux.org/packages/core/x86_64/inetutils/) | A collection of common network programs, such as `hostname`.
 | [ldns](https://www.archlinux.org/packages/core/x86_64/ldns/) | Fast [DNS](dns) library supporting recent RFCs.
 | `netcat` | To verify [ports](network#port); GNU ([gnu-netcat](https://www.archlinux.org/packages/extra/x86_64/gnu-netcat/)) or BSD ([openbsd-netcat](https://www.archlinux.org/packages/community/x86_64/openbsd-netcat/)).
-| ~~[netctl](https://www.archlinux.org/packages/core/any/netctl/) | Profile based systemd [network](network) management ([netctl](netctl)).~~ `systemd-networkd` is now preferred because it was easier to configure, especially for a a network with multiple device interfaces.
+| ~~[netctl](https://www.archlinux.org/packages/core/any/netctl/)~~ | ~~Profile based systemd [network](network) management ([netctl](netctl)).~~ `systemd-networkd` is now preferred because it was easier to configure, especially for a a network with multiple device interfaces.
 | [nftables](https://www.archlinux.org/packages/extra/x86_64/nftables/) | [Netfilter tables](nftables) userspace tools, for example, ip forwarding and firewall.
 | [nmap](https://www.archlinux.org/packages/extra/x86_64/nmap/) | Utility for [network](network) discovery and security auditing.
 | [openssh](https://www.archlinux.org/packages/core/x86_64/openssh/) | Free version of the [SSH](ssh) connectivity tools.
-| ~~[openresolv](https://www.archlinux.org/packages/core/any/openresolv/) | resolv.conf management framework (resolvconf).~~ `systemd-resolvectl` is now preferred because it was easier to configure together with `systemd-networkd`.
+| ~~[openresolv](https://www.archlinux.org/packages/core/any/openresolv/)~~ | ~~resolv.conf management framework (resolvconf).~~ `systemd-resolvectl` is now preferred because it was easier to configure together with `systemd-networkd`.
 | [tcpdump](https://www.archlinux.org/packages/extra/x86_64/tcpdump/) | Powerful command-line packet analyzer.
 | [wireguard-tools](https://archlinux.org/packages/extra/x86_64/wireguard-tools/) | Next generation secure network tunnel - tools for configuration.
 | [wireshark-cli](https://www.archlinux.org/packages/community/x86_64/wireshark-cli/) | Network traffic and protocol analyzer/sniffer - CLI tools and data files.

@@ -53,7 +53,7 @@ The `default` is an alias for `0.0.0.0/0`.
 | ------- | -------
 | List all routing tables | `$ ip route show table all`
 | List all routing tables in a table layout | `$ routel`
-| List all routing tables (`r`) in a table layout with unresolved addresses (`n`) | `$ netstat -rn`
+| List all routing tables (`-r`) in a table layout with unresolved addresses (`-n`) | `$ netstat -rn`
 | List assigned routes | `$ ip route show`
 | Remove route | `# ip route del <IP>/<CIDR>`
 
