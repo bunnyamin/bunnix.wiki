@@ -459,10 +459,12 @@ Observed from `4.14.15-1-ARCH` upgrade `4.15.9-1-ARCH` to `4.17.2-1-ARCH`. The `
                      RTC in local TZ: no
 [Re-adjust the system clock](systemd#timedatectl) `# timedatectl set-ntp true`.
 
-# Error, problem, troubleshoot
+# Debug
 If problems occur at the boot up stage then add the arguments `debug` amd `ignore_loglevel` to the linux parameter in `grub.cfg`.
 
-| event | error | cause | consequence | remedy
+# Error, problem, troubleshoot
+
+| Event | Error | Cause | Consequence | Remedy
 | ----- | ----- | ----- | ----------- | ------
 | `pacman -S <package>` | `[package]: signature from "[developer] <developer>" is unknown trust` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
 | `pacman -S <package>` | `error: lib__: signature from "Author <author@arhclinux.org>" is unknown truest`<br/>`FIile /var/cache/pacman/pkg/lib__.pkg.tar.xz is corrupted (invalid or corrupted package (PGP signature))` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.

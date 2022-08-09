@@ -82,7 +82,7 @@ card 0: PCH [HDA Intel PCH], device 9: HDMI 3 [HDMI 3]
 
 # Pulseaudio
 
-* [The Perfect Setup](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PerfectSetup/)
+* freedesktop.org [www/ Software/ PulseAudio/ Documentation/ User/ The Perfect Setup](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PerfectSetup/)
 
 ## Configuration
 * `~/.config/pulse/`
@@ -96,7 +96,7 @@ card 0: PCH [HDA Intel PCH], device 9: HDMI 3 [HDMI 3]
   * Use `auth-anonymous=true` to allow access from everywhere.
   * If neither authorization method is assigned then pulseaudio defaults to the use of `~/.config/pulse/cookie`, which must be the same on clients and server.
   * Pulseaudio is automatically started through the `pulseaudio.socket`, control using `systemctl --user status pulseaudio`.
-  * Verify that Pulseaudio is listining `ss -ltupn`.
+  * Verify that Pulseaudio is [listining to port](network#port).
   * If server inside qemu: forward port `<HOST PORT>` to `<VM PORT>`
   * If behind a firewall, open `<HOST PORT>`.
 * On client, copy `/etc/pulse/client.conf` to `~/.config/pulse/` from where to connect to server.
