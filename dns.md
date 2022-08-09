@@ -10,7 +10,7 @@ could retrieve more information than `dig`.
 The GlibC resolver does not cache results. That is, changes to
 `/etc/resolv.conf` should take effect immediately.
 
-# `[host.conf](../blob/master/fhs/etc/host.conf)`
+# [host.conf](../blob/master/fhs/etc/host.conf)
 The configuration file for the previous Linux standard library resolver.
 
 # NSS (Name Service Switch)
