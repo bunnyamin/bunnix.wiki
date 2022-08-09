@@ -19,7 +19,7 @@ as described in [PKGBUUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD
 1.  Download the latest [debian package](https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/).
 2.  [Unpack the debian package](dpkg).
 3.  Control the data integrity of the package.
-    * The public key from [NordVPN public key](https://downloads.nordvpn.com/keys/pgp.pub)
+    * The public key from NordVPN public key (link no longer valid)
       belongs to `support@nordvpn.com`. Importing the key to [GPG](gpg) and then
       veryfing the `_gpgbuilder` (signed message) results in
       `Can't check signature: No public key`.
@@ -117,9 +117,8 @@ are `103.86.96.100`, `103.86.99.100`.
 
 The DNS could be configured with:
 * The NordVPN program DNS setting
-* [Glibc resolver](dns#glibc)
-* [SystemD Resolved Service](dns#systemd-resolved-service)
-* [SystemD NetworkD](systemd#networkd)
+* [Glibc resolver](dns#glibc-gnu-c-library) [Openresolv](dns#openresolv)
+* [SystemD Resolved Service](dns#systemd-resolved)
 * Routers connected to computer
 
 ### Test
@@ -141,7 +140,7 @@ The DNS could be configured with:
 * The web-based DNS leak tests indicated that the DNS provider was cloudflare.
   NordVPN support (email 2021-12-12) confirmed that they use neither Cloudflare
   nor any other third party DNS servers. That is, there was a DNS leak. Compare
-  answer by [Cat](https://security.stackexchange.com/a/244764/247436) (2021-02-
+  [answer by Cat](https://security.stackexchange.com/a/244764/247436) (2021-02-
   13) to question [Does it make sense to use CloudFlare's DNS in addition to NordVPN?](https://security.stackexchange.com/questions/234565/does-it-make-sense-to-use-cloudflares-dns-in-addition-to-nordvpn)
   on Stackexhange Information Security.
   * The source of the problem was that "Enable DNS over HTTPS" was enabled in

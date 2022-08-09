@@ -10,6 +10,14 @@ could retrieve more information than `dig`.
 The GlibC resolver does not cache results. That is, changes to
 `/etc/resolv.conf` should take effect immediately.
 
+## Openresolv
+Openresolv is a program to manage `/etc/resolv.conf`. In particular, it enables
+multiple processes to write to `/etc/resolv.conf`.
+* The command `resolvconf -u` creates and overwrites `/etc/resolv.conf` from the
+configuration in [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf).
+* The command `resolvconf -l` lists the interface devices that are the sources
+of DNS.
+
 # [host.conf](../blob/master/fhs/etc/host.conf)
 The configuration file for the previous Linux standard library resolver.
 
@@ -78,14 +86,6 @@ example, "passwd group hosts services netgroup".
 
 * Shutdown the server `nscd -K`.
 * Start the server `nscd`.
-
-# Openresolv
-Openresolv is a program to manage `/etc/resolv.conf`. In particular, it enables
-multiple processes to write to `/etc/resolv.conf`.
-* The command `resolvconf -u` creates and overwrites `/etc/resolv.conf` from the
-configuration in [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf).
-* The command `resolvconf -l` lists the interface devices that are the sources
-of DNS.
 
 ## Prevent openresolv to overwrite `resolv.conf`
 There are different methods for preventing openresolv to overwrite the
