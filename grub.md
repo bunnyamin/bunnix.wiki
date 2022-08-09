@@ -61,7 +61,8 @@ If using an Intel CPU and patching it with `intel-ucode.img`, ensure that it is 
 If the root filesystem is on a LV, ensure the kernel parameter `root` points to the mapped LV name: `root = /dev/mapper/<lvg-lv-name>`. This should be handled by GRUB automatically, however, there seems to be a bug; GRUB refuses to use the UUID and instead uses the `/dev/mapper` path even if `GRUB_DISABLE_LINUX_UUID=false` or commented out.
 
 ## `/etc/grub.d/40_custom`
-## `[/etc/default/grub](../blob/master/grub/default)`
+
+## [/etc/default/grub](../blob/master/grub/default)
 Available modules are found in the GRUB [installed](#install) subfolder `i386-pc` and `x86_64-efi`.
 
 * If enabling BIOS and UEFI boot mode, ensure `GRUB_PRELOAD_MODULES="part_gpt part_msdos"`.

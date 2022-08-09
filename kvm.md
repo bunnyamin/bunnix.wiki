@@ -38,7 +38,7 @@ Verify that the kernel loads modules automatically:
 
 ## Nested virtualization
 
-* [Running nested guests with KVM < KVM < Linux Virtualization Support < Docs < Linux kernel](https://www.kernel.org/doc/html/latest/virt/kvm/running-nested-guests.html)
+* [Running nested guests with KVM < KVM < Linux Virtualization Support < Docs < Linux kernel](https://www.kernel.org/doc/html/latest/virt/kvm/x86/running-nested-guests.html)
 
 Nested virtualization allows you to run a guest VM inside another guest VM, which becomes a "secondary host", while still using hardware acceleration from the primary host.
 
