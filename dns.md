@@ -125,18 +125,20 @@ Flush DNS cache
 Lookup name
 * `resolvectl query archlinux.org`
 
+## Debug
+* [SystemD debug](systemd#debug)
+
+## Errors, problems, troubleshooting
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
 | `resolvectl query name.domain` | `resolve call failed: Configured DNS server loops back to us` | Unknown |
 | Log | `Using degraded feature set UDP instead of TCP for DNS server ...` | Unknown |
 | Log | `Using degraded feature set TCP instead of UDP for DNS server ...` | Unknown |
 | Log | `sing degraded feature set UDP instead of UDP+EDNS0 for DNS server ...` | DNS server does not support features. | Change DNS server.
+| Log | `Failed to get global data: Unit dbus-org.freedesktop.resolve1.service not found.` | `systemd-resolved.service` has not started. |
 | Log | `Failed to send hostname reply: Transport endpoint is not connected` | Unknown |
 | Log | `Failed to move new /run/systemd/resolve/resolv.conf into place: Device or resource busy` | Unknown |
 
-
-## Debug
-* [SystemD debug](systemd#debug)
 
 # Errors, problems, troubleshooting
 
@@ -144,7 +146,6 @@ Lookup name
 | ----- | ----- | ------
 | `Could not resolve host` | | Analyze the `resolv.conf` and `resolvconf.conf` files.
 | `<DOMAIN NAME>: resolve call failed: All attempts to contact name servers or networks failed` | Unknown |
-| `Failed to get global data: Unit dbus-org.freedesktop.resolve1.service not found.` | `systemd-resolved.service` has not started. |
 | `Name or service not known` | Unknown |
 | `Temporarily failure in name resolution` | The DNS configuration is "sane" but names cannot be resolved for an unknown reason. [Answer](https://superuser.com/a/1623656) by Ljm Dullaart to question [What does "Temporary failure in name resolution" acctually mean?](https://superuser.com/questions/1623633/what-does-temporary-failure-in-name-resolution-acctually-mean).
 
