@@ -1,5 +1,5 @@
 # CUPS (Common Unix Printing System)
-| Distribution | Åackage
+| Distribution | Package
 | ------------ | -------
 | Arch Linux | [cups](https://www.archlinux.org/packages/extra/x86_64/cups/)
 
