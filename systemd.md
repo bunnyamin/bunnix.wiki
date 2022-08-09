@@ -41,7 +41,7 @@ Example, match virtual devices.
 * The `#PermanentMACAddress` matches the physical device, and from it all derived virtual interfaces.
 
 ## Virtual Network Device
-* [Wireless example](../blob/master/fhs/etc/systemd/network/03-wlv0.link)
+* [Wireless example](../blob/master/fhs/etc/systemd/network/03-wlv0.netdev)
 
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
@@ -81,12 +81,12 @@ Force NTP synchronization.
 * `/etc/system/system/<unit>`
 
 ## Auto-mount
-### `[fstab](../blob/master/fhs/etc/fstab)`
+### [fstab](../blob/master/fhs/etc/fstab)
 When inserting the device, auto-mount it. When removing the device, auto-unmount it.
 
 The distinct behaviour from [unit.mount, unit.automount](#unitmount-unitautomount) is important. If attempting to access the mount point when the device is not mounted, the program accessing the mount point as is, for example, an empty directory.
 
-### `[unit.mount](../blob/master/fhs/etc/systemd/system/mnt-storage.mount)`, `[unit.automount](../blob/master/fhs/etc/systemd/system/mnt-storage.automount)`
+### [unit.mount](../blob/master/fhs/etc/systemd/system/mnt-storage.mount), [unit.automount](../blob/master/fhs/etc/systemd/system/mnt-storage.automount)
 Whether the device is inserted or not, when accessing the device, attempt to mount it. If the device is not inserted then the program attempting to access the device may return with error.
 
 The distinct behaviour from [Fstab](#fstab) is important. If attempting to access the mount point when the device is not mounted, the program accessing the mount point will not find any valid storage, that is, not even an empty mount point.

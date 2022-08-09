@@ -30,7 +30,7 @@
         --exclude=''         Exactly one path.
         --exclude={'', ...}  Two or more paths.
 
-Note: the --exclude "path" is relative to the source, for example, `"--exclude 'tmp/swap' /obj/ /mnt/bkup/obj", refers to "/obj/tmp/swap"`.
+Note: the `--exclude` "path" is relative to the source, for example, `"--exclude 'tmp/swap' /obj/ /mnt/bkup/obj", refers to "/obj/tmp/swap"`.
 
 ## Output
 

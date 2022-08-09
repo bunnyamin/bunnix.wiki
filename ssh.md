@@ -23,7 +23,7 @@ Keep connection alive; prevent freezing.
 
 The`systemctl enable sshd.socket` only invokes [SSH](ssh) when a connection is
 attempted to be established. As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management)
-> OpenSSH 8.0p1-3 has removed support for the [/systemd/system/sshd.socket](../blob/master/fhs/etc/systemd/system/sshd.socket) due to it being susceptible to denial of service.
+> OpenSSH 8.0p1-3 has removed support for the `/systemd/system/sshd.socket` due to it being susceptible to denial of service.
 
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
