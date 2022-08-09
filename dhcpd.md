@@ -10,7 +10,7 @@
 | `DHCPDISCOVER from <MAC> via <INTERFACE>: network <IP> no free leases` | | Add entry "host" for the device with at least `hardware ethernet <MAC>; fixed-address <IP>; option host-name "<NAME>";`
 | `<INTERFACE> missing an interface address` | Unknown |
 
-## [/etc/dhcpd.conf](../blob/master/dhcpd.conf)
+## [/etc/dhcpd.conf](../blob/master/fhs/etc/dhcpd.conf)
 | Parameter | Example | Comment
 | --------- | ------- | -------
 | `filename` | `filename "/netboot/grub/x86_64-efi/bootx64.efi";` | The path is appended to the directory provided for the [TFTP directory](tftp#directory). For example, if the [TFTP directory](tftp#directory) is `/srv/tftp/` then the the full path would be `/srv/tftp/netboot/grub/x86_64-efi/bootx64.efi`.

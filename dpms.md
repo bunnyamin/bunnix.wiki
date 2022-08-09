@@ -1,4 +1,4 @@
-DPMS (Display Power Management Signaling)
+# DPMS (Display Power Management Signaling)
 
 | Command | Example
 | ------- | -------

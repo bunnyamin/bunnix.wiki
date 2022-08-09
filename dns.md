@@ -10,7 +10,7 @@ could retrieve more information than `dig`.
 The GlibC resolver does not cache results. That is, changes to
 `/etc/resolv.conf` should take effect immediately.
 
-# `host.conf`
+# `[host.conf](../blob/master/fhs/etc/host.conf)`
 The configuration file for the previous Linux standard library resolver.
 
 # NSS (Name Service Switch)
@@ -47,13 +47,17 @@ Linux Network Administrators Guide Chapter 6. Name Service and Resolver Configur
 hosts: files mymachines resolve [!UNAVAIL=return] dns myhostname
 ```
 Attempt to resolve domain names in the following order:
-1. `files` Search a local file for the host or network name and its corresponding address. This option uses the traditional files `/etc/hosts` and `/etc/network`.
-2. `mymachines` - Activate the SystemD module `nss-machines`
-3. `resolve [!UNAVAIL=return]` Resolve hostnames via the `systemd-resolved` local network name resolution service.
-If the return status is anything other than unavailable, the resolver returns whatever it has found.
-If, and only if, the systemd-resolved.service is not available the resolver falls back to fall back to the next entry.
+1. `files` Search a local file for the host or network name and its
+    corresponding address. This option uses the traditional files `/etc/hosts`
+    and `/etc/network`.
+2. `mymachines` Activate the SystemD module `nss-machines`
+3. `resolve [!UNAVAIL=return]` Activate `nss-resolve` and resolve hostnames via
+    the `systemd-resolved` local network name resolution service. If the return
+    status is anything other than unavailable, the resolver returns whatever it
+    has found. If, and only if, the systemd-resolved.service is not available
+    the resolver falls back to fall back to the next entry.
 4. `dns` Use the DNS service to resolve the address.
-4. `myhostname` The local hostname.
+4. `myhostname` Activate `nss-myhostname`and resolve the local hostname.
 
 ## NSCD (Name Service Cache Daemon)
 
@@ -93,7 +97,7 @@ were `resolv.conf` is a symbolic link.
   written to `etc/resolv.conf.openresolv`.
 
 | Event | Error | Cause | Remedy
-| ----- | ----- | ------
+| ----- | ----- | ----- | ------
 | `chattr +i /etc/resolv.conf` | `chattr: Operation not supported while reading flags on /etc/resolv.conf` | The `resolv.conf` is a symbolic link. | None
 
 # SystemD Resolved
@@ -122,7 +126,7 @@ Lookup name
 * `resolvectl query archlinux.org`
 
 | Event | Error | Cause | Remedy
-| ----- | ----- | ------
+| ----- | ----- | ----- | ------
 | `resolvectl query name.domain` | `resolve call failed: Configured DNS server loops back to us` | Unknown |
 | Log | `Using degraded feature set UDP instead of TCP for DNS server ...` | Unknown |
 | Log | `Using degraded feature set TCP instead of UDP for DNS server ...` | Unknown |
@@ -132,10 +136,7 @@ Lookup name
 
 
 ## Debug
-* See [SystemD debug](systemd#debug)
-
-* `journalctl -u systemd-resolved -b0`
-* `journalctl -u systemd-resolved -f`
+* [SystemD debug](systemd#debug)
 
 # Errors, problems, troubleshooting
 

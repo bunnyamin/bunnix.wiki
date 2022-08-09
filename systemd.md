@@ -3,7 +3,12 @@
 
 Applicable to all services.
 
-* `journalctl -b0 -u <SERVICE>`
+* `journalctl -u <SERVICE>`
+
+Helpful options:
+* `-b0` log from last boot.
+* `-e`  show logs from the last entry.
+* `-f`  show the most recent entries and monitor output for new ones.
 
 ## Enable debugging log level for a servie
 * `systemctl edit <SERVICE>`
