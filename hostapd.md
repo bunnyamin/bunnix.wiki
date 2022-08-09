@@ -68,8 +68,9 @@ subnet 192.168.99.0 netmask 255.255.255.0 {
 3. Ensure that the `/usr/lib/systemd/system/hostapd.service ` starts after `network-online.target`.
 * `systemctl enable --now hostapd`
 
+# Debug
 
-# Debug, errors, problems, troubleshooting
+# Error, problem, troubleshooting
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
 | `hostapd_cli` | `Could not connect to hostapd - re-trying` | Cannot find the Unix domain socket to connect to HostapD. | Define the variable `ctrl_interface=/var/run/hostapd` in `hostapd.conf`.

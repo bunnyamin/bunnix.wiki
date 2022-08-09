@@ -128,7 +128,7 @@ Lookup name
 ## Debug
 * [SystemD debug](systemd#debug)
 
-## Errors, problems, troubleshooting
+## Error, problem, troubleshooting
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
 | `resolvectl query name.domain` | `resolve call failed: Configured DNS server loops back to us` | Unknown |
@@ -140,11 +140,11 @@ Lookup name
 | Log | `Failed to move new /run/systemd/resolve/resolv.conf into place: Device or resource busy` | Unknown |
 
 
-# Errors, problems, troubleshooting
+# Error, problem, troubleshooting
 
 | Error | Cause | Remedy
 | ----- | ----- | ------
-| `Could not resolve host` | | Analyze the `resolv.conf` and `resolvconf.conf` files.
+| `Could not resolve host` | Unknown | Analyze the `resolv.conf` and `resolvconf.conf` files.
 | `<DOMAIN NAME>: resolve call failed: All attempts to contact name servers or networks failed` | Unknown |
 | `Name or service not known` | Unknown |
 | `Temporarily failure in name resolution` | The DNS configuration is "sane" but names cannot be resolved for an unknown reason. [Answer](https://superuser.com/a/1623656) by Ljm Dullaart to question [What does "Temporary failure in name resolution" acctually mean?](https://superuser.com/questions/1623633/what-does-temporary-failure-in-name-resolution-acctually-mean).

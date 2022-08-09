@@ -32,5 +32,5 @@
 
 | Event | Error | Cause | Consequence | Remedy
 | ----- | ----- | ----- | ----------- | ------
-| `ffmpeg -ss ... -to ... -i ... -c copy ...` | [mp3 @ 0x5591eee4f140] Audio packet of size 557 (starting with 49443304...) is invalid, writing it anyway. | Unknown | Unknown | Unknown
+| `ffmpeg -ss ... -to ... -i ... -c copy ...` | [mp3 @ 0x5591eee4f140] Audio packet of size 557 (starting with 49443304...) is invalid, writing it anyway. | Unknown | Unknown |
 

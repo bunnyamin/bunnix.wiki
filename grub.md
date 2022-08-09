@@ -53,7 +53,7 @@ On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi
     Netboot directory for x86_64-efi created. Configure your DHCP server to point to /srv/tftp/netboot/grub/x86_64-efi/core.efi
 
 # Configuration file (BIOS, UEFI and Netboot)
-## `[/boot/grub/grub.cfg](../blob/master/grub/output.cfg)`
+## [/boot/grub/grub.cfg](../blob/master/grub/output.cfg)
 ### Intel Ucode
 If using an Intel CPU and patching it with `intel-ucode.img`, ensure that it is the first parameter in `initrd`: `initrd /boot/intel-ucode.img`.
 

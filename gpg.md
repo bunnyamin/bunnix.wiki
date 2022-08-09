@@ -1,4 +1,4 @@
-GPG (GNU Privacy Guard)
+# GPG (GNU Privacy Guard)
 
 # Delete key from keyring
 List all keys `gpg --list-keys`, output example:
