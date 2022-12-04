@@ -31,7 +31,7 @@ Set up a VNC server that can only be connected to locally. Remote connection onl
 * Connect to remote desktop `$ vncviewer -SecurityTypes None -AcceptClipboard -SetPrimary -SendClipboard -SendPrimary -FullColor -PreferredEncoding Tight -QualityLevel 9 -CompressLevel 9 -DotWhenNoCursor localhost::<PORT>5901`.
 
 #### SHH
-* Connect to the server `ssh <SERVER IP>user@192.168.1.102 -L <SSH PORT>:localhost:<VNC PORT>`.
+* Connect to the server `ssh <SERVER IP>user@192.168.1.102 -L <SSH PORT 1>:localhost:<VNC PORT 1> -L <SSH PORT 2>:localhost:<VNC PORT 2>`.
 
 ## Debug
 | Event | Error | Cause | Consequence | Remedy

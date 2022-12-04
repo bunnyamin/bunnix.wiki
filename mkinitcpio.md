@@ -15,26 +15,48 @@ Default configuration `/etc/mkinitcpio.conf`.
 
 | Directory | Description
 | --------- | -----------
-| `/usr/lib/initcpio/install` | The directory `install` contains `bash scripts` that are to be built.
-| `/usr/lib/initcpio/hooks`   | The directory `hooks` contains runtime `bash scripts` that must have a corresponding build script.
+| `/etc/initcpio/install` | The directory `install` contains user `bash scripts` that are to be built.
+| `/etc/initcpio/hooks`   | The directory `hooks` contains user runtime `bash scripts` that must have a corresponding build script.
+
+# Debug
+| Examine | Example
+| ------- | -------
+| What is the content of `initramfs-linux.img`? | analyze `$ lsinitcpio -a /boot/initramfs-linux.img`
+| What is the content of `initramfs-linux.img`? | extract `$ lsinitcpio -x /boot/initramfs-linux.img`
 
 ## [NBD](nbd)
 
 ## [NFS](nfs)
-The resulting `initramfs` should be small, around 50MiB and below. A larger file could result in `error: timeout reading netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump).
+The resulting `initramfs` should be
+* small, around 50MiB and below, because a larger file could result in `error: timeout reading netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump), and
+* readable otherwise `ATFTP` returns error `File netboot/initramfs-linux.nfs.img not found`.
 
-1. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/install/{net,net_nfs4}`.
-2. Edit `/usr/lib/initcpio/install/net_nfs4`
+1. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/install/net /etc/initcpio/install/net_nfs4`.
+2. Edit `/etc/initcpio/install/net_nfs4`
    1. -`add_module nfsv3?`
    2. +`add_module nfsv4?`
    3. -`add_binary "/usr/lib/initcpio/nfsmount" "/bin/nfsmount"`
    4. +`add_binary "/usr/lib/initcpio/nfsmount" "/bin/mount.nfs4"`
-4. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/hooks/{net,net_nfs4}`.
-5. Edit `/usr/lib/initcpio/hooks/net_nfs4`
+4. Copy the `net` `bash script` as `net_nfs4` `cp /usr/lib/initcpio/hooks/net /etc/initcpio/hooks/net_nfs4`.
+5. Edit `/etc/initcpio/hooks/net_nfs4`
    1. -`nfsmount ${nfs_option:+-o ${nfs_option}} "${nfs_server}:${nfs_path}" "$1"`
-   2. +`mount.nfs "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}`
-6. Copy `mount.nfs4` to `/usr/lib/initcpio`.
-   * `cp /bin/mount.nfs4 /usr/lib/initcpio/mount.nfs4`
+   2. +`mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}`
+6. Configure the [mkinitcpio.netboot.nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf)
+   1. `MODULES=(nfsv4)`
+   2. `BINARIES=(/usr/bin/mount.nfs4 )`
+   3. `FILES=()`
+   4. `HOOKS="base udev net_nfs4 ..."`
+   6. `COMPRESSION="xz"`
+   7. `COMPRESSION_OPTIONS="-9e"`
+7. Build the new image: `mkinitcpio -c <file> -g /netboot/initramfs-linux.nfs.img`
+8. Ensure that the binaries are embedded in the `initamfs`:
+   1. `$ lsinitcpio -a /boot/initramfs-linux.img`
+
+The name of the hook must be "net_nfs4". For exemple, the name "net_nfs" causes
+the `mkinitcpio` to report:
+```
+==> WARNING: Hook 'net_nfs' is deprecated. Replace it with 'net_nfs4' in your config
+```
 
 For debugging purposes, in `/usr/lib/initcpio/hooks/net_nfs4` add the following
 
@@ -54,8 +76,11 @@ For debugging purposes, in `/usr/lib/initcpio/hooks/net_nfs4` add the following
 
 > [archlinux efi netboot kernel “ip” does not work?; systemd “Failed to start Switch Root.” -- asked Dec 3 at 2:26 -- user212827](https://unix.stackexchange.com/questions/408477/archlinux-efi-netboot-kernel-ip-does-not-work-systemd-failed-to-start-switc)
 
-# Debug
-| Examine | Example
-| ------- | -------
-| What is the content of `initramfs-linux.img`? | analyze `$ lsinitcpio -a /boot/initramfs-linux.img`
-| What is the content of `initramfs-linux.img`? | extract `$ lsinitcpio -x /boot/initramfs-linux.img`
+### Error, problem, troubleshooting
+
+| Error | Event | Consequence | Cause | Remedy
+| ----- | ----- | ----------- | ----- | ------
+| `:: mounting '/dev/nfs' on real root`<br/>`mount.nfs: remote share not in 'host:dir' format` | `:: Triggering uevents...` | Drops to emergency shell. | Unknown; the `net_nfs4` hook is never executed? | Unknown
+| `:: mounting '/dev/nfs' on real root`<br/>`mount: /new_root: bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount.<type> helper program`<br/>`       dmesg(1) may have more information after failed mount system call.` | `:: Triggering uevents...` | Drops to emergency shell. | Unknown; the `net_nfs4` hook is never executed? | Unknown
+
+

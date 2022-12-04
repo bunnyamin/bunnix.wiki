@@ -83,12 +83,15 @@ card 0: PCH [HDA Intel PCH], device 9: HDMI 3 [HDMI 3]
 # Pulseaudio
 
 * freedesktop.org [www/ Software/ PulseAudio/ Documentation/ User/ The Perfect Setup](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PerfectSetup/)
+* [Network](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/Network/)
 
 ## Configuration
 * `~/.config/pulse/`
 * `/etc/pulse/`
 
 ## Remote
+
+https://archlinux.org/packages/extra/x86_64/socat/
 
 * Ensure that the RTP module is installed for Pulseaudio on server and client.
 * On server, copy `/etc/pulse/default.pa` to `~/.config/pulse/` from where to stream audio.

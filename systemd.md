@@ -4,6 +4,7 @@
 Applicable to all services.
 
 * `journalctl -u <SERVICE>`
+* `systemd-analyze verify <FILE>` ensure that the service file is valid.
 
 Helpful options:
 * `-b0` log from last boot.

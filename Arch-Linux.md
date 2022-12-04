@@ -105,6 +105,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | ------- | -----------
 | [bluez](https://archlinux.org/packages/extra/x86_64/bluez/) | Daemons for the bluetooth protocol stack.
 | [bluez-utils](https://archlinux.org/packages/extra/x86_64/bluez-utils/) | Development and debugging utilities for the bluetooth protocol stack. Contains the program `bluetoothctl`.
+| [usbutils](https://archlinux.org/packages/core/x86_64/usbutils/) | A collection of USB tools to query connected USB devices
 
 ### Diskless
 | package | description
@@ -305,7 +306,9 @@ Assuming network configuration:
    1. [basic configuration](#basic)
    2. Create a [mkinitcpio for NFS](mkinitcpio#nfs), e.g. [mkinitcpio.netboot.nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf).
       * Build the new image `mkinitcpio -c /etc/mkinitcpio.netboot.nfs.conf -k 5.8.14-arch1-1 -g /boot/initramfs-linux.nfs.img`.
-      * Ensure that the `initramfs` is small, no more than around 50MiB, because if it is too large then the connection to `ATFTP` could be dropped with `error: timeout reading netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump).
+      * Ensure that the `initramfs` is
+        * small, no more than around 50MiB, because if it is too large then the connection to `ATFTP` could be dropped with `error: timeout reading netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump), and
+        * allowed to be read otherwise `ATFTP` returns error `File netboot/initramfs-linux.nfs.img not found`.
    3. Create a symbolic link from the client `/boot/` to the `/srv/tftp/netboot/` directory. The boot files have to be in the `TFTP` search path.
    4. Configure [Grub](grub)
       * If the client hardware has two or more network devices then it has been obsered that the order in which they are selected could change beteen each boot. Therefore, manually assign the device  to be used, e.g. `:::::eth1:dhcp`.
