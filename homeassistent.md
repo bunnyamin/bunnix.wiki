@@ -61,7 +61,6 @@ Shutdown Home assistant OS
 ## Qemu
 * [Starting QEMU virtual machines on boot](https://wiki.archlinux.org/title/QEMU#Starting_QEMU_virtual_machines_on_boot)
 * [Answer](https://unix.stackexchange.com/a/572855/212827) by Oxyd to question [How to I gracefully shutdown my kvm virtual machines when shutting down the host?](https://unix.stackexchange.com/questions/572840/how-to-i-gracefully-shutdown-my-kvm-virtual-machines-when-shutting-down-the-host)
-/obj/by/library/bunnix/fhs/etc/
 
 For example,
 * the SystemD [qemu@.service](../blob/master/fhs/etc/systemd/system/qemu@.service),
