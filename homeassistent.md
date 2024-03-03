@@ -1,5 +1,6 @@
 # Overview
 
+## Home assistant OS
 1. Download the Home assistant OS image
    * [Install Home Assistant Operating System](https://www.home-assistant.io/installation/linux)
 2. Create a [qemu](qemu) VM for the OS image
@@ -10,6 +11,55 @@
    * In the Home assistent OS: "Settings" > "Devices & Services" > "Add integration" > Select "Z-wave"
 7. [Add device](https://www.home-assistant.io/integrations/zwave_js/)
    * In the Home assistant OS: "Settings" > "Devices & Services" > "Add integration" > "Add Z-wave device"
+
+## Home assistant Core
+* [Install Home Assistant Core](https://www.home-assistant.io/installation/linux#install-home-assistant-core)
+
+Follow the official instructions. Enter the Python virtual environment:
+1. `sudo -u /home/homeassistant -H -s`
+2. `cd /install/path/homeassistant`
+3. `python3 -m venv .`
+4. `source bin/activate`
+
+### Moving an installation
+Moving the installed Home assistant core from one path to another causes a failure
+in execution from the new path. The problem is that the original path is written
+into several files. For example, search for `/install/path/homeassistant`
+
+* `grep --text -r '/install/path/homeassistant' /install/path/homeassistant/`
+
+Therefore, after moving the installed Home directory core to a new path, find
+and replace all references to the old path with the new path. For example,
+
+* `find /new/path/homeassistant -type f -exec sed -i 's|/install/path/homeassistant|/new/path/homeassistant|g' {} \;`
+
+### SystemD
+* Community guides [Autostart using systemd](https://community.home-assistant.io/t/autostart-using-systemd/199497)
+
+Create the service file `/etc/systemd/system/homeassistant@<USER>.service`
+```
+[Unit]
+Description=Home Assistant
+After=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/home/%i/.homeassistant
+ExecStart=/srv/homeassistant/bin/hass -c "/home/%i/.homeassistant"
+RestartForceExitStatus=100
+
+[Install]
+WantedBy=multi-user.target
+```
+
+### Z-wave
+* [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/)
+
+Fallow the official instructions. Observe the following:
+1. Restore security keys from backup. If no previous security keys exists then
+create new ones and back them up.
+2. Enable "WS Server" in `Menu > Settings > Home Assistant`
 
 # Hardware
 ## Zwave USB Controller
@@ -22,9 +72,9 @@ If the user is not root:
 5. If everything works, and the changes are intended to be permanent, create
    `/etc/udev/rules.d/97-ttyacm.rules`:
 
-       KERNEL=="ttyACM[0-9]", GROUP="zwave", MODE="620"
-
-   Enable changes `udevadm trigger --type=devices --sysname-match=ttyACM[0-9]` # Note tested!
+       KERNEL=="ttyACM[0-9]", GROUP="zwave", MODE="660"
+   The rule should be applied after reboot.
+   Enable changes directly (?) `udevadm trigger --type=devices --sysname-match=ttyACM[0-9]`
 
 ### Qemu
 Two parameters are required to pass through the "serial character device", also
@@ -35,7 +85,7 @@ called TTY (teleprinter, teletype, teletypewriter), from the host to the guest:
 
 Note that the parameter "serial" is the new term for "tty" which is deprecated.
 For example,
-* `-chardev tty,...` yields `The alias 'tty' is deprecated, use 'serial' instead`.
+* `-chardev tty,...` raises `The alias 'tty' is deprecated, use 'serial' instead`.
 
 # Home assistant shell
 * `login` to leave the "HA" CLI and enter into the Linux CLI.
@@ -61,7 +111,6 @@ Shutdown Home assistant OS
 ## Qemu
 * [Starting QEMU virtual machines on boot](https://wiki.archlinux.org/title/QEMU#Starting_QEMU_virtual_machines_on_boot)
 * [Answer](https://unix.stackexchange.com/a/572855/212827) by Oxyd to question [How to I gracefully shutdown my kvm virtual machines when shutting down the host?](https://unix.stackexchange.com/questions/572840/how-to-i-gracefully-shutdown-my-kvm-virtual-machines-when-shutting-down-the-host)
-/obj/by/library/bunnix/fhs/etc/
 
 For example,
 * the SystemD [qemu@.service](../blob/master/fhs/etc/systemd/system/qemu@.service),
@@ -72,6 +121,7 @@ For example,
 | Error | Event | Consequence | Cause | Remedy
 | ----- | ----- | ----------- | ----- | ------
 | `'AddonManager.install' blocked from execution, no host internet connection ` | Trying to install add-on | | `host_internet: false` | [Degbug connection issues](#degbug-connection-issues)
+| `ERROR (MainThread) [aiohttp.server] Error handling request ... "homeassistant/lib/python3.9/site-packages/aiohttp/web_protocol.py" ... aiohttp.http_exceptions.BadStatusLine: 400, message="Bad status line 'Invalid method encountered ...` | Connecting to localhost:8123 | Web page does not load | | Ensure connection to localhost is HTTP and not HTTPS.
 
 ## Debug connection issues
 In the HA command line:

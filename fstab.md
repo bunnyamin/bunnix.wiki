@@ -4,10 +4,10 @@ List all mounted points:
 * `cat /proc/mounts`
 * `findmnt -A`
 
-Generate fstab to stdout: 
+Generate fstab to stdout:
 * `genfstab -U <root> | cat`
 
-Generate fstab: 
+Generate fstab:
 `genfstab -U <root> >> /etc/fstab`
 
 If the genstab is created in the system then strange entries are added, for example,

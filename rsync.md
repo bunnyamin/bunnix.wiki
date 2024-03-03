@@ -78,3 +78,7 @@ A trailing path separator points to the content content path directory.
 
 No trailing path path separator points to the entire directory is selected.
 
+
+| Event | Error | Cause | Consequence | Remedy
+| ----- | ----- | ----- | ----------- | ------
+| SSH   | `rsync sudo: a password is required` | "Allow members of group sudo to execute any command" in `/etc/sudoers` | Rsync over SSH fails | In `/etc/sudoers`, Comment out `#%sudo  ALL=(ALL:ALL) ALL`

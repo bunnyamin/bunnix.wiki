@@ -2,10 +2,29 @@
 * `/dev/nvme0n1` corresponds to the format `/dev/sda`
 * `/dev/nvme0n1p1` corresponds to the format `/dev/sda1`
 
+Device naming convention: `<abbreviated name>_<size>_<year>[_#]`
+
 # Information
 | Command | Example | Comment
 | ------- | ------- | -------
 | List block devices | `lsblk -f` | 
+
+# Copy disk
+## Block-level cloning
+`sudo dd if=/dev/sdx of=/sdx.img`
+`sudo dd if=/sdx.img of=/dev/sdy` or `cat /sdx.img > /dev/sdy`
+
+
+The data definition program copies all data 1:1. That is, the size of the
+destination storage device (sdy) has to be the same as the size of the source
+device (sdx).
+
+The only found method to clone part of a disk requires the creation of a sparse
+file:
+* [dd on entire disk, but do not want empty portion](https://serverfault.com/questions/439128/dd-on-entire-disk-but-do-not-want-empty-portion)
+
+An alternative method is to only clone the partition tables and Rsync the
+content on the filesystem.
 
 # Partition
 After partition:
@@ -38,6 +57,17 @@ Make sure mounted devices are unmounted.
 | 2. | 4096           | 1052671      | 512MiB | EF00 EFI System / fat32                | esp  | boot, esp      | ESP     | The `ESP` stores `EFI` boot loaders.
 | 3. | 1052672        | 9441279      | 4GiB   | 8200 Linux swap / linux-swap(v1)       | swap | swap           |         |
 | 4. | 9441280        | ...          | 2GiB   | ext4                                   | data | data           |         |
+
+### Fdisk
+
+1. `fdisk /dev/sd?` - Enter the program Fdisk interactive session.
+2. `o` - To remove any existing partitions
+3. `p` - Conform that all partitions have been deleted by printing out information on current partitions
+4. `n` - Create a new partition
+5. `p` - Select it as a primary partition
+6. `1` - Select it as the first partition on the device
+7. `4096` - For the beginning of the first sector and accept the default for the last sector
+8. `w` - Write the changes to the device and exit
 
 ### Gdisk
 For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php/Multiboot_USB_drive#Hybrid_UEFI_GPT_.2B_BIOS_GPT.2FMBR_boot), partitions 1-3 are required as minimum.
@@ -168,6 +198,8 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
     3       514MiB   1538MiB   1024MiB   linux-swap(v1)      swap
     4       1538MiB  20479MiB  18941MiB  ext4                data
 
+
+
 ## Verify alignment of partitions
 | Program | Example
 | ------- | -------
@@ -231,6 +263,19 @@ than the high water mark in a zone.
 
 * The path to the swap file in fstab is required, and not UUID or Label.
 * Before deleting the swap file, disable it; `# swapoff /swap`.
+
+# Resize
+## Extend partition
+1. Ensure the disk is unmounted
+2. In `parted` or `fdisk`:
+   1. Print the current partitions.
+   2. Note (1) where the partition begins, and (2) where it ends if it is between another partition.
+   3. Delete the partitions within the identified range.
+   4. Create a new partition for that range.
+   5. Exit parted, fdisk.
+   6. `resize2fs /dev/sd?`
+
+The file system should now have been extended.
 
 # Test
 | Command | Example | Comment

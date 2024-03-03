@@ -1,3 +1,14 @@
+# imn
+
+* `fdisk -lu /path/to/img`
+* Note the value of "Start" defined as cylinders
+* Note the value of "Units" defined as bytes
+* Multiple Unit with Start to define "Offset"
+* `mount -t auto -o loop,offset=Offset /path/to/img /mnt`
+
+For uboot filesystem
+* `mount -t sysfs -o loop,offset=Offset /path/to/img /mnt`
+
 # Error, problem, troubleshooting
 
 | Error | Cause

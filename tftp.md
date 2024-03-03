@@ -19,6 +19,7 @@ The TFTP directory, for example `/srv/tftp`, is the root path for [DHCPD](dhcpd)
 
 # ATFTP (Advanced Trivial File Transfer Protocol) [server]
 A client/server implementation of the TFTP protocol that implements RFC: [1350](https://tools.ietf.org/html/rfc1350), [2090](https://tools.ietf.org/html/rfc2090), [2347](https://tools.ietf.org/html/rfc2347), [2348](https://tools.ietf.org/html/rfc2348), [2349](https://tools.ietf.org/html/rfc2349).
+* Provide option `--listen-local` to restrict connections to local network.
 
 Permanently initialize ATFTP on boot `systemctl enable atftpd`.
 ## [/etc/conf.d/atftpd](../blob/master/fhs/etc/conf.d/atftpd)

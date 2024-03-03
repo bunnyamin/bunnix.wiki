@@ -1,8 +1,7 @@
-# Boot mode
-## UEFI
+# Directory
 The boot mode is UEFI if the directory exists: `/sys/firmware/efi/efivars`.
 
-### Boot manager
+# Boot manager
 The boot index is represented as hex.
 
 * Display current boot order `# efibootmgr`. For example, `0001 0002 0003 0004`.

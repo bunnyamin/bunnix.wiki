@@ -10,13 +10,81 @@
 * Connection status:
   * `nordvpn status`
 
+### Configuration
+* Print current settings `nordvpn settings`
+
+| Option (v. 3.15.3)     | Comment
+| ---------------------- | -------
+| Analytics              | Anonymous aggregated data about crash reports, OS version, marketing performance, and feature usage data.
+| Auto-connect           | Auto-connect on boot `nordvpn set autoconnect on`
+| DNS                    | Assign or remove DNS IP addresses: `nordvpn set dns 103.86.96.100 103.86.99.100`<br/>`nordvpn set dns off`
+| Firewall               | `nordvpn set firewall off`. If the firewall is enabled then: "... \[The\] NordVPN application sets up rules on your NF Tables. One of the consequences of this are closed ports - that is done for security reasons." NordVPN support, chat 2021-12-10. If the firewall interferes with NF Tables then disable the firewall.
+| Firewall Mark          | Traffic control filter used in policy-based routing. It allows classifying packets based on a previously set fwmark by iptables.
+| IPv6                   |
+| Kill Switch            | Requires that the firewall is enabled. `nordvpn set killswitch off`
+| Meshnet                |
+| Notify                 |
+| Routing                | Changes the routing table. The default route traffic is through the VPN servers and peer devices in Meshnet. The setting must be enabled to send traffic through a VPN server or a peer device. If the setting is disabled, the app will only initiate necessary connections to a VPN server or a peer device but it does not start traffic routing.
+| Technology             | OpenVPN or NordLynx (Wireguard)
+| Threat Protection Lite | Automatically block suspicious websites so that no malware or other cyber threats can infect your device. Additionally, no flashy ads will come into your sight.
+| Whitelisted ports      | Add or remove to whitelist ports `nordvpn whitelist add port 22` and `nordvpn whitelist remove port 22`
+| Whitelisted subnet     | Add or remove to whitelist IP subnet addresses `nordvpn whitelist add subnet 192.168.1.0` and `nordvpn whitelist remove subnet 192.168.1.0`. For example, if client computers are connected to the server, router computer via subnets.
+
+### Armbian
+
+#### Installation
+1.  Download the latest [Debian package](https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/).
+2.  Install the package `dpkg -i nordvpn_1.15.3.deb`
+
+#### Configuration
+* Technology: NORDLYNX
+* Firewall: disabled
+* Firewall Mark: 0xe1f1
+* Routing: enabled
+* Analytics: disabled
+* Kill Switch: disabled
+* Threat Protection Lite: disabled
+* Notify: disabled
+* Auto-connect: enabled
+* IPv6: disabled
+* Meshnet: disabled
+* DNS: disabled
+
+The DNS was configured using SystemdD NetworkD as described in [Case (2022-07-15)](#).
+
+Armbian (4.9.255-sun50iw9) lacks support for NF tables.
+* Enable "routing" in NordVPN
+* Restart SystemD-NetworkD
+* Create the necessary IP tables:
+
+```
+# FORWARD
+# Allow traffic from internal to external
+iptables-legacy -A FORWARD -i wlan0 -o nordlynx -j ACCEPT
+
+# Allow returning traffic from external to internal
+iptables-legacy -A FORWARD -i nordlynx -o wlan0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+
+# Drop all other traffic that shouldn't be forwarded
+iptables-legacy -A FORWARD -j DROP
+
+# NAT
+iptables-legacy -t nat -A POSTROUTING -o nordlynx -j MASQUERADE
+
+# INPUT
+iptables-legacy --policy INPUT DROP
+iptables-legacy -A INPUT -i lo -j ACCEPT
+iptables-legacy -A INPUT -i eth0 -m state --state ESTABLISHED,RELATED -j ACCEPT
+iptables-legacy -A INPUT -i nordlynx -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+```
 ### Arch linux
 #### Installation
 The installation instructions (1-6) are basically a manual procedure of the Arch
 Linux AUR package [nordvpn-bin](https://aur.archlinux.org/packages/nordvpn-bin/)
 as described in [PKGBUUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=nordvpn-bin).
 
-1.  Download the latest [debian package](https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/).
+1.  Download the latest [Debian package](https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/).
 2.  [Unpack the debian package](dpkg).
 3.  Control the data integrity of the package.
     * The public key from NordVPN public key (link no longer valid)
@@ -79,34 +147,6 @@ as described in [PKGBUUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD
 | `Whoops! Cannot reach System Daemon.` | `nordvpn status` | | Add user to group.
 | `Whoops! Something went wrong. Please try again. If the problem persists, contact our customer support.` | `nordvpn connect` or `nordvpn disconnect` | | `rm /var/lib/nordvpn/data/settings.dat`and, or `rm -rf ~/.config/nordvpn`
 
-### Optional settings
-* Add or remove to whitelist IP subnet addresses:
-  * `nordvpn whitelist add subnet <x.y.z>.0`. For example, `192.168.1.0`.
-  * `nordvpn whitelist remove subnet 192.168.1.0`
-  * For example, if client computers are connected to the server, router
-    computer via subnets.
-* Add or remove to whitelist ports:
-  * `nordvpn whitelist remove port 22`
-  * `nordvpn whitelist add port 22`
-* Enable autoconnect on boot:
-  * `nordvpn set autoconnect on`
-* Enable firewall:
-  * `nordvpn set firewall on`
-* Enable killswitch; requires that the firewall is enabled.
-  * `nordvpn set killswitch on`
-  * Conversely, to disable the killswitch first disable the firewall:
-  * `nordvpn set killswitch off`
-  * `nordvpn set firewall off`
-  * If the firewall is enabled then: "... \[The\] NordVPN application sets up
-    rules on your NF Tables. One of the consequences of this are closed ports -
-    that is done for security reasons." NordVPN support, chat 2021-12-10.
-    * If the firewall interferes with NF Tables then disable the firewall.
-* Assign or remove DNS IP addresses:
-  * `nordvpn set dns 103.86.96.100 103.86.99.100`
-  * `nordvpn set dns off`
-* Print current settings:
-  * `nordvpn settings`
-
 ## Configure DNS
 A correct configured DNS is important in order to prevent "DNS leaks". According
 to NordVPN support (email 2021-12-12), the expected result should be:
@@ -168,8 +208,8 @@ The DNS could be configured with:
 ### Case (2022-07-15) switching to SystemD NetworkD and ResolveD
 * Using `systemd-networkd` and DHCP, for the WAN network interface
   configuration, set `UseDNS=false` under section `[DHCP]`.
-* Using `systemd-resolved`, set `DNS=` and `FallbackDNS=`in
-  `/etc/systemd/resolved.conf`.
+* Using `systemd-resolved`, set `DNS=103.86.96.100 103.86.99.100` and
+  `FallbackDNS=`in `/etc/systemd/resolved.conf`.
 * A `resolvectl status` should show that the VPN DNS servers are provided by the
   `nordlynx` interface. No other DNS servers should be present.
 

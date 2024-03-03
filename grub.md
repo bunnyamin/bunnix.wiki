@@ -45,12 +45,17 @@ The computer must be in BIOS boot mode [(that is, not in UEFI boot mode)](boot#u
 | `source_dir doesn't exist. Please specify --target or --directory` | When `--install=i386-pc` on a system where EFI is enabled.
 
 ## Netboot
+* [8 Booting GRUB from the network](https://www.gnu.org/software/grub/manual/grub/html_node/Network.html)
 On the server, create a netboot directory for `i386-pc`, `i386-efi`, `x86_64-efi`. The directory structure could be for example `/srv/tftp/netboot/grub`, where `/srv/tftp/` is the root directory provided by tftp and `netboot/grub` the grub directory.
 
     # grub-mknetdir --debug --net-directory=/srv/tftp --subdir=netboot/grub
     Netboot directory for i386-pc created. Configure your DHCP server to point to /srv/tftp/netboot/grub/i386-pc/core.0
     Netboot directory for i386-efi created. Configure your DHCP server to point to /srv/tftp/netboot/grub/i386-efi/core.efi
     Netboot directory for x86_64-efi created. Configure your DHCP server to point to /srv/tftp/netboot/grub/x86_64-efi/core.efi
+
+The TFTP module requests block size of 1024 bytes. It is a constant value in the
+source code and cannot be changed.
+* [Re: How to increase block size in grub/tftp?](https://lists.gnu.org/archive/html/grub-devel/2016-04/msg00050.html)
 
 # Configuration file (BIOS, UEFI and Netboot)
 ## [/boot/grub/grub.cfg](../blob/master/grub/output.cfg)
@@ -76,7 +81,6 @@ Available modules are found in the GRUB [installed](#install) subfolder `i386-pc
     * The `:x` serves the same function as systemd `luks.name=x`, which is, the name of the `/dev/mapper` given to the device after decryption.
 
 ## `grub-mkconfig`
-
 * Generate configuration file `# grub-mkconfig -o /boot/grub/grub.cfg`.
 
 | Error | Cause | Remedy

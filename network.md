@@ -80,5 +80,6 @@ For the return values in the examples, given:
 
 # Wireless
 * [IW](iw)
+* [IWD](iwd)
 * [WPA Supplicant](wpa_supplicant)
 

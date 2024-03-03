@@ -171,8 +171,8 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | package | description
 | ------- | -----------
 | [arp-scan](https://www.archlinux.org/packages/community/x86_64/arp-scan/) | A tool that uses `ARP` to discover and fingerprint `IP` hosts on the local [network](network).
-| [core/iw](https://www.archlinux.org/packages/core/x86_64/iw/) | `nl80211` based `CLI` configuration utility for [wireless devices](network#wireless).
-| [core/wpa_supplicant](https://www.archlinux.org/packages/core/x86_64/wpa_supplicant/) | A utility providing key negotiation for `WPA` [wireless networks](network#wireless).
+| [iw](https://www.archlinux.org/packages/core/x86_64/iw/) | `nl80211` based `CLI` configuration utility for [wireless devices](network#wireless).
+| [iwd](https://archlinux.org/packages/community/x86_64/iwd/) | Internet Wireless Daemon.
 | [ethtool](https://www.archlinux.org/packages/extra/x86_64/ethtool/) | Utility for controlling [network](network) drivers and hardware.
 | [dhclient](https://www.archlinux.org/packages/extra/x86_64/dhclient/) | A standalone `DHCP` client from the `dhcp` package.
 | [dhcpc](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | A DHCP **server daemon**, and relay agent.
@@ -189,6 +189,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [tcpdump](https://www.archlinux.org/packages/extra/x86_64/tcpdump/) | Powerful command-line packet analyzer.
 | [wireguard-tools](https://archlinux.org/packages/extra/x86_64/wireguard-tools/) | Next generation secure network tunnel - tools for configuration.
 | [wireshark-cli](https://www.archlinux.org/packages/community/x86_64/wireshark-cli/) | Network traffic and protocol analyzer/sniffer - CLI tools and data files.
+| [wpa_supplicant](https://www.archlinux.org/packages/core/x86_64/wpa_supplicant/) | A utility providing key negotiation for `WPA` [wireless networks](network#wireless).
 
 ### Storage
 | package | description
@@ -285,7 +286,7 @@ Assuming network configuration:
    1. Enable logging to file. Recommended to disable when the ATFTP server has been proparly configured.
    2. Test (optional):
       * Verify connection to server `nc -uvz 192.168.0.101 69`. If the `u` (`UDP`) parameter is not assigned then `nc` assumes `t` (`TCP`), and the respons could be `<HOST.LOCALDOMAIN> <IP> <PORT> (tftp) Connection refused` because ATFTPD uses `UDP`.
-      * Dispalay all the sockets on the server (`a`) in numeric values (`n`) and if they are *listining* (`l`) or have a processes using them (`p`) `ss -alnp`.
+      * Display all the sockets on the server (`a`) in numeric values (`n`) and if they are *listining* (`l`) or have a processes using them (`p`) `ss -alnp`.
       * Boot up the client computer, which attempts to download the bootloader. It will fail, and the attempt should be logged in assigned logfiler, e.g. `/var/atftpd.log`.
    3. Install and configure the bootlader, e.g. [grub netboot](grub#netboot).
       * Ensure that the owner to the files are "nobody" `chown -R nobody:nobody` with `rw` permission to owner (`6`). execute and read (`5`) for other users `chmod -R 655`.

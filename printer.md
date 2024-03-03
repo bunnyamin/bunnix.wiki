@@ -3,22 +3,52 @@
 | ------------ | -------
 | Arch Linux | [cups](https://www.archlinux.org/packages/extra/x86_64/cups/)
 
-## SystemD
-* `systemctl start org.cups.cupsd.service`
-
-## Source
 * [CUPS documentation](https://www.cups.org/documentation.html)
 
+## 1.2.4.2-7
+* `systemctl start cups.service`
+
 ## Configure printer
+* `/etc/cups/cupsd.conf`
+* `Listen <HOST NAME>:631`
+* `DefaultEncryption IfRequested`
+   When prompted for username and password, provide the credentials of a user on
+   the server.
+
+### Web interface
+1. Enable remote admin `cupsctl --remote-admin`
+2. Enter location `http://<HOST IP or NAME>:631`.
+3. Find and add printer.
+   * When prompted for login, try the credentials for `root`.
+4. The IPP address of the printer can be found with `lpinfo -v | grep -P '://'`
 
 ### Driver
 1. Locate the latest driver PPD file.
 2. Copy the PPD file `$ cp device.ppd /usr/share/cups/model/`.
+3. Copy CUPS wrappers to `/usr/lib/cups/filter/`
 
-### Web interface
-1. Enter location `http://localhost:631`.
-2. Find and add printer.
-   * When prompted for login, try the credentials for `root`.
+### Share printers
+#### Server
+* `cupsctl --share-printers` on same subnet
+* `cupsctl --share-printers --remote-any` on any subnet
+* `lpadmin -p <PRINTER NAME> -o printer-is-shared=true`
+* `/etc/cups/cupsd.conf`
+
+```
+Listen <HOST IP or NAME>:631`
+<Location />
+    Order allow,deny
+    Allow all    # or
+    Allow @LOCAL # only local or specify what addresses are allow:
+    Allow localhost
+    Allow 192.168.0.*
+</Location>
+```
+#### Client
+* Install CUPS
+* Setup up drivers and other necessary settings.
+* Add printer to the IPP address `ipp://<HOST IP or NAME>:631/printers/<PRINTER NAME>`
+* `lpadmin -p <PRINTER NAME> -v ipp://<SERVER IP or NAME>:631/printers/<PRINTER NAME> -E -m everywhere`
 
 ### CLI
 | Command | Example | Comment
@@ -32,6 +62,7 @@
 | Printer options, change | `lpoptions <PRINTER NAME> -o <OPTION>=<VALUE> -o ColorMode=False -o Quality=Normal -o PageSize=A4`
 | Printer, status | `lpstat -p <PRINTER NAME> -l` -> `printer <PRINTER NAME> is idle.  enabled since Sat 30 Dec 2017 11:43:57 PM UTC` | • `-a` Shows the accepting state of printer queues. If no printers are specified then all printers are listed.<br/>• `-e` Shows all available destinations on the local network.<br/>• `-l` Shows a long listing of printers, classes, or jobs.<br/>• `-o [destination(s)]` Shows the jobs queued on the specified destinations. If no destinations are specified all jobs are shown.<br/>• `-p` Shows the printers and whether they are enabled for printing. If no printers are specified then all printers are listed.<br/>• `-r` Shows whether the CUPS server is running.<br/>• `-s` Shows a status summary, including the default destination, a list of classes and their member printers, and a list of printers and their associated devices. This is equivalent to using the -d, -c, and -v options.<br/>• `-t` Shows all status information. This is equivalent to using the `-r`, `-d`, `-c`, `-v`, `-a`, `-p`, and `-o` options.<br/>• `-u [user(s)]` Shows a list of print jobs queued by the specified users. If no users are specified, lists the jobs queued by the current user.<br/>• `-v [printer(s)]` Shows the printers and what device they are attached to. If no printers are specified then all printers are listed.<br/>
 | Printer, status | `lpc status`
+| Printer, status | `lpstat -t`
 | Queue, list for all printers | `lpq -a`
 | Queue, list for specific printer | `lpq -P <PRINTER NAME>`
 | Queue, remove all jobs | `lprm -` | (Did not work.)
@@ -44,3 +75,7 @@
 | `CUPS "No viable font found"` | Install a viable font, for example, `ttf-dejavu`.
 | `File "/usr/lib/cups/filter/rastertospl" not available: No such file or directory` | Install from `<DEVICE DRIVER DIRECTORY>/rastertospl /usr/lib/cups/filter/`.
 | `Unable to execute gs program: No such file or directory` | Install `ghostscript`.
+| `Forbidden You cannot access this page.` | `cupsctl --remote-admin`
+| `Unable to launch Ghostscript: gs: No such file or directory` | Install Ghostscript.
+| `HTTP_STATE_WAITING Closing for error 32 (Broken pipe)` | On server: `lpadmin -p <PRINTER NAME> -v "ipp://<NAME>._ipp._tcp.local/" -E -m everywhere` On client: `lpadmin -p <PRINTER NAME> -v ipp://<SERVER IP or NAME>:631/printers/<PRINTER NAME> -E -m everywhere`
+| Server not available | Edit `/etc/cups/cupsd.conf` update `listen` to correct hostname.

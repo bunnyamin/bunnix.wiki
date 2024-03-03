@@ -22,6 +22,10 @@ Show information about the image `qemu-img info <file>`. For example,
     virtual size: 10 GiB (10737418240 bytes)
     disk size: 4 KiB
 
+### Mount
+* Convert from QCOW2 to raw `qemu-img convert -p -O raw file.qcow2 file.raw`.
+* [Mount](mount) as loop device.
+
 ## Hardware
 ### Audio
 * List all valid sound cards `qemu-system-x86_64 -soundhw help`.

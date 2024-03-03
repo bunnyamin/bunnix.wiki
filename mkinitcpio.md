@@ -42,10 +42,14 @@ The resulting `initramfs` should be
    1. -`nfsmount ${nfs_option:+-o ${nfs_option}} "${nfs_server}:${nfs_path}" "$1"`
    2. +`mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}`
 6. Configure the [mkinitcpio.netboot.nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf)
-   1. `MODULES=(nfsv4)`
-   2. `BINARIES=(/usr/bin/mount.nfs4 )`
+   * Auto-detect is necessary to keep the size of the `initamfs` image low.
+   * If building on another hardware then the one to deploy on then auto-detect
+     may exclude the necessary network driver. Therefore, manually add the
+     module to ensure that `ipconfig` finds the network device.
+   1. `MODULES=(nfsv4 [module for network device])`
+   2. `BINARIES=(/usr/bin/mount.nfs4)`
    3. `FILES=()`
-   4. `HOOKS="base udev net_nfs4 ..."`
+   4. `HOOKS="base udev autodetect net_nfs4 ..."`
    6. `COMPRESSION="xz"`
    7. `COMPRESSION_OPTIONS="-9e"`
 7. Build the new image: `mkinitcpio -c <file> -g /netboot/initramfs-linux.nfs.img`
@@ -82,5 +86,7 @@ For debugging purposes, in `/usr/lib/initcpio/hooks/net_nfs4` add the following
 | ----- | ----- | ----------- | ----- | ------
 | `:: mounting '/dev/nfs' on real root`<br/>`mount.nfs: remote share not in 'host:dir' format` | `:: Triggering uevents...` | Drops to emergency shell. | Unknown; the `net_nfs4` hook is never executed? | Unknown
 | `:: mounting '/dev/nfs' on real root`<br/>`mount: /new_root: bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount.<type> helper program`<br/>`       dmesg(1) may have more information after failed mount system call.` | `:: Triggering uevents...` | Drops to emergency shell. | Unknown; the `net_nfs4` hook is never executed? | Unknown
-
+| `ipconfig: eth1: SIOCGIFINDEX: No such device`<br/>`ipconfig: no devices to configure` | `:: running hook [net_nfs4]` | `mount.nfs4: Network is unreachable... ERROR: Failed to mount the real root device. Bailing out, you are on your own. Good luck.` | Missing module or drivers for network device. | Assign the network device module to the `mkinitcpio` configuration `MODULES`.
+| `ipconfig: eth1: SIOCGIFINDEX: No such device`<br/>`ipconfig: no devices to configure` | `:: running hook [net_nfs4]` | `mount.nfs4: Network is unreachable... ERROR: Failed to mount the real root device. Bailing out, you are on your own. Good luck.` | The network interface name is wrong. | Adjust the name in the boot kernel parameter `ip=:::::eth1:dhcp` or let it attempt to identify the interface `ip=::::::dhcp`.
+| No error | `Starting systemd-udevd... :: running hook [udev]` | Nothing happens | The network interface name is wrong. | Adjust the name in the boot kernel parameter `ip=:::::eth1:dhcp` or let it attempt to identify the interface `ip=::::::dhcp`.
 

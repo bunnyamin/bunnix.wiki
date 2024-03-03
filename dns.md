@@ -109,9 +109,11 @@ Enable and start service:
 
 Configuration file for DNS:
 * `/etc/systemd/resolved.conf`
+* `DNS=100.00.00.100 101.00.00.101 ... ` - Assign DNS
+* `FallbackDNS=` - Disable Fallback DNS
 
-Disable Fallback DNS in `/etc/systemd/resolved.conf`:
-* `FallbackDNS=`
+Make a symbolic link for `/etc/resolv.conf`
+* `ln -rsf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`
 
 Information about DNS:
 * `resolvectl`

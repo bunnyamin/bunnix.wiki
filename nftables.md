@@ -35,6 +35,10 @@ Log errors:
 * `log prefix "[nftables] Inbound Denied: " flags all counter drop`
 * `journalctl -k | grep "Inbound Denied: "`
 
+| Event | Error | Cause | Consequence | Remedy
+| ----- | ----- | ----- | ----------- | ------
+| `nft -D ...` | `Error: syntax error, options must be specified before commands` | | | Escape hyphens. That is, `nft \-D ...`
+
 # Example
 A setup where a default configuration is loaded at startup, before network is
 up, and extended or replaced by another configuration after the network is up.

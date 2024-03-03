@@ -11,7 +11,12 @@ Helpful options:
 * `-e`  show logs from the last entry.
 * `-f`  show the most recent entries and monitor output for new ones.
 
-## Enable debugging log level for a servie
+## PID
+* `systemctl status dhcpd4` returns `<DATE> <HOSTNAME> <SERVICE>[<PID>]: ...`
+* For example, `jan 24 19:34:11 MyServer dhcpd[14852]:  ...`
+* Use `_PID` for possible more information on failure `journalctl _PID=14852`
+
+## Enable debugging log level for a service
 * `systemctl edit <SERVICE>`
 * Add new section `[SERVICE]` and define thereunder `Environment=SYSTEMD_LOG_LEVEL=debug`
 * Restart service `systemctl restart <SERVICE>`
@@ -27,6 +32,7 @@ Control the system locale and keyboard [layout](keyboard#layout) settings.
 * Create configuration files in `/etc/systemd/network/`
 * Overview `networkctl list`
 * `udevadm test-builtin net_setup_link /sys/class/net/<name of interface to test>`
+* Create a [WPA Supplicant](wpa_supplicant) for the wireless device.
 
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
@@ -59,6 +65,10 @@ Example, match virtual devices.
 * `systemctl enable --now wpa_supplicant@interface`
 
 # ResolveD
+
+| Even | Error | Cause | Remedy
+| ---- | ----- | ----- | ------
+| `systemctl start resolvconf-pull-resolved` | `start-limit-hit` | Unknown | Edit the service file: `After=network-online.target`
 
 # TimesyncD
 

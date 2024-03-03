@@ -7,6 +7,7 @@
 | Link status | `$ iw dev <DEVICE> link`
 | Add interface |  `# iw dev <dev> interface add <name> type managed addr 12:34:56:78:ab:cd`
 | Delete interface | `# iw dev <dev> del`
+| Connect | `iw dev <DEVICE> connect <SSID>`
 
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
