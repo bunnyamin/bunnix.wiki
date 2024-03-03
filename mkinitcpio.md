@@ -43,7 +43,7 @@ The resulting `initramfs` should be
    2. +`mount.nfs4 "${nfs_server}:${nfs_path}" "$1" ${nfs_option:+-o ${nfs_option}}`
 6. Configure the [mkinitcpio.netboot.nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf)
    * Auto-detect is necessary to keep the size of the `initamfs` image low.
-   * If building on another hardware then the one to deploy on then auto-detect
+   * If building on another hardware than the one to deploy on then auto-detect
      may exclude the necessary network driver. Therefore, manually add the
      module to ensure that `ipconfig` finds the network device.
    1. `MODULES=(nfsv4 [module for network device])`
