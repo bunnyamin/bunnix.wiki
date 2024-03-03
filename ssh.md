@@ -73,6 +73,18 @@ The keys could be `read` and `write` (`6`), but removed `write` in order to prev
 * Change password of a key `$ ssh-keygen` or `$ ssh-keygen -p [-P old_passphrase] [-N new_passphrase] [-f keyfile]`.
 
 ### Client-side
+#### Config
+
+Connect: `ssh user@server.domain -p 22`
+
+```
+  Host user
+    HostName server.localdomain
+    User user
+    Port 22
+```
+Connect: `ssh user`
+
 #### Configuration
 * [~/.ssh/config](../blob/master/fhs/root/.ssh/config)
 
