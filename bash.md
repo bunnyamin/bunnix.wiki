@@ -4,6 +4,7 @@
 
 # Environment variables
 | Name | Comment
+| ---- | -------
 | `PWD` | The current working directory. Requirement in POSIX. The variable should be available in all shells compliant with POSIX.
 
 # Practical commands
