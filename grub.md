@@ -59,6 +59,22 @@ The TFTP module requests block size of 1024 bytes. It is a constant value in the
 source code and cannot be changed.
 * [Re: How to increase block size in grub/tftp?](https://lists.gnu.org/archive/html/grub-devel/2016-04/msg00050.html)
 
+### Error
+```
+:: ruuning early hook [udev]
+Starting systemd-udevd version ...
+:: running hook [udev]
+:: Triggering uevents...
+:: running hook [net_nfs4]
+IP-Config: eth0 hardware address .... mtu 1500 DHCP RARP
+IP-Config: eth1 hardware address .... mtu 1500 DHCP RARP
+```
+If the client hardware has two or more network devices then it has been observed
+that the order in which they are selected could change between each boot.
+Therefore, manually assign the device to be used in grub.cfg kernel options.
+For example, `ip=:::::eth1:dhcp`.
+
+
 # Configuration file (BIOS, UEFI and Netboot)
 ## [/boot/grub/grub.cfg](../blob/master/grub/output.cfg)
 ### Intel Ucode

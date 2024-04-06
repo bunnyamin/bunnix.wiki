@@ -18,12 +18,6 @@ Default configuration `/etc/mkinitcpio.conf`.
 | `/etc/initcpio/install` | The directory `install` contains user `bash scripts` that are to be built.
 | `/etc/initcpio/hooks`   | The directory `hooks` contains user runtime `bash scripts` that must have a corresponding build script.
 
-# Debug
-| Examine | Example
-| ------- | -------
-| What is the content of `initramfs-linux.img`? | analyze `$ lsinitcpio -a /boot/initramfs-linux.img`
-| What is the content of `initramfs-linux.img`? | extract `$ lsinitcpio -x /boot/initramfs-linux.img`
-
 ## [NBD](nbd)
 
 ## [NFS](nfs)

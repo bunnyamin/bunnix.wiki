@@ -2,23 +2,22 @@
 
 | Command | Example | Comment
 | ------- | ------- | -------
-| Add user | `# useradd -m -g users -G wheel <USER NAME>`
-| Add user, base and root directory | `# useradd -g users -G wheel -b /home -d /home <USER NAME>` | `-m` create or move the home directory.<br/>`-g` User belongs to group; standard group is "users".<br/>`-G` user belongs to additional groups.<br/>`-s` user shell, for example, `/bin/zsh`. Careful, the login shell must be one of those listed in /etc/shells, otherwise the PAM module `pam_shell` will deny the login request.<br/>`-b` `--base-dir <path>`.<br/>`-d` `--home-dir <path>`.<br/>
-| Add user that cannot login (e.g. for system daemon) | `# useradd -r -s /bin/false <USER NAME>`
-| Create an alias for root user | `useradd --non-unique -uid 0 -gid 0 --no-user-group -d /path/to/admin/ -M admin` | For example, when a different directory is needed for system administrative purposes.
-| Change user home directory | `usermod -d /newhome/username username`
-| Change root home directory | Edit `/etc/passwd` and change `root:x:0:0:root:/root:/usr/bin/bash` to `root:x:0:0:root:/new/root/home:/usr/bin/bash`
-| Add user to group | `# usermod -aG <GROUP NAME> <USER NAME>`
-| Add user to group | `# gpasswd -a <USER NAME> <GROUP NAME>`
-| Remove user from group | `gpasswd --delete <USER NAME> <GROUP NAME>`
-| Assign password to root account | `# passwd`
-| Assign password to user account | `# passwd <USER NAME>`
-| Show all groups | `# cat /etc/group`
-| Show a specific user's groups | `# groups <USER NAME>`
-| Create group | `# groupadd <GROUP NAME>`
-| Modify existing user | `# usermod <USER NAME>`
-| Remove user | `# userdel <USER NAME>`
-| Reload user | `su - <USER NAME>` | Reload group assignments without having to logout, login. Requires that the user provides their password.
+| Home directory, change for user | `usermod -d /newhome/username username`
+| Home directory, change for root | Edit `/etc/passwd` and change `root:x:0:0:root:/root:/usr/bin/bash` to `root:x:0:0:root:/new/root/home:/usr/bin/bash`
+| Group. add user | `# usermod -aG <GROUP NAME> <USER NAME>`
+| Group, add user | `# gpasswd -a <USER NAME> <GROUP NAME>`
+| Group, create | `# groupadd <GROUP NAME>`
+| Group, remove user| `gpasswd --delete <USER NAME> <GROUP NAME>`
+| Group, show a specific user's groups | `# groups <USER NAME>`
+| Group, show all groups | `# cat /etc/group`
+| Password, assign or change for user | `passwd <USER NAME>` | User includes "root".
+| Root, create alias | `useradd --non-unique -uid 0 -gid 0 --no-user-group -d /path/to/admin/ -M admin` | For example, when a different directory is needed for system administrative purposes.
+| User, add | `# useradd -m -g users -G wheel <USER NAME>`
+| User, add with base and root directory | `# useradd -g users -G wheel -b /home -d /home <USER NAME>` | `-m` create or move the home directory.<br/>`-g` User belongs to group; standard group is "users".<br/>`-G` user belongs to additional groups.<br/>`-s` user shell, for example, `/bin/zsh`. Careful, the login shell must be one of those listed in /etc/shells, otherwise the PAM module `pam_shell` will deny the login request.<br/>`-b` `--base-dir <path>`.<br/>`-d` `--home-dir <path>`.<br/>
+| User, add user that cannot login (e.g. for system daemon) | `# useradd -r -s /bin/false <USER NAME>`
+| User, modify existing user | `# usermod <USER NAME>`
+| User, remove | `# userdel <USER NAME>`
+| User, reload | `su - <USER NAME>` | Reload group assignments without having to logout, login. Requires that the user provides their password.
 
 | Group | Description
 | ----- | -----------

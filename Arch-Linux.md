@@ -312,7 +312,7 @@ Assuming network configuration:
         * allowed to be read otherwise `ATFTP` returns error `File netboot/initramfs-linux.nfs.img not found`.
    3. Create a symbolic link from the client `/boot/` to the `/srv/tftp/netboot/` directory. The boot files have to be in the `TFTP` search path.
    4. Configure [Grub](grub)
-      * If the client hardware has two or more network devices then it has been obsered that the order in which they are selected could change beteen each boot. Therefore, manually assign the device  to be used, e.g. `:::::eth1:dhcp`.
+      * If the client hardware has two or more network devices then it has been observed that the order in which they are selected could change between each boot. Therefore, manually assign the device to be used, e.g. `:::::eth1:dhcp`.
    5. Test:
       * The bootup should find `vmlinuz-linux` and `initramfs` but fail as the NFS is not set up.
 8. Configure [NFS](nfs):
