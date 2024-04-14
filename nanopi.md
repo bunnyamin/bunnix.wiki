@@ -211,8 +211,8 @@ dd if=u-boot.itb    of=/dev/sd? bs=512 seek=16384
 ```
 
 Next
-* [configure boot](#Boot-configuration)
-* install Linux [OS](#OS)
+* [configure boot](#boot-configuration)
+* install Linux [OS](#os)
 
 #### Debug
 Review Linux kernel configuration:
@@ -447,16 +447,17 @@ label ArchLinux
     `extlinux/`
 6. Copy the `rk3568-nanopi-r5c.dtb` from the [compiled kernel](#Compile-kernel) to `dtbs/rockchip/`.
   * Permit it to execute `chmod +x rk3568-nanopi-r5c.dtb`.
-7. Copy from the original boot directory. Note the limit space on the boot partition!
+7. Copy from the original boot directory. Note the space limit on the boot partition!
   * `Image`
     * `Image.gz` loads but fails at root mount?
   * `initramfs-linux.img`
 8. Copy or create the `extlinux/extlinux.conf`
-9. `arch-chroot /mnt` and
+9. if pre-configuring the system: `arch-chroot /mnt` and
    * [Basic system configuration](#basic-system-configuration)
    * [Initialize key ring](#initialize-key-ring)
    * [System update](#system-update)
    * Install necessary packages, for example for compiling, networking.
+   * Exit `arch-chroot`
 10. If intending to install on the MMC.
     * Copy the `u-boot-rockchip.bin` and `rkbintools`
     * Copy `ArchLinuxARM-aarch64-latest.tar` or ensure that `rsync` is installed
@@ -521,8 +522,6 @@ After the update is finished.
 4. Copy from boot_YYYY-MM-DD to the mounted boot.
   * `Image`
   * `initramfs-linux.img`
-
-Exit `arch-chroot` and boot up!
 
 ##### `mkinitcpio`
 * `/etc/mkinitcpio.d/linux-aarch64.preset` uses `/etc/mkinitcpio.conf`

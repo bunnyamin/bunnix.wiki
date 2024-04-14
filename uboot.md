@@ -1,6 +1,6 @@
 
 # Terminology
-* `bootz` Load Linux zImage or InitRD according to format "<initrd addres>:<initrd size>"
+* `bootz` Load Linux zImage or InitRD according to format `<initrd addres>:<initrd size>`
 * `booti` ARM64 Image
 * `bootm` fitImage, uImage (legacy)
 
