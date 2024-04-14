@@ -1,5 +1,8 @@
 NetCTL (Network control)
 
+[SystemD NetworkD](systemd#systemd-networkd) is preferred because it was easier
+to configure, especially for a network with multiple device interfaces.
+
 # Configuration
 NetCTL profile examples
 * `cp /etc/netctl/examples/<name> /etc/netctl/<name>`

@@ -61,8 +61,19 @@ Example, match virtual devices.
 * [Static example](../blob/master/fhs/etc/systemd/network/20-interface-static.network)
 
 ## WPA Supplicant
-* Create a configuration `/etc/wpa_supplicant/wpa_supplicant-interface.conf`
-* `systemctl enable --now wpa_supplicant@interface`
+Create a configuration
+* `/etc/wpa_supplicant/wpa_supplicant-wlp0s0.conf`
+* `/etc/wpa_supplicant/wpa_supplicant-nl80211-wlp0s0.conf`
+* `wpa_supplicant-<interface>.conf`
+
+* `/etc/systemd/network/10-wlp0s0.network`
+* `systemctl enable --now wpa_supplicant@wlp0s0.service`
+* `systemctl enable --now wpa_supplicant-nl80211@wlp0s0.service`
+
+| Event | Error | Cause | Remedy
+| ----- | ----- | ----- | ------
+| `systemctl start ...` | `sys-subsystem-net-devices-wlp0s0.device: Job sys-subsystem-net-devices-wlp0s0.device/start timed out.`<br/>`Timed out waiting for device /sys/subsystem/net/devices/wlp0s0.`<br/>`Dependency failed for WPA supplicant daemon (interface-specific version).`<br/>`wpa_supplicant@wlp0s0.conf.service: Job wpa_supplicant@wlp0s0.conf.service/start failed with result 'dependency'.`<br/>`sys-subsystem-net-devices-wlp0s0.device: Job sys-subsystem-net-devices-wlp0s0.device/start failed with result 'timeout'` | Followed [answer](https://bbs.archlinux.org/viewtopic.php?pid=1393759#p1393759) by WonderWoofy to question [Managing WPA wireless with systemd-networkd ?](https://bbs.archlinux.org/viewtopic.php?id=178625) on Arch Linux forums. The instruction `# systemctl enable wpa_supplicant@wlan0.conf` seemed to have caused the problem; the `.conf` part. | Remove `.conf`. That is, the name of the service has to be `# systemctl enable wpa_supplicant@wlp0s0.service`.
+| `systemctl start ...` | `wpa_supplicant[14261]: nl80211: kernel reports: Match already configured` | |
 
 # ResolveD
 

@@ -2,41 +2,40 @@
 * Friendly Elec [NanoPi R5C](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R5C)
 * 96rocks [Introduce Rockchip RK3568](https://www.96rocks.com/blog/2020/11/28/introduce-rockchip-rk3568/)
 * [Rockchip-Linux](https://github.com/rockchip-linux)
-* [Embedded Handbook/Bootloaders/Das U-Boot](https://wiki.gentoo.org/wiki/Embedded_Handbook/Bootloaders/Das_U-Boot#Building_U-boot_for_an_ARM64_Target)
 
-| Property          |
-| ----------------- | -------
-| Chipset           | Rockchip RK3568B2
-| CPU               | Quad-core ARM Cortex-A55 CPU, up to 2.0GHz (implements ARMv8.2-A 64-bit ISA)
-| RAM               | 4GB LPDDR4X - [Rayson RS1G32LF4 D2BDS-53BT - 2222NNPF7](https://www.lcsc.com/product-detail/SDRAM_Rayson-RS1G32LF4D2BDS-53BT_C2840160.html)
-| M.2 Wifi module   | RTL8822CE
+| Hardware           | Implementation
+| ------------------ | -------
+| Chipset            | Rockchip RK3568B2
+| CPU                | Quad-core ARM Cortex-A55 CPU, up to 2.0GHz (implements ARMv8.2-A 64-bit ISA)
+| RAM                | 4GB LPDDR4X - [Rayson RS1G32LF4 D2BDS-53BT - 2222NNPF7](https://www.lcsc.com/product-detail/SDRAM_Rayson-RS1G32LF4D2BDS-53BT_C2840160.html)
+| M.2 E-Key          | RTL8822CE integrated devices: Bluetooth 5.0 and Wireless (802.11ac/abgn)
 
 ## Light indicators
-Progress        | SYS LED(Red) | LAN LED(Green) | WAN LED(Green)
-| ------------- | ------------ | -------------- | --------------
-| Power On      |  Solid On    | Off            | Off
-| System Boot   |  Slow Flashing | Off          | Off
-| Installation in Progress     | Fast Flashing  | Off | Off
-| Installation Done | Slow Flashing | Solid On  | Solid On
+| Progress        | SYS LED(Red) | LAN LED(Green) | WAN LED(Green)
+| --------------- | ------------ | -------------- | --------------
+| Power On        |  Solid On    | Off            | Off
+| System Boot     |  Slow Flashing | Off          | Off
+| Installation in Progress | Fast Flashing | Off  | Off
+| Installation Done | Slow Flashing | Solid On    | Solid On
 
 ## Partition
 * Rockchip Wiki [Partitions#Default storage map](https://opensource.rock-chips.com/wiki_Partitions#Default_storage_map)
 
-Partition      | Start Sector        | Number of Sectors | Partition Size          | PartNum in GPT | Requirements
--------------- | ------------------- | ----------------- | ----------------------- | -------------- | ------------
-MBR            | 0        | 00000000 | 1      | 00000001 | 512       |     0.5 KiB |                |
-Primary GPT    | 1        | 00000001 | 63     | 0000003F | 32256     |    31.5 KiB |                |
-loader1        | 64       | 00000040 | 7104   | 00001bc0 | 4096000   | 3.90625 MiB | 1              | preloader (miniloader or U-Boot SPL)
-Vendor Storage | 7168     | 00001c00 | 512    | 00000200 | 262144    |     256 KiB |                | SN, MAC and etc.
-Reserved Space | 7680     | 00001e00 | 384    | 00000180 | 196608    |     192 KiB |                | Not used
-reserved1      | 8064     | 00001f80 | 128    | 00000080 | 65536     |      64 KiB |                | legacy DRM key
-U-Boot ENV     | 8128     | 00001fc0 | 64     | 00000040 | 32768     |      32 KiB |                |
-reserved2      | 8192     | 00002000 | 8192   | 00002000 | 4194304   |       4 MiB |                | legacy parameter
-loader2        | 16384    | 00004000 | 8192   | 00002000 | 4194304   |       4 MiB | 2              | U-Boot or UEFI
-trust          | 24576    | 00006000 | 8192   | 00002000 | 4194304   |       4 MiB | 3              | trusted-os like ATF, OP-TEE
-boot           | 32768    | 00008000 | 229376 | 00038000 | 117440512 |     112 MiB | 4              | kernel, dtb, extlinux.conf, ramdisk
-rootfs         | 262144   | 00040000 | -      | -        | -         |           - | 5              | Linux system
-Secondary GPT  | 16777183 | 00FFFFDF | 33     | 00000021 | 16896     |    16.5 KiB |
+| Partition      | Start Sector        | Number of Sectors | Partition Size          | PartNum in GPT | Requirements
+| -------------- | ------------------- | ----------------- | ----------------------- | -------------- | ------------
+| MBR            | 0        | 00000000 | 1      | 00000001 | 512       |     0.5 KiB |                |
+| Primary GPT    | 1        | 00000001 | 63     | 0000003F | 32256     |    31.5 KiB |                |
+| loader1        | 64       | 00000040 | 7104   | 00001bc0 | 4096000   | 3.90625 MiB | 1              | preloader (miniloader or U-Boot SPL)
+| Vendor Storage | 7168     | 00001c00 | 512    | 00000200 | 262144    |     256 KiB |                | SN, MAC and etc.
+| Reserved Space | 7680     | 00001e00 | 384    | 00000180 | 196608    |     192 KiB |                | Not used
+| reserved1      | 8064     | 00001f80 | 128    | 00000080 | 65536     |      64 KiB |                | legacy DRM key
+| U-Boot ENV     | 8128     | 00001fc0 | 64     | 00000040 | 32768     |      32 KiB |                |
+| reserved2      | 8192     | 00002000 | 8192   | 00002000 | 4194304   |       4 MiB |                | legacy parameter
+| loader2        | 16384    | 00004000 | 8192   | 00002000 | 4194304   |       4 MiB | 2              | U-Boot or UEFI
+| trust          | 24576    | 00006000 | 8192   | 00002000 | 4194304   |       4 MiB | 3              | trusted-os like ATF, OP-TEE
+| boot           | 32768    | 00008000 | 229376 | 00038000 | 117440512 |     112 MiB | 4              | kernel, dtb, extlinux.conf, ramdisk
+| rootfs         | 262144   | 00040000 | -      | -        | -         |           - | 5              | Linux system
+| Secondary GPT  | 16777183 | 00FFFFDF | 33     | 00000021 | 16896     |    16.5 KiB |
 
 Note #1
 * The original documentation calculated the "loader1" partition size of 4096000
@@ -73,7 +72,6 @@ Format boot and root.
 ## Boot loader
 * friendlyarm [sd-fuse_rk3568](https://github.com/friendlyarm/sd-fuse_rk3568)
 * Rockchip Wiki [Boot option](https://opensource.rock-chips.com/wiki_Boot_option)
-* Rockchip Wiki [U-Boot](https://opensource.rock-chips.com/wiki_U-Boot)
 
 There are two methods to boot Rockchip rk3568:
 * U-Boot with SPL, TPL
@@ -142,10 +140,12 @@ Part    Start LBA       End LBA         Name
 | eMMC       | U-boot      | U-boot
 
 ### U-boot (SPL, TPL)
-* U-Boot Board-specific doc [Rockchip](https://u-boot.readthedocs.io/en/latest/board/rockchip/rockchip.html)
 * Download [U-Boot](https://github.com/u-boot/u-boot)
+* Gentoo [Embedded Handbook/Bootloaders/Das U-Boot](https://wiki.gentoo.org/wiki/Embedded_Handbook/Bootloaders/Das_U-Boot#Building_U-boot_for_an_ARM64_Target)
+* Rockchip Wiki [U-Boot](https://opensource.rock-chips.com/wiki_U-Boot)
+* U-Boot Board-specific doc [Rockchip](https://u-boot.readthedocs.io/en/latest/board/rockchip/rockchip.html)
 
-Boot content and flow overview
+Boot content and flow overview.
 | Sector  | Partition     | File          | Content
 | ------- | ------------- | ------------- | -------
 | 0x40    | LOADER1_START | idbloader.img | u-boot-tpl.bin
@@ -252,7 +252,7 @@ The U-boot works with the OP-TEE error.
 * [Using upstream u-boot 2021.01](https://forum.odroid.com/viewtopic.php?t=41777)
 
 The method for building the Rockchip MiniLoader has not been confirmed. The
-notes are kept as documentation.
+notes are kept as notes for future use.
 
 Boot content and flow overview
 | Sector  | Partition     | File          | Content
@@ -409,7 +409,7 @@ The build output of interest:
 * `build/nanopi-rc5/arch/arm64/boot/dts/rockchip/rk3568-nanopi-r5c.dtb`
 * `build/nanopi-rc5/arch/arm64/boot/Image`
 
-As of writing (2024-04-01) the [ArchLinux Arm](Arch-inux-Arm) distribution is used.
+As of writing (2024-04-01) the [Arch Linux Arm](#arch-linux-arm) distribution is used.
 Attempting to boot with the compiled Image to ArchLinuxARM with and without
 `initramfs` fails.
 
@@ -428,43 +428,6 @@ label ArchLinux
 [   10.729327] platform fdc20000.syscon:io-domains: deferred probe pending: platform: wait for supplier /i2c@fdd40000/pmic@20/regulators/SWITCH_REG1
 [   10.730575] platform fe0a0000.hdmi: deferred probe pending: platform: wait for supplier /i2c@fdd40000/pmic@20/regulators/LDO_REG9
 ```
-#### Build modules
-* [Building External Modules](https://docs.kernel.org/kbuild/modules.html)
-
-1. cfg80211 - wireless configuration API (CFG80211)
-2. Generic IEEE 802.11 Networking Stack (mac80211) (MAC80211)
-3. Realtek 802.11ac wireless chips support (RTW88)
-4. Realtek 8822CE PCI wireless network adapter (RTW88_8822CE)
-
-```
-Realtek 8822CE PCI wireless network adapter (RTW88_8822CE)
-
-CONFIG_RTW88_8822CE:
-
-Select this option will enable support for 8822CE chipset
-
-802.11ac PCIe wireless network adapter
-
-Symbol: RTW88_8822CE [=n]
-Type : tristate
-Defined at drivers/net/wireless/realtek/rtw88/Kconfig:70
-Prompt: Realtek 8822CE PCI wireless network adapter
-Depends on: NETDEVICES [=y] && WLAN [=y] && WLAN_VENDOR_REALTEK [=y] && RTW88 [=n] && PCI [=y]
-Location:
--> Device Drivers
--> Network device support (NETDEVICES [=y])
--> Wireless LAN (WLAN [=y])
--> Realtek devices (WLAN_VENDOR_REALTEK [=y])
--> Realtek 802.11ac wireless chips support (RTW88 [=n])
--> Realtek 8822CE PCI wireless network adapter (RTW88_8822CE [=n])
-Selects: RTW88_CORE [=n] && RTW88_PCI [=n] && RTW88_8822C [=n]
-```
-
-In the build script:
-```
-make O=../build/nanopi-rc5 nanopi5_linux_defconfig modules
-```
-
 #### Build initramfs
 * Todo?
 
@@ -519,7 +482,7 @@ pacman-key --populate archlinuxarm
 ```
 
 #### System update
-Unmount the `/boot` because it could cause problems during the system update.
+Unmount the boot partition because it could cause problems during the system update.
 For example:
 
 * Conflicting with the existing DTB.
@@ -533,6 +496,8 @@ error: failed to commit transaction (not enough free disk space)
 Errors occurred, no packages were upgraded.
 ```
 
+If a previous boot directory exits (boot_YYYY-MM-DD) copy it to `boot` before update.
+
 Start the system update:
 * `pacman -Sy archlinux-keyring`
 * `pacman -Syy`
@@ -541,7 +506,7 @@ Start the system update:
 After the update is finished.
 
 1. Rename the boot directory. For example, boot_YYYY-MM-DD
-2. Re-mount the boot directory.
+2. Re-mount the boot partition.
 3. Copy the `rk3568-nanopi-r5c.dtb` from boot_YYYY-MM-DD to the mounted boot.
   * Ensure it is executable `chmod +x rk3568-nanopi-r5c.dtb`.
 4. Copy from boot_YYYY-MM-DD to the mounted boot.
@@ -551,8 +516,22 @@ After the update is finished.
 Exit `arch-chroot` and boot up!
 
 ##### `mkinitcpio`
-Cannot build mkinitcpio?
-* `mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k 6.8.2-1-aarch64-ARCH`
+* `/etc/mkinitcpio.d/linux-aarch64.preset` uses `/etc/mkinitcpio.conf`
+* `mkinitcpio -vc /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k 6.8.2-1-aarch64-ARCH`
+
+Disable hooks:
+* `consolefont`
+* `microcode`
+
+Debug (verbose output logged to file)
+* `mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k 6.8.2-1-aarch64-ARCH -v &> /tmp/mkinitcpio.log`
+
+Unknown error:
+```
+WARNING: errors were encountered during the build. The image may not be complete.
+error: command failed to execute correctly
+```
+The error did did not cause any problems during reboot.
 
 #### Install on MMC
 If intending to install on the MMC.
@@ -566,12 +545,82 @@ If intending to install on the MMC.
 2. Create new user account.
 3. Remove the default "alarm" account
 
+#### Network
+The module for RTL8822CE `rtw88_8822ce` should be installed.
+* `ls -la /usr/lib/modules/<version>/kernel/drivers/net/wireless/realtek/`
+
+The module requires:
+1. cfg80211 - wireless configuration API (CFG80211)
+  * `ls -la /usr/lib/modules/<version>/kernel/net/wireless/cfg80211/`
+2. Generic IEEE 802.11 Networking Stack (mac80211) (MAC80211)
+  * `ls -la /usr/lib/modules/<version>/kernel/net/mac80211/`
+3. Realtek 802.11ac wireless chips support (RTW88)
+  * `ls -la /usr/lib/modules/<version>/kernel/drivers/net/wireless/realtek/rtw88/`
+
+When the module is loaded the following dependencies are loaded:
+  * `cfg80211`
+  * `mac80211`
+  * `libarc4`
+  * `rtw88_8822c`
+  * `rtw88_core`
+  * `rtw88_pci`
+
+The module could conflict with the module `bluetooth`. On first boot the Bluetooth
+module was loaded but not `rtw88_8822ce`. If the module `rtw88_8822ce` is loaded
+first then it seems the Bluetooth module could be loaded after.
+* `/etc/modules-load.d/connectivity.conf`
+
+```
+# Load at boot
+
+# If the module `bluetooth` is loaded before then the wifi interface
+# is not started.
+
+rtw88_8822ce
+bluetooth
+
+```
+
+The `rfkill` list should return:
+```
+ID TYPE      DEVICE      SOFT      HARD
+ 0 bluetooth hci0   unblocked unblocked
+ 1 wlan      phy0   unblocked unblocked
+```
+
+
+The `lspci -k` should find at least the following PCI devices:
+```
+...
+0000:01:00.0 Network controller: Realtek Semiconductor Co., Ltd. RTL8822CE 802.11ac PCIe Wireless Network Adapter
+        Subsystem: Realtek Semiconductor Co., Ltd. RTL8822CE 802.11ac PCIe Wireless Network Adapter
+        Kernel driver in use: rtw_8822ce
+        Kernel modules: rtw88_8822ce
+...
+0001:01:00.0 Ethernet controller: Realtek Semiconductor Co., Ltd. RTL8125 2.5GbE Controller (rev 05)
+        Subsystem: Realtek Semiconductor Co., Ltd. RTL8125 2.5GbE Controller
+        Kernel driver in use: r8169
+        Kernel modules: r8169
+...
+0002:01:00.0 Ethernet controller: Realtek Semiconductor Co., Ltd. RTL8125 2.5GbE Controller (rev 05)
+        Subsystem: Realtek Semiconductor Co., Ltd. RTL8125 2.5GbE Controller
+        Kernel driver in use: r8169
+        Kernel modules: r8169
+```
+
+It has been observed that during reboot the wireless device has been lost.
+Additional reboots did not restore the device. Instead, after a "power off" and
+"power on" the device was found again.
+
+
 #### Troubleshoot
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
 | arch-chroot | `chroot: failed to run command ‘/bin/bash’: Exec format error` | Trying to change root to a different executable environment. For example, from x86-64 to aarch64 | `pacman -S  qemu-user-static-binfmt qemu-user-static` and `systemctl start systemd-binfmt` then `ls -la /proc/sys/fs/binfmt_misc` should list `qemu-aarch64`
 | boot | `"Bad ARM64 Image magic!"` | Either corrupt or compiled with wrong arch. For example, compiled as "arm" (32) instead of "arm64". |
 | `Retrieving file: /boot/Image` | `Skipping ArchLinux for failure retrieving kernel`<br />`Boot failed (err=-14)` | The path to the Image file. |
+| Building `initramfs` | `bsdtar: Failed to set default locale` | Unknown | In `/etc/locale-gen` uncomment `C.UTF-8=` and re-generate locals: `locale-gen`.
+
 
 #### Cannot mount root
 The error occurs when using the compiled kernel Image without an `initramfs-linux.img`.
@@ -591,20 +640,105 @@ mount /dev/sda2 new_root
 exit
 ```
 
-# R5S
-* Friendly Elec [NanoPi R5S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R5S)
-
-| Property          |
-| ----------------- | -------
-| Chipset           | Rockchip RK3568B2
-| CPU               | Quad-core ARM Cortex-A55 CPU, up to 2.0GHz (implements ARMv8.2-A 64-bit ISA)
-
-
-# Debug
-* [UART](uart.md)
+## Debug
+* [UART](uart)
 
 The level signal is 3.3V.
 
 1. GND (USB) to GND (board, closest to USB-C power)
 2. RX  (USB) to TX  (board, after GND)
-2. TX  (USB) to RX  (board, after TX)
+3. TX  (USB) to RX  (board, after TX)
+
+# R5S
+* Friendly Elec [NanoPi R5S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R5S)
+
+| Hardware          | Implementation
+| ----------------- | -------
+| Chipset           | Rockchip RK3568B2
+| CPU               | Quad-core ARM Cortex-A55 CPU, up to 2.0GHz (implements ARMv8.2-A 64-bit ISA)
+| M.2 M-Key 2280    |
+| UART 3 Pin 2.54mm | For debugging.
+
+The R5S setup follows the R5C setup:
+* [Light indicators](#light-indicators)
+* [Partition](#partition)
+* [Boot Loader](#boot-loader)
+  * [U-boot (SPL, TPL)](#u-boot-spl-tpl)
+    * [Boot configuration](#boot-configuration)
+* [OS](#os)
+
+## Debug
+* [UART](uart)
+
+The level signal is 3.3V.
+
+1. GND (USB) to GND (board, pin #1, closest to USB-C power)
+2. TX  (USB) to RX  (board, pin #2)
+3. RX  (USB) to TX  (board, pin #3)
+
+"[Wikipedia: Pin header § Pin numbering](https://en.wikipedia.org/wiki/Pin_header#Pin_numbering)
+In absence of a pin 1 designation on the header, if a designation is missing
+from the header, the PCB may have a marking indicating orientation (historically,
+the solder pad around the hole of pin 1 of a THD header is often square rather
+than round).
+"
+
+# Debug
+
+## Kernel crash
+The system crashes if `wpa_supplicant` and `hostapd` is started together and
+* [[Seems to be a bug]](https://github.com/rtlwifi-linux/rtk_wifi_driver_rtl8822ce/issues/3)
+
+Tried
+* All acceptable channels.
+* Disabling kernel module `bluetooth`.
+* Using `wpa_supplicant` as a host AP.
+* Blocking the `rtw88_8822ce` and manually loading it seemingly worked, but
+  `hostapd` did not work, and attempting to debug it `/bin/hostapd -dd...`
+  caused the system to collapse.
+
+```
+[root@host ~]# [   56.244698] Unable to handle kernel paging request at virtual address ffff800087630522
+[   56.245522] Mem abort info:
+[   56.245814]   ESR = 0x0000000096000021
+[   56.246178]   EC = 0x25: DABT (current EL), IL = 32 bits
+[   56.246685]   SET = 0, FnV = 0
+[   56.247005]   EA = 0, S1PTW = 0
+[   56.247312]   FSC = 0x21: alignment fault
+[   56.247697] Data abort info:
+[   56.247990]   ISV = 0, ISS = 0x00000021, ISS2 = 0x00000000
+[   56.248512]   CM = 0, WnR = 0, TnD = 0, TagAccess = 0
+[   56.249006]   GCS = 0, Overlay = 0, DirtyBit = 0, Xs = 0
+[   56.249513] swapper pgtable: 4k pages, 48-bit VAs, pgdp=0000000003fd2000
+[   56.250160] [ffff800087630522] pgd=10000000effff003, p4d=10000000effff003, pud=10000000efffe003, pmd=1000000005894003, pte=00680000f4200713
+[   56.251359] Internal error: Oops: 0000000096000021 [#1] PREEMPT SMP
+[   56.251957] Modules linked in: 8021q garp mrp stp llc rtc_hym8563 snd_soc_simple_card snd_soc_simple_card_utils rockchip_thermal phy_rockchip_naneng_combphy dw_wdt rockchip_saradc hantro_vpu v4l2_vp9 rockchip_rga v4l2_h264 rk817_charger v4l2_mem2mem videobuf2_dma_sg videobuf2_dma_contig videobuf2_memops videobuf2_v4l2 snd_soc_rk817 rk805_pwrkey snd_soc_rockchip_i2s_tdm btusb rtc_rk808 btrtl videodev videobuf2_common btbcm snd_soc_hdmi_codec mc btintel r8169 bluetooth ecdh_generic ecc rtw88_8822ce rtw88_8822c rtw88_pci rtw88_core mac80211 cfg80211 rfkill libarc4 loop fuse nfnetlink dw_hdmi_cec dw_hdmi_i2s_audio display_connector gpio_keys rockchipdrm drm_dma_helper analogix_dp dw_mipi_dsi panfrost drm_shmem_helper dw_hdmi gpu_sched cec rc_core
+[   56.258223] CPU: 2 PID: 11 Comm: kworker/u8:0 Not tainted 6.8.2-1-aarch64-ARCH #1
+[   56.258948] Hardware name: FriendlyElec NanoPi R5C (DT)
+[   56.259451] Workqueue: phy0 rtw_c2h_work [rtw88_core]
+[   56.259997] pstate: 60400009 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[   56.260694] pc : rtw_pci_read32+0x10/0x28 [rtw88_pci]
+[   56.261253] lr : rtw_core_enable_beacon+0x64/0xf0 [rtw88_core]
+[   56.261930] sp : ffff800082cb3ce0
+[   56.262284] x29: ffff800082cb3ce0 x28: 0000000000000000 x27: 0000000000000000
+[   56.262987] x26: ffff000000411028 x25: ffff00000048d300 x24: ffff000009f9de40
+[   56.263673] x23: ffff000009f9de58 x22: ffff0000112671f8 x21: 0000000000000000
+[   56.264356] x20: 0000000000000001 x19: ffff000011261fc0 x18: 0000000000000000
+[   56.265045] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[   56.265727] x14: ffff000000535800 x13: 00000000000000a1 x12: ffff80008261ea08
+[   56.266413] x11: 0000000000000001 x10: 0000000000000af0 x9 : ffff800082cb3d40
+[   56.267096] x8 : 0000000000000005 x7 : ffff80007ae482b8 x6 : 00000000000000ff
+[   56.267780] x5 : 0000000000004c00 x4 : 0000000000000000 x3 : 0000000000005658
+[   56.268467] x2 : 0000000000005658 x1 : 0000000000000522 x0 : ffff800087630522
+[   56.269151] Call trace:
+[   56.269393]  rtw_pci_read32+0x10/0x28 [rtw88_pci]
+[   56.269868]  rtw_hw_scan_chan_switch+0x140/0x14c [rtw88_core]
+[   56.270464]  rtw_fw_c2h_cmd_handle+0x1e0/0x1e8 [rtw88_core]
+[   56.271036]  rtw_c2h_work+0x4c/0x7c [rtw88_core]
+[   56.271510]  process_one_work+0x148/0x25c
+[   56.271906]  worker_thread+0x2b4/0x3cc
+[   56.272278]  kthread+0xf4/0x100
+[   56.272591]  ret_from_fork+0x10/0x20
+[   56.272947] Code: d28acb02 8b020000 f956dc00 8b214000 (b9400000)
+[   56.273530] ---[ end trace 0000000000000000 ]---
+```

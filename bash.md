@@ -54,3 +54,7 @@ $ rename --version
 rename from util-linux 2.30.2
 $ rename .jpeg .jpg *
 ```
+
+# Debug
+* [bash_strict_mode.md](https://gist.github.com/mohanpedala/1e2ff5661761d3abd0385e8223e16425?permalink_comment_id=3935570)
+* `set -euxo pipefail`

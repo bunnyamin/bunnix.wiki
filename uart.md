@@ -1,5 +1,5 @@
 # UART
-* [Screen](https://archlinux.org/packages/community/x86_64/screen/) - Full-screen window manager that multiplexes a physical terminal
+* [Screen](https://archlinux.org/packages/extra/x86_64/screen/) - Full-screen window manager that multiplexes a physical terminal
 
 # Physical connection
 Print information on available serial ports:

@@ -1,4 +1,5 @@
 # Configuration
+* [SystemD](systemd)
 
 * If a network is hidden and the interface has to automatically connect to it
   then the section `network` must have `scan_ssid=1`.
@@ -18,12 +19,23 @@ Observed in `Zsh`. If password contains `\x` or `$x` then `wpa_passphrase` will 
 | ----- | ----- | ------
 | `Failed to connect to non-global ctrl_ifname: wlp0s0 error: No such file or directory` | | Add `ctrl_interface=/var/run/wpa_supplicant` in the beginning of the [/etc/wpa_supplicant/default.conf](../blob/master/fhs/etc/wpa_supplicant/default.conf).
 
-# SystemD
+# AP
+WPA supplicant can serve as an access point.
 
-* `systemctl enable wpa_supplicant@wlp0s0.service`
+```
+#ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=wheel
+ctrl_interface=/run/wpa_supplicant
 
-| Event | Error | Cause | Remedy
-| ----- | ----- | ----- | ------
-| `systemctl start ...` | `sys-subsystem-net-devices-wlp0s0.device: Job sys-subsystem-net-devices-wlp0s0.device/start timed out.`<br/>`Timed out waiting for device /sys/subsystem/net/devices/wlp0s0.`<br/>`Dependency failed for WPA supplicant daemon (interface-specific version).`<br/>`wpa_supplicant@wlp0s0.conf.service: Job wpa_supplicant@wlp0s0.conf.service/start failed with result 'dependency'.`<br/>`sys-subsystem-net-devices-wlp0s0.device: Job sys-subsystem-net-devices-wlp0s0.device/start failed with result 'timeout'` | Followed [answer](https://bbs.archlinux.org/viewtopic.php?pid=1393759#p1393759) by WonderWoofy to question [Managing WPA wireless with systemd-networkd ?](https://bbs.archlinux.org/viewtopic.php?id=178625) on Arch Linux forums. The instruction `# systemctl enable wpa_supplicant@wlan0.conf` seemed to have caused the problem; the `.conf` part. | Remove `.conf`. That is, the name of the service has to be `# systemctl enable wpa_supplicant@wlp0s0.service`.
-| `systemctl start ...` | `wpa_supplicant[14261]: nl80211: kernel reports: Match already configured` | |
+# Enable changes from wpa_cli, wpa_gui.
+update_config=0
 
+country=US
+network={
+  ssid="testAP"
+  mode=2
+  key_mgmt=WPA-PSK
+  psk="test123456789"
+  frequency=5765
+}
+
+```

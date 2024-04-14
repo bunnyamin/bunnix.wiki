@@ -2,14 +2,14 @@
 
 | Command | Example | Comment
 | ------- | ------- | -------
-| Home directory, change for user | `usermod -d /newhome/username username`
-| Home directory, change for root | Edit `/etc/passwd` and change `root:x:0:0:root:/root:/usr/bin/bash` to `root:x:0:0:root:/new/root/home:/usr/bin/bash`
 | Group. add user | `# usermod -aG <GROUP NAME> <USER NAME>`
 | Group, add user | `# gpasswd -a <USER NAME> <GROUP NAME>`
 | Group, create | `# groupadd <GROUP NAME>`
 | Group, remove user| `gpasswd --delete <USER NAME> <GROUP NAME>`
 | Group, show a specific user's groups | `# groups <USER NAME>`
 | Group, show all groups | `# cat /etc/group`
+| Home directory, change for user | `usermod -d /newhome/username username`
+| Home directory, change for root | Edit `/etc/passwd` and change `root:x:0:0:root:/root:/usr/bin/bash` to `root:x:0:0:root:/new/root/home:/usr/bin/bash`
 | Password, assign or change for user | `passwd <USER NAME>` | User includes "root".
 | Root, create alias | `useradd --non-unique -uid 0 -gid 0 --no-user-group -d /path/to/admin/ -M admin` | For example, when a different directory is needed for system administrative purposes.
 | User, add | `# useradd -m -g users -G wheel <USER NAME>`

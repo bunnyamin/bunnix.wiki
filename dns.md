@@ -104,16 +104,17 @@ were `resolv.conf` is a symbolic link.
 SystemD Resolved is a service that provides network name resolution to local applications.
 
 Enable and start service:
-* `systemctl enable systemd-resolved.service`
-* `systemctl start systemd-resolved.service`
+* `systemctl enable --now systemd-resolved`
+* Where `--now` in the context equals to `systemctl start systemd-resolved`
 
 Configuration file for DNS:
 * `/etc/systemd/resolved.conf`
 * `DNS=100.00.00.100 101.00.00.101 ... ` - Assign DNS
 * `FallbackDNS=` - Disable Fallback DNS
 
-Make a symbolic link for `/etc/resolv.conf`
-* `ln -rsf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`
+~~Make a symbolic link for `/etc/resolv.conf`~~
+* ~~`ln -rsf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`~~
+Not necessary, restart `systemd-resolved` and `resolv.conf` should be updated.
 
 Information about DNS:
 * `resolvectl`
