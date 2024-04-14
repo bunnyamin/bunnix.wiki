@@ -252,7 +252,7 @@ The U-boot works with the OP-TEE error.
 * [Using upstream u-boot 2021.01](https://forum.odroid.com/viewtopic.php?t=41777)
 
 The method for building the Rockchip MiniLoader has not been confirmed. The
-notes are kept as notes for future use.
+notes are kept for future use.
 
 Boot content and flow overview
 | Sector  | Partition     | File          | Content
@@ -410,8 +410,8 @@ The build output of interest:
 * `build/nanopi-rc5/arch/arm64/boot/Image`
 
 As of writing (2024-04-01) the [Arch Linux Arm](#arch-linux-arm) distribution is used.
-Attempting to boot with the compiled Image to ArchLinuxARM with and without
-`initramfs` fails.
+Attempting to boot with the compiled Image to ArchLinuxARM fails, regardless
+if its `initramfs` is used or not.
 
 ```
 label ArchLinux
@@ -452,8 +452,17 @@ label ArchLinux
     * `Image.gz` loads but fails at root mount?
   * `initramfs-linux.img`
 8. Copy or create the `extlinux/extlinux.conf`
-9. `unmount /mnt/boot`
-10. `unmount /mnt`
+9. `arch-chroot /mnt` and
+   * [Basic system configuration](#basic-system-configuration)
+   * [Initialize key ring](#initialize-key-ring)
+   * [System update](#system-update)
+   * Install necessary packages, for example for compiling, networking.
+10. If intending to install on the MMC.
+    * Copy the `u-boot-rockchip.bin` and `rkbintools`
+    * Copy `ArchLinuxARM-aarch64-latest.tar` or ensure that `rsync` is installed
+      and `rsync -avxHAXhn --exclude='/mnt' / /mnt` the installed OS.
+11. `unmount /mnt/boot`
+12. `unmount /mnt`
 
 The system should boot.
 * User account and password: alarm
@@ -461,8 +470,6 @@ The system should boot.
 
 #### Basic system configuration
 A minimal configuration to expand depending on additional functional requirements.
-
-* `arch-chroot /mnt`
 
 | file | package | configure
 | ---- | ------- | ---------
@@ -473,6 +480,8 @@ A minimal configuration to expand depending on additional functional requirement
 | `/etc/locale.conf` | (base) | Add locale, for example, `LANG=en_US.UTF-8`.
 | `/etc/locale.gen`  | (base) | Uncomment locale in `locale.gen` and generate [locale.conf](../blob/master/fhs/etc/locale.conf) and resources in `/usr/lib/locale` with `locale-gen`. Remember, any additional language later assigned requires to be uncommented in the `locale.gen` and `locale-gen` re-generated.
 | [/etc/vconsole.conf](../blob/master/fhs/etc/vconsole.conf) | (base) | Add keyboard [loadkeys keymap](keyboard#loadkeys) as `KEYMAP`.
+
+* Install `rsync` if intending to [install on MMC](#install-on-mmc).
 
 #### Initialize key ring
 
@@ -532,13 +541,6 @@ WARNING: errors were encountered during the build. The image may not be complete
 error: command failed to execute correctly
 ```
 The error did did not cause any problems during reboot.
-
-#### Install on MMC
-If intending to install on the MMC.
-* Copy the `u-boot-rockchip.bin` and `rkbintools`
-* Install `rsync`
-  * `rsync -avxHAXhn --exclude='/mnt' / /mnt`
-* Install necessary packages, for example for compiling, networking.
 
 #### On login
 1. Change the root password.
