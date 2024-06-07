@@ -111,7 +111,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | package | description
 | ------- | -----------
 | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Client/server implementation of the [TFTP](tftp) protocol that implements RFCs [1350](https://tools.ietf.org/html/rfc1350), [2090](https://tools.ietf.org/html/rfc2090), [2347](https://tools.ietf.org/html/rfc2347), [2348](https://tools.ietf.org/html/rfc2348), and [2349](https://tools.ietf.org/html/rfc2349).
-| [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | A [DHCP server](dhcpd), client, and relay agent.
+| ~~[dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/)~~ | ~~A [DHCP server](dhcpd), client, and relay agent.~~ `systemd-networkd` is now preferred because it was easier to configure.
 | [mkinitcpio-nbd](https://aur.archlinux.org/packages/mkinitcpio-nbd/) | [mkinitcpio](mkinitcpio) hook to boot from a NBD (Network Block Device).
 | [mkinitcpio-nfs-utils](https://www.archlinux.org/packages/core/x86_64/mkinitcpio-nfs-utils/) | `ipconfig` and `nfsmount` tools for [NFS](nfs) root support in [mkinitcpio](mkinitcpio). Necessary for [NFS](nfs) client.
 | [nbd](https://www.archlinux.org/packages/community/x86_64/nbd/) | Tools for network block devices, allowing you to use remote block devices over `TCP/IP`. Necessary for the server and the client [mkinitcpio hook nbd](mkinitcpio#nbd).
@@ -289,7 +289,6 @@ Assuming network configuration:
    4. Configure boot loader:
       * [Grub](grub)
       * [Uboot](uboot)
-      * If the client hardware has two or more network devices then it has been observed that the order in which they are selected could change between each boot. Therefore, manually assign the device to be used, e.g. `:::::eth1:dhcp`.
 3. Configure [SystemD NetworkD](systemd#networkd)
    * Configure network for 2 or more static interfaces.
    * Ping the IP addresses to confirm that they work.
@@ -301,7 +300,6 @@ Assuming network configuration:
 #### Verify configuration
 * `systemctl status systemd-networkd`
 * `systemctl status atftpd`
-* `systemctl status dhcpd4`
 * `systemctl status nfs-server`
 
 ### Package summary
@@ -310,7 +308,7 @@ Assuming network configuration:
 | ----- | ------- | ---------
 | [/etc/conf.d/atftpd](../blob/master/fhs/etc/conf.d/atftpd) | [atftp](https://www.archlinux.org/packages/community/x86_64/atftp/) | Provide the [TFTP](tftp#directory) directory. Assign `--group nobody` to `ATFTPD_ARGS` because atftpd defaults to `nogroup` and Arch Linux uses `nobody`.
 | ~~`/etc/conf.d/nfs-common.conf`~~ | | The [nfs-common.conf](nfs#nfs-commonconf) is not necessary.
-| [/etc/dhcpd.conf](../blob/master/fhs/etc/dhcpd.conf) | [dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/) | Enable and start [DHCPD](dhcpd) for IPv4 `systemctl enable dhcpd4` and `systemctl start dhcpd4`.
+| ~~[/etc/dhcpd.conf](../blob/master/fhs/etc/dhcpd.conf)~~ | ~~[dhcp](https://www.archlinux.org/packages/extra/x86_64/dhcp/)~~ | ~~Enable and start [DHCPD](dhcpd) for IPv4 `systemctl enable dhcpd4` and `systemctl start dhcpd4`.~~ `systemd-networkd` is now preferred because it was easier to configure.
 | [/etc/exports](../blob/master/fhs/etc/exports) | [nfs-utils](https://www.archlinux.org/packages/core/x86_64/nfs-utils/) | Declare [NFS exports](nfs#exports) of directories. Enable and start `systemctl enable nfs-server` and `systemctl start nfs-server` includes, amongst other services, `rpc.idmapd` and `rpc-mountd`, or start them specifically `# systemctl start nfs-idmapd nfs-mountd`.
 | `/etc/hostname` | (base) | The server hostname.
 | [/etc/hosts](../blob/master/fhs/etc/hosts) | (base) | Associate server and client IP addresses with hostnames and domains for the local [network](network).
