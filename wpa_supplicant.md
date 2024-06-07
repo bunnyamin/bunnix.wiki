@@ -4,8 +4,10 @@
 * If a network is hidden and the interface has to automatically connect to it
   then the section `network` must have `scan_ssid=1`.
 
-## Gotcha
-Observed in `Zsh`. If password contains `\x` or `$x` then `wpa_passphrase` will interpret `\x` as escaped and `$x` as a variable and print its value. Escape all special characters, that is, `\\x` and \$x`.
+## Note
+Observed in `Zsh`. If password contains `\x` or `$x` then `wpa_passphrase`
+will interpret `\x` as escaped and `$x` as a variable and print its value.
+Escape all special characters, that is, `\\x` and \$x`.
 
 # CLI
 
@@ -39,3 +41,19 @@ network={
 }
 
 ```
+
+```
+wlp0s0_ap: EAPOL-4WAY-HS-COMPLETED a1:b2:c3:d4:e5:f6
+wlp0s0_ap: AP-STA-DISCONNECTED a1:b2:c3:d4:e5:f6
+wlp0s0_ap: AP-STA-CONNECTED a1:b2:c3:d4:e5:f6
+wlp0s0_ap: EAPOL-4WAY-HS-COMPLETED a1:b2:c3:d4:e5:f6
+wlp0s0_ap: AP-STA-DISCONNECTED a1:b2:c3:d4:e5:f6
+wlp0s0_ap: AP-STA-CONNECTED a1:b2:c3:d4:e5:f6
+wlp0s0_ap: EAPOL-4WAY-HS-COMPLETED a1:b2:c3:d4:e5:f6
+wlp0s0_ap: AP-STA-DISCONNECTED a1:b2:c3:d4:e5:f6
+wlp0s0_ap: AP-STA-CONNECTED a1:b2:c3:d4:e5:f6
+wlp0s0_ap: EAPOL-4WAY-HS-COMPLETED a1:b2:c3:d4:e5:f6
+```
+
+Possible cause: low power
+

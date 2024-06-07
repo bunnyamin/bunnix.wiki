@@ -165,6 +165,8 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [cryptsetup](https://www.archlinux.org/packages/core/x86_64/cryptsetup/) | Userspace setup tool for transparent encryption of block devices using `dm-crypt` ([cryptsetup](cryptsetup)).
 | [man-db](https://www.archlinux.org/packages/core/x86_64/man-db/) | A utility for reading man pages.
 | [nano](https://www.archlinux.org/packages/core/x86_64/nano/) | Pico editor clone with enhancements.
+| [pciutils](https://archlinux.org/packages/core/x86_64/pciutils/) | PCI bus configuration space access library and tools
+| [usbutils](https://archlinux.org/packages/core/x86_64/usbutils/) | A collection of USB tools to query connected USB devices
 | [xterm](https://www.archlinux.org/packages/extra/x86_64/xterm/) | X Terminal Emulator.
 
 ### Network
@@ -216,9 +218,7 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [qemu-base](https://archlinux.org/packages/extra/x86_64/qemu-base/) | QEMU without GUI. Prior to Qemu 7.0 the package was named [Qemu (headless)](https://www.archlinux.org/packages/extra/x86_64/qemu-headless/).
 | [qemu-common](https://archlinux.org/packages/extra/x86_64/qemu-common/) | A generic and open source machine emulator and virtualizer. Package named as of Qemu 7.0.
 
-
 # Configuration
-
 * [printer](printer)
 * [scanner](scanner)
 
@@ -242,7 +242,7 @@ A minimal configuration to expand depending on additional functional requirement
 ## `bumblebee`
 Expanded from the [basic configuration](#basic), [xorg](#xorg).
 
-`GeForce 650M`
+### `GeForce 650M`
 
 1. Add regular user to bumblebee group `# gpasswd -a <USER> bumblebee`.
 2. Enable bumblebee service `# systemctl enable bumblebeed`.
@@ -273,63 +273,30 @@ Assuming network configuration:
     CLIENT 3 NETWORK DEVICE (3) IP         : 192.168.3.102/24
     CLIENT ...
 
-### NFS
 1. Recommended packages:
    * `arch-install-scripts` to install Arch Linux for the clients.
    * `tcpdump` to debug network traffic.
    * `wireshark-cli` to debug network traffic.
-2. Configure network for 2 or more static interfaces:
-   1. Configure [systemd-networkd](systemd#networkd).
-   2. Ping the IP addresses.
-3. Configure the DNS [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf).
-4. Configure [/etc/conf.d/atftpd](../blob/master/fhs/etc/conf.d/atftpd):
-   1. Enable logging to file. Recommended to disable when the ATFTP server has been proparly configured.
-   2. Test (optional):
-      * Verify connection to server `nc -uvz 192.168.0.101 69`. If the `u` (`UDP`) parameter is not assigned then `nc` assumes `t` (`TCP`), and the respons could be `<HOST.LOCALDOMAIN> <IP> <PORT> (tftp) Connection refused` because ATFTPD uses `UDP`.
-      * Display all the sockets on the server (`a`) in numeric values (`n`) and if they are *listining* (`l`) or have a processes using them (`p`) `ss -alnp`.
-      * Boot up the client computer, which attempts to download the bootloader. It will fail, and the attempt should be logged in assigned logfiler, e.g. `/var/atftpd.log`.
-   3. Install and configure the bootlader, e.g. [grub netboot](grub#netboot).
-      * Ensure that the owner to the files are "nobody" `chown -R nobody:nobody` with `rw` permission to owner (`6`). execute and read (`5`) for other users `chmod -R 655`.
-   4. Enable `systemctl enable atftpd`.
-   5. Test:
-      * Boot up the client computer, which attempts to download the bootloader. It should succeed and, for Grub, enter "rescue mode", and if necessary to debug, use cmd `set` to list environment variables and their values.
-      * If error `no DNS servers configured.` then probably because the DCHP server is not set up, which is the next step; the error requires that the `next-server <DNS IP>;`.
-5. Configure [/etc/dhcpd.conf](../blob/master/fhs/etc/dhcpd.conf):
-   1. This step requires the `MAC` address of each network device. The information could be available in `BIOS` or `UEFI`.
-   2. Enable `systemctl enable dhcpd4` (`IPv4`).
-   3. Test:
-      * Verify that the DHCP server is listening on port `67`, e.g. `ss -aln | grep -w 67`.
-6. Configure [/etc/nftables/router.conf](../blob/master/fhs/etc/nftables/router.conf):
-   1. Enable IP forwarding `/etc/sysctl.d/30-ipforward.conf`.
-   2. Ensure port (`2049`) is open for NFS server.
-   3. Enable `systemctl enable nftables` (`IPv4`).
-7. Install and configure the client OS:
+2. Install and configure the client OS on Server:
    1. [basic configuration](#basic)
-   2. Create a [mkinitcpio for NFS](mkinitcpio#nfs), e.g. [mkinitcpio.netboot.nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf).
+   2. Create a [mkinitcpio for NFS](mkinitcpio#nfs), for example [mkinitcpio.netboot.nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf).
       * Build the new image `mkinitcpio -c /etc/mkinitcpio.netboot.nfs.conf -k 5.8.14-arch1-1 -g /boot/initramfs-linux.nfs.img`.
       * Ensure that the `initramfs` is
-        * small, no more than around 50MiB, because if it is too large then the connection to `ATFTP` could be dropped with `error: timeout reading netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump), and
+        * small, no more than around 50MiB, because if it is too large then the
+          connection to `TFTP` could be dropped with `error: timeout reading netboot/initramfs-linux.nfs.img` (atftpd.log), `ICMP enp0s0.localdomain udp port 46503 unreachable, length 40` (tcpdump), and
         * allowed to be read otherwise `ATFTP` returns error `File netboot/initramfs-linux.nfs.img not found`.
    3. Create a symbolic link from the client `/boot/` to the `/srv/tftp/netboot/` directory. The boot files have to be in the `TFTP` search path.
-   4. Configure [Grub](grub)
+   4. Configure boot loader:
+      * [Grub](grub)
+      * [Uboot](uboot)
       * If the client hardware has two or more network devices then it has been observed that the order in which they are selected could change between each boot. Therefore, manually assign the device to be used, e.g. `:::::eth1:dhcp`.
-   5. Test:
-      * The bootup should find `vmlinuz-linux` and `initramfs` but fail as the NFS is not set up.
-8. Configure [NFS](nfs):
-   1. Add path to directories to share in [/etc/exportfs](../blob/master/fhs/etc/exports).
-   2. Disable ID mapping.
-   3. Enable `systemctl status nfs-server`.
-   4. Test:
-      * Verify that the paths are being exported `exportfs`.
-      * Verify open ports `rpcinfo -p`.
-      * Verify that the server port is open `nc -vz <ip> 2049` or `ss -aln`.
-      * Verify domain on client and server `nfsidmap -d`, however, not necessary if `idmapping` is disabled.
-      * Boot up another technical environment that has `showmount` and other necessary programs installed, e.g. the installed client or an OS on USB.
-        * Verify that the paths are being exported and are reachable from remote computer `showmount -e <SERVER IP>`.
-        * Verify that the share can be mounted `mount.nfs4 -v <SERVER IP>:/path /mnt`.
-        * Verify that the client has established a connection to the server `ss -alp | grep :nfs` or `ss -ntp | grep 2049`.
-        * If error `Network is unreachable`, ensure that the network devices are up, NFtables allowes connection to the NFS port, and the *client* IP is assigned in `/etc/exports` and *server* IP is assigned as mount address.
-        * If error `No such file or directory`, ensure that the export paths are correctly requested.
+3. Configure [SystemD NetworkD](systemd#networkd)
+   * Configure network for 2 or more static interfaces.
+   * Ping the IP addresses to confirm that they work.
+4. Configure [DNS](dns)
+   * [/etc/resolvconf.conf](../blob/master/fhs/etc/resolvconf.conf).
+5. Configure [TFTP](tftp)
+6. Configure [NFS](nfs)
 
 #### Verify configuration
 * `systemctl status systemd-networkd`
@@ -447,6 +414,7 @@ Careful, read all instructions before upgrade:
 
 ## Custom `mkinitcpio`
 If Linux boot depends on a custom `initramfs` image, then manually update the mkinitcpio accordingly before restarting the system after system upgrade.
+* Ensure that resulting image file is readable `chmod +r`
 * [portable.conf](../blob/master/fhs/etc/mkinitcpio.portable.conf)
 * [nfs.conf](../blob/master/fhs/etc/mkinitcpio.netboot.nfs.conf)
 
@@ -475,5 +443,6 @@ If problems occur at the boot up stage then add the arguments `debug` amd `ignor
 | `pacman -S <package>` | `error: failed to init transaction (unable to lock database)`<br/>`error: could not lock database: File exists`<br/>`if you're sure a package manager is not already running, you can remove /var/lib/pacman/db.lck` | | | Remove file `rm /var/lib/pacman/db.lck`.
 | `pacman -Syu` | `Failed to sync all databases` (unable to lock database) | Database corruption or failure to close the database. For example, due to power failure during system update. | Cannot resume update | `rm /var/lib/pacman/db.lck`
 | `checking keys in keyring`<br/>`downloading required keys...` | `error: key "CEB167EFB5722BD6" could not be looked up remotely`<br/>`error: required key missing from keyring`<br/>`error: failed to commit transaction (unexpected error)`<br/>`Errors occurred, no packages were upgraded.` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
-
+| `pacman` | `pacman error: duplicated database entry ...` | Two or more packages are stored in `/var/lib/pacman/local/` | | Remove the older packages `rm -r /var/lib/pacman/local/<PACKAGE>`
+| `pacman` | `<PACKADE> ... exist on filesystem` | | | `pacman -S --overwrite \* <PACKAGE NAME>`
 

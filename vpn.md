@@ -1,4 +1,45 @@
 # NordVPN
+## WireGuard
+* WireGuard package `wireguard-tools`
+
+As of 2024 the "private key" can be retrieved using an "Access token" from the
+NordVPN web page "Services: NordVPN: Manual setup".
+
+1. Copy the Access token
+2. Retrieve credentials `curl -s -u token:<ACCESS_TOKEN> https://api.nordvpn.com/v1/users/services/credentials`
+3. The JSON key `nordlynx_private_key` holds the private key.
+   * Note: The private key had an escape character (backslash), which is an
+     invalid Base-64 character. Remove if any.
+4. Copy the IP and public key from an appropriate server
+   * https://github.com/azinchen/nordvpn/blob/master/COUNTRIES.md
+   * `https://api.nordvpn.com/v1/servers?filters[country_id]=<ID>&filters[servers_technologies][identifier]=wireguard_udp&limit=3`
+5. Configure the network
+   * [systemd-networkd](systemd#WireGuard)
+6. If firewall, allow traffic from and to the WireGuard interface.
+7.  Print information about the WireGuard configuration:
+    * `wg` or `wg show`
+    *  Confirm `latest handshake` was made.
+
+# Debug and test
+Enable logging:
+* `echo module wireguard +p > /sys/kernel/debug/dynamic_debug/control`
+  It is enabled until reboot.
+* Print information:
+  * `dmesg -wH | grep wireguard`
+  * `journalctl -kf | grep wireguard`
+
+Test if tunnel is established:
+* `ping -c3 10.5.0.1` (the gateway)
+
+#### Error, problem, troubleshooting
+
+| Event | Error | Cause | Consequence | Remedy
+| ----- | ----- | ----- | ----------- | ------
+| Network traffic | `Destination Host Unreachable` | Provided the base network was setup correctly, the error is most likely caused by strict firewall rules. | Ensure the IP and, or port used for the traffic is not blocked.
+| ping | `ping: sendmsg: Required key not available` | The `AllowedIPs` is invalid | Traffic is not routed. No handshake is made. | The traffic in the network is not a sub-net of the allowed IPs. For example, allowed IP `10.0.0.0/8` does not capture `192.168.0.0/16`.
+| log message | `No peer has allowed IPs matching 192.168.1.101` | The `AllowedIPs` is invalid | Traffic is not routed. No handshake is made. | The traffic in the network is not a sub-net of the allowed IPs. For example, allowed IP `10.0.0.0/8` does not capture `192.168.0.0/16`.
+| handshake | `Handshake for peer <N> (<IP:PORT>) did not complete after 5 seconds, retrying (try 2)` | The network has two or more gateways. | The traffic is sent to the wrong gateway. | Remove the redundant gateway.
+
 ## Linux CLI
 ### Basic usage
 * Connect to NordVPN server:

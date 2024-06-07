@@ -18,8 +18,16 @@ Is the devices is controlled by hardware (hard) or a program (soft): `rfkill lis
         Soft blocked: no
         Hard blocked: no
 ```
+# Kernel options
+* `module_name.parameter_name=parameter_value`
 
-# Block modules
+# List modules
+* `modprobe -c`
+
+# Load module
+* `echo 'module' > /etc/modules-load.d/name.conf`
+
+## Block modules
 * `/etc/modprobe.d/blacklist.conf`
 
 Prevent a module from being loaded either as:

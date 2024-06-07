@@ -3,11 +3,13 @@
 
 | Command | Example
 | ------- | -------
-| Scan internet Access Points | `# iw dev <DEVICE> scan \| less`
+| Scan AP | `# iw dev <DEVICE> scan \| less`
+| Scan AP with hidden SSID | `iw dev wlp0s0 scan ssid <hidden SSID>`
 | Link status | `$ iw dev <DEVICE> link`
 | Add interface |  `# iw dev <dev> interface add <name> type managed addr 12:34:56:78:ab:cd`
 | Delete interface | `# iw dev <dev> del`
 | Connect | `iw dev <DEVICE> connect <SSID>`
+| Channel, list all | `iw <DEVICE> channels`
 
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------

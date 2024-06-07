@@ -17,3 +17,6 @@ Current running kernel parameter configuration
 | `EXT4-fs (sdc4): Delayed block allocation failed for inode 47189317 at logical offset 1132 with max blocks 4 with error 121`<br/>`EXT4-fs (sdc4): This should not happen!! Data will be lost` | | "This message means that data in memory will not be written to disk; we do not consider that grave unless the failure is silent." [Ben Hutchings, email reply to Gilberto Segundo (Sat, 02 Oct 2010 00:05:32 +0100)](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=597226#20) | The corrupted `inode` is each time `/var/log/journal/fcf64750dde34b52afe85358b303af52/system.journal` and `smartctl` (Extended/long test) reports no errors: `find / -inum <INODE> -print` and delete file.
 | `kauditd_printk_skb: 10 callbacks suppressed` | [Role of “kauditd_printk_skb” in linux kernel](https://stackoverflow.com/questions/54955662/role-of-kauditd-printk-skb-in-linux-kernel) |
 
+## Kernel messages
+Disable unsolicited kernel messages except emergency (Panic):
+* `dmesg -n 1`

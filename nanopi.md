@@ -8,7 +8,7 @@
 | Chipset            | Rockchip RK3568B2
 | CPU                | Quad-core ARM Cortex-A55 CPU, up to 2.0GHz (implements ARMv8.2-A 64-bit ISA)
 | RAM                | 4GB LPDDR4X - [Rayson RS1G32LF4 D2BDS-53BT - 2222NNPF7](https://www.lcsc.com/product-detail/SDRAM_Rayson-RS1G32LF4D2BDS-53BT_C2840160.html)
-| M.2 E-Key          | RTL8822CE integrated devices: Bluetooth 5.0 and Wireless (802.11ac/abgn)
+| M.2 E-Key 2230     | RTL8822CE integrated devices: Bluetooth 5.0 and Wireless (802.11ac/abgn)
 
 ## Light indicators
 | Progress        | SYS LED(Red) | LAN LED(Green) | WAN LED(Green)
@@ -57,17 +57,15 @@ first-lba: 64
 start=64 size=7104 name="loader1" type=L attrs="RequiredPartition"
 start=16384 size=8192 name="loader2" type=L attrs="RequiredPartition"
 start=24576 size=8192 name="trust" type=L attrs="RequiredPartition"
-start=32768 size=229376 name="boot" type=L attrs="RequiredPartition LegacyBIOSBootable"
-name="rootfs" type=L
+start=32768 name="root" type=L attrs="RequiredPartition LegacyBIOSBootable"
 EOF
 
 ```
 Verify sectors created as intended:
 * `sfdisk -uS -d /dev/sd?`
 
-Format boot and root.
-* `mkfs.ext4 /dev/sd?4 -L boot`
-* `mkfs.ext4 /dev/sd?5 -L root`
+Format for root file system.
+* `mkfs.ext4 -L <label>_<size>_<year>[_<number>] /dev/sd?4`
 
 ## Boot loader
 * friendlyarm [sd-fuse_rk3568](https://github.com/friendlyarm/sd-fuse_rk3568)
@@ -243,6 +241,7 @@ Image 'simple-bin' is missing optional external blobs but is still functional: t
    See the documentation for your board. You may need to build Open Portable
    Trusted Execution Environment (OP-TEE) and build with TEE=/path/to/tee.bin
 ```
+
 The U-boot works with the OP-TEE error.
 * `WARNING: No OPTEE provided by BL2 boot loader, Booting device without OPTEE initialization. SMC's destined for OPTEE will return SMC_UNK`
 * `ERROR:   Error initializing runtime service opteed_fast`
@@ -357,10 +356,10 @@ default ArchLinuxArm
 # Recommended to use the `linux` parameter rather than `kernel`
 # https://wiki.syslinux.org/wiki/index.php?title=SYSLINUX#KERNEL_file
 label ArchLinuxArm
-  linux /Image
-  fdtdir /dtbs/rockchip/
-  fdt    /dtbs/rockchip/rk3568-nanopi-r5c.dtb
-  initrd /initramfs-linux.img
+  linux /boot/Image
+  fdtdir /boot/dtbs/rockchip/
+  fdt    /boot/dtbs/rockchip/rk3568-nanopi-r5c.dtb
+  initrd /boot/initramfs-linux.img
   # Pass kernel parameters and arguments
   append root=PARTUUID=<PARTUUID> rootwait rootfstype=ext4 rw
   init=/usr/lib/systemd/systemd
@@ -368,7 +367,7 @@ EOF
 
 ```
 In U-boot shell it is possible to replace or add additional parameters. For example:
-* `setenv bootargs 'console=ttyS0,1500000n8 root=/dev/mmcblk1p5'`
+* `setenv bootargs 'console=ttyS0,1500000n8 root=/dev/mmcblk1p4'`
 * `setenv bootargs ${bootargs} console=tty0 earlyprintk=ttyS2,1500000n8 noinitrd video=HDMI-A-1:1920x1080@60`
 
 ## OS
@@ -379,17 +378,20 @@ The directory structure
 /linux/
   <version>/
     build/
-      nanopi-rc5/
+      nanopi-r5c/
     src/
       <linux source files>
     build.script
 ```
 
 The build.script:
+* The `config` files could be found in `arch/arm64/configs/` or
+* copy to that directory from `/path/to/u-boot/configs/nanopi5_linux_defconfig`
+
 ```
 cd src
 
-make O=../build/nanopi-rc5 mrproper
+make O=../build/nanopi-r5c mrproper
 
 export ARCH=arm64
 export DTC_FLAGS="-@"
@@ -400,14 +402,13 @@ export PLAT=rk3568
 export BL31="/path/to/rkbin-master/bin/rk35/rk3568_bl31_v1.44.elf"
 export ROCKCHIP_TPL="/path/to/rkbin-master/bin/rk35/rk3568_ddr_1560MHz_v1.21.bin"
 
-# The config files are found in `arch/arm64/configs/`
-make O=../build/nanopi-rc5 nanopi5_linux_defconfig dtbs Image -j4
+make O=../build/nanopi-r5c nanopi5_linux_defconfig dtbs Image -j4
 
 ```
 
 The build output of interest:
-* `build/nanopi-rc5/arch/arm64/boot/dts/rockchip/rk3568-nanopi-r5c.dtb`
-* `build/nanopi-rc5/arch/arm64/boot/Image`
+* `build/nanopi-r5c/arch/arm64/boot/dts/rockchip/rk3568-nanopi-r5c.dtb`
+* `build/nanopi-r5c/arch/arm64/boot/Image`
 
 As of writing (2024-04-01) the [Arch Linux Arm](#arch-linux-arm) distribution is used.
 Attempting to boot with the compiled Image to ArchLinuxARM fails, regardless
@@ -434,40 +435,38 @@ label ArchLinux
 ### Arch Linux Arm
 * [Generic AArch64 Installation](https://archlinuxarm.org/platforms/armv8/generic)
 
-1. Mount the root partition `# mount /dev/sd?5 /mnt`
+1. Mount the root partition `# mount /dev/sd?4 /mnt`
 2. Extract Arch Linux ARM distribution to mount point as root user and not as
 `sudo` in order to preserve the extended attributes and ACL:
   * `tar -xvf ArchLinuxARM-aarch64-latest.tar -C /mnt`
   * `bsdtar -xpf ArchLinuxARM-aarch64-latest.tar -C /mnt`
   * `sync`
-3. Move the content of the `boot` directory to a new directory `boot_orig`.
-4. Mount the boot partition `# mount /dev/sd?4 /mnt/boot`
-5. Create directory:
-    `dtbs/rockchip/`
-    `extlinux/`
-6. Copy the `rk3568-nanopi-r5c.dtb` from the [compiled kernel](#Compile-kernel) to `dtbs/rockchip/`.
+4. Copy the `rk3568-nanopi-r5c.dtb` from the [compiled kernel](#Compile-kernel) to `/mnt/boot/dtbs/rockchip/`.
+5. Copy or create the `extlinux/extlinux.conf`
+   * `Image.gz` loads but fails at root mount?
   * Permit it to execute `chmod +x rk3568-nanopi-r5c.dtb`.
-7. Copy from the original boot directory. Note the space limit on the boot partition!
-  * `Image`
-    * `Image.gz` loads but fails at root mount?
-  * `initramfs-linux.img`
-8. Copy or create the `extlinux/extlinux.conf`
-9. if pre-configuring the system: `arch-chroot /mnt` and
+6. if pre-configuring the system: `arch-chroot /mnt` and
    * [Basic system configuration](#basic-system-configuration)
    * [Initialize key ring](#initialize-key-ring)
    * [System update](#system-update)
-   * Install necessary packages, for example for compiling, networking.
+   * Install necessary packages, for example to read manuals, compile, copy files, network.
    * Exit `arch-chroot`
-10. If intending to install on the MMC.
-    * Copy the `u-boot-rockchip.bin` and `rkbintools`
-    * Copy `ArchLinuxARM-aarch64-latest.tar` or ensure that `rsync` is installed
-      and `rsync -avxHAXhn --exclude='/mnt' / /mnt` the installed OS.
-11. `unmount /mnt/boot`
-12. `unmount /mnt`
+7. If intending to install on the MMC.
+   * Install `rsync`
+   * Copy the `u-boot-rockchip.bin` and `rkbintools`
+   * Copy `ArchLinuxARM-aarch64-latest.tar` or ensure that `rsync` is installed
+     * When booted with SD-Card then mount local MMC.
+     * Copy OS from SD to local MMC `rsync -avxHAXhn --exclude='/mnt' / /mnt`
+8. `unmount /mnt`
 
 The system should boot.
 * User account and password: alarm
 * Root password: root
+
+#### Package
+| package | description
+| ------- | -----------
+| [wireless-regdb](https://archlinux.org/packages/core/any/wireless-regdb/) | Central Regulatory Domain Database.
 
 #### Basic system configuration
 A minimal configuration to expand depending on additional functional requirements.
@@ -481,8 +480,6 @@ A minimal configuration to expand depending on additional functional requirement
 | `/etc/locale.conf` | (base) | Add locale, for example, `LANG=en_US.UTF-8`.
 | `/etc/locale.gen`  | (base) | Uncomment locale in `locale.gen` and generate [locale.conf](../blob/master/fhs/etc/locale.conf) and resources in `/usr/lib/locale` with `locale-gen`. Remember, any additional language later assigned requires to be uncommented in the `locale.gen` and `locale-gen` re-generated.
 | [/etc/vconsole.conf](../blob/master/fhs/etc/vconsole.conf) | (base) | Add keyboard [loadkeys keymap](keyboard#loadkeys) as `KEYMAP`.
-
-* Install `rsync` if intending to [install on MMC](#install-on-mmc).
 
 #### Initialize key ring
 
@@ -525,14 +522,14 @@ After the update is finished.
 
 ##### `mkinitcpio`
 * `/etc/mkinitcpio.d/linux-aarch64.preset` uses `/etc/mkinitcpio.conf`
-* `mkinitcpio -vc /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k 6.8.2-1-aarch64-ARCH`
+* `mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k 6.8.2-1-aarch64-ARCH`
 
 Disable hooks:
 * `consolefont`
 * `microcode`
 
 Debug (verbose output logged to file)
-* `mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k 6.8.2-1-aarch64-ARCH -v &> /tmp/mkinitcpio.log`
+* `mkinitcpio -vc /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k 6.8.2-1-aarch64-ARCH -v &> /tmp/mkinitcpio.log`
 
 Unknown error:
 ```
@@ -574,8 +571,7 @@ first then it seems the Bluetooth module could be loaded after.
 ```
 # Load at boot
 
-# If the module `bluetooth` is loaded before then the wifi interface
-# is not started.
+# If the module `bluetooth` is loaded before then the wi-fi interface is not started.
 
 rtw88_8822ce
 bluetooth
@@ -588,7 +584,6 @@ ID TYPE      DEVICE      SOFT      HARD
  0 bluetooth hci0   unblocked unblocked
  1 wlan      phy0   unblocked unblocked
 ```
-
 
 The `lspci -k` should find at least the following PCI devices:
 ```
@@ -609,10 +604,10 @@ The `lspci -k` should find at least the following PCI devices:
         Kernel modules: r8169
 ```
 
-It has been observed that during reboot the wireless device has been lost.
-Additional reboots did not restore the device. Instead, after a "power off" and
-"power on" the device was found again.
-
+Cases where the wireless device has been lost:
+* After reboot, and additional reboots did not restore the device. Instead,
+  after a "power off" and "power on" the device was found again.
+* After first boot up, but it was restored after a reboot.
 
 #### Troubleshoot
 | Event | Error | Cause | Remedy
@@ -621,19 +616,32 @@ Additional reboots did not restore the device. Instead, after a "power off" and
 | boot | `"Bad ARM64 Image magic!"` | Either corrupt or compiled with wrong arch. For example, compiled as "arm" (32) instead of "arm64". |
 | `Retrieving file: /boot/Image` | `Skipping ArchLinux for failure retrieving kernel`<br />`Boot failed (err=-14)` | The path to the Image file. |
 | Building `initramfs` | `bsdtar: Failed to set default locale` | Unknown | In `/etc/locale-gen` uncomment `C.UTF-8=` and re-generate locals: `locale-gen`.
+| boot | `platform regulatory.0: Direct firmware load for regulatory.db failed with error -2` | | Install package `wireless-regdb`
+| boot | `cfg80211: Process '/usr/bin/set-wireless-regdom' failed with exit code 1.` | | Enable a regulatory domain `/etc/conf.d/wireless-regdom`.
+| boot | `workqueue: name exceeds WQ_NAME_LEN. Truncating to: events_freezable_power_efficien` | Bug | Should be fixed by future kernel updates.
+| boot | `ITS: No ITS available, not enabling LPIs` | Unknown |
+| boot | `cacheinfo: Unable to detect cache hierarchy for CPU 0` | Unknown |
+
+| boot | `gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation` | |
+| boot | `SPI driver max3421-hcd has no spi_device_id for maxim,max3421` | |
+| boot | `dw-apb-uart fe660000.serial: forbid DMA for kernel console` | |
+
+| boot | `r8169 0001:01:00.0: can't read MAC address, setting random one` | |
+| boot | `rtc-hym8563 5-0051: no valid clock/calendar values available` | |
+| boot | `failed to open credentials directory` | |
 
 
 #### Cannot mount root
 The error occurs when using the compiled kernel Image without an `initramfs-linux.img`.
 ```
-Waiting 10 seconds for device /dev/disk/by-partuuid/94ea79-08-9b5d-fccb-9f0e18201566 ...
+Waiting 10 seconds for device /dev/disk/by-partuuid/abcdef-01-2345-6789-1a2b3c4d5e6f ...
 [   10.731020] platform fe720000.saradc: deferred probe pending: platform: wait for supplier /i2c@fdd40000/pmic@20/regulators/LDO_REG7
 [   10.732190] platform hdmi-sound: deferred probe pending: asoc-simple-card: parse error
 [   10.732931] platform fdc20000.syscon:io-domains: deferred probe pending: platform: wait for supplier /i2c@fdd40000/pmic@20/regulators/SWITCH_REG1
 [   10.734144] platform fe0a0000.hdmi: deferred probe pending: platform: wait for supplier /i2c@fdd40000/pmic@20/regulators/LDO_REG9
-ERROR: device 'PARTUUID=94ea79-08-9b5d-fccb-9f0e18201566' not found. Skipping fsck.
-:: mounting 'PARTUUID=94ea79-08-9b5d-fccb-9f0e18201566' on real root
-mount: /new_root: can't find PARTUUID=94ea79-08-9b5d-fccb-9f0e18201566.
+ERROR: device 'PARTUUID=abcdef-01-2345-6789-1a2b3c4d5e6f' not found. Skipping fsck.
+:: mounting 'PARTUUID=abcdef-01-2345-6789-1a2b3c4d5e6f' on real root
+mount: /new_root: can't find PARTUUID=abcdef-01-2345-6789-1a2b3c4d5e6f.
 You are now being dropped into an emergency shell.
 sh: can't access tty; job control turned off
 [rootfs ]# ls /dev/disk
@@ -657,6 +665,7 @@ The level signal is 3.3V.
 | ----------------- | -------
 | Chipset           | Rockchip RK3568B2
 | CPU               | Quad-core ARM Cortex-A55 CPU, up to 2.0GHz (implements ARMv8.2-A 64-bit ISA)
+| RAM               | 4GB LPDDR4X
 | M.2 M-Key 2280    |
 | UART 3 Pin 2.54mm | For debugging.
 
@@ -666,7 +675,9 @@ The R5S setup follows the R5C setup:
 * [Boot Loader](#boot-loader)
   * [U-boot (SPL, TPL)](#u-boot-spl-tpl)
     * [Boot configuration](#boot-configuration)
+      * Change to `rk3568-nanopi-r5s.dtb`
 * [OS](#os)
+  * Use `rk3568-nanopi-r5s.dtb`
 
 ## Debug
 * [UART](uart)
@@ -743,3 +754,4 @@ Tried
 [   56.272947] Code: d28acb02 8b020000 f956dc00 8b214000 (b9400000)
 [   56.273530] ---[ end trace 0000000000000000 ]---
 ```
+

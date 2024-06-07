@@ -1,4 +1,5 @@
 # Net Filter Tables
+* Configure [/etc/nftables/router.conf](../blob/master/fhs/etc/nftables/router.conf)
 
 | Command | Example | Comment
 | ------- | ------- | -------
@@ -7,7 +8,10 @@
 | Test configuration | `nft -cf /etc/nftables.conf` |
 
 # Data structure
-## Set
+* [Data types](https://wiki.nftables.org/wiki-nftables/index.php/Data_types)
+* It is not possible to nest data types that are to be concatenated?
+
+## Example
 
 ```
 define wan_ipv4 = 192.168.0.1
@@ -15,13 +19,24 @@ define rng_ipv4 = 192.168.0.1-192.168.0.255
 
 set lan_ipv4 {
   type ipv4_addr
+  # Or
+  typeof ip saddr
   flags interval
   elements = { $wan_ipv4, $rng_ipv4, 192.168.1.101-192.168.1.255 }
 }
 
+# Defined types cannot be in sets or ranges?
+map package_tcp {
+  type ifname . ipv4_addr . inet_service . ipv4_addr . inet_service : verdict
+  typeof iifname . ip saddr . tcp sport . ip daddr . tcp dport : verdict
+  elements = {
+    enp0s0 . 192.168.0.101 . 80 . 192.168.0.102 . 80 : accept
+  }
+}
+
 table ip filter {
   chain input {
-    ip saddr @wan_ipv4
+    ip saddr @lan_ipv4
   }
 }
 ```
@@ -30,6 +45,8 @@ table ip filter {
 Show syntax errors on failure to start NFTables service:
 * `systemctrl status nftables`
 * `systemctrl -xeu nftables`
+
+* Enable IP forwarding `/etc/sysctl.d/30-ipforward.conf`
 
 Log errors:
 * `log prefix "[nftables] Inbound Denied: " flags all counter drop`
@@ -45,9 +62,9 @@ up, and extended or replaced by another configuration after the network is up.
 If the secondary configuration fails for any reason the default configuration is
 always applied.
 
-The default configuration lock downs all connections.
-* [/etc/nftables.conf](../blob/master/fhs/etc/nftables/default.conf)
+The default configuration lock downs all connections with exceptions for what is necessary to setup local network.
+* [/etc/nftables.conf](../blob/master/fhs/etc/nftables/lockdown.conf)
 
 The configuration that extends or replaces the default configuration. It requires information about network IP addresses.
-* [/etc/nftables.conf](../blob/master/fhs/etc/nftables/router.conf)
+* [/etc/nftables.conf](../blob/master/fhs/etc/nftables/router/base.conf)
 

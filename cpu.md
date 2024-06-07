@@ -1,6 +1,7 @@
 # Information
+
 | Command | Example | Comment
 | ------- | ------- | -------
-| CPU | `cat /proc/cpuinfo` |
-| CPU, I/O, interrupts | `cat /proc/interrupts`
-
+| Overview | `cat /proc/cpuinfo` |
+| Cache levels | `getconf -a | grep -i cache`
+| I/O, interrupts | `cat /proc/interrupts`

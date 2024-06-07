@@ -30,7 +30,7 @@ the server sends messages to the client console.
 ### SystemD
 * `/lib/systemd/system/sshd.service`
 
-The `systemctl enable sshd.socket` only invokes [SSH](ssh) when a connection is
+The `systemctl enable sshd.socket` only invokes SSH when a connection is
 attempted to be established. As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management)
 > OpenSSH 8.0p1-3 has removed support for the `/systemd/system/sshd.socket` due to it being susceptible to denial of service.
 
@@ -40,29 +40,46 @@ attempted to be established. As described in [Arch Linux Wiki article on SSH](ht
 
 # Setup
 
-## Multi-hop, jump connections
+## Proxy-jump, Multi-hop, jump connections
 * [An SSH tunnel via multiple hops](https://superuser.com/questions/96489/an-ssh-tunnel-via-multiple-hops)
+* [SSH from A through B to C, using private key on B \[closed\]](https://serverfault.com/questions/337274/ssh-from-a-through-b-to-c-using-private-key-on-b)
+* [SSH Tips and why ProxyJump is awesome](https://blog.ktz.me/ssh-tips-and-tricks/)
 
 ## One-to-one connection
 ### Server-side
-* Create directory for SSH `mkdir .ssh`, `nano .ssh/ssh_config`
-* Add the user public key to `$ ~/.ssh/authorized_keys` for user's account on server. For example:
-  * `ssh-ed25519 <PUBLIC KEY> <COMMENT>`
-  * Manually create `~/.ssh/authorized_keys` and paste output from public key.
-* Generate host keys for each algorithm that does not already exist `ssh-keygen -A`. If one or more key types already exist, and is to be updated, remove them and then re-generate new keys.
-* Generate the fingerprint for ocular comparison `ssh-keygen -lf ~/.ssh/key.pub`
+1. Configure the server `.ssh/sshd_config`
+2. Login to the user client account that is to use SSH on the server.
+   * Create file `.ssh/authorized_keys` if it does not exist.
+   * Create the key pairs if not using an existing key pair.
+3. Add the user's public key to `~/.ssh/authorized_keys` for the user's account on the server.
+   * If no terminal access to the server and the client at the same time:
+     * `ssh-copy-id -i ~/.ssh/pub/key user@<SERVER IP>`
+   * If terminal access to the server and the client at the same time:
+     * Create or overwrite existing file `cat <PUBLIC KEY> > ~/.ssh/authorized_keys`
+     * Append to existing file `cat <PUBLIC KEY> >> ~/.ssh/authorized_keys`
+     * Open file and paste the public key into it. Each row represents a public key.
+       The format for each row is the same as the public key: `ssh-ed25519 <PUBLIC KEY> <COMMENT>`
+4. Ensure server keys are generated for each algorithm used.
+  * Directory `/etc/ssh/`
+  * If one or more key types already exist, and is to be updated, remove them and
+    then re-generate new keys.
+    * `ssh-keygen -A` or `systemctl restart sshdgenkeys.service`
+5. Print the applicable server key. For example:
+   * `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`
 
 #### Key
 * [SSH keys](https://wiki.archlinux.org/index.php/SSH_keys)
 
 | Command | Example | Comment
 | ------- | ------- | -------
-| Generate ED25519 | `$ ssh-keygen -t ed25519 -C "<COMMENT>" -f "<FILE>"` | ED25519 when backward compatibility is not required.
-| Generate RSA | `$ ssh-keygen -t rsa -b 4096 -C "<COMMENT>" -f "<FILE>"` | RSA when backward compatibility is required.
-| Change password | `$ ssh-keygen -p -f ~/<FILE>`
-| Copy key to server | `$ ssh-copy-id -n -i ~/<FILE> -p <PORT> <USER>@<IP, DOMAIN NAME>`.
-| Output public key from private key | Read a private OpenSSH format file and print an OpenSSH public key to stdout `ssh-keygen -y -f ~/.ssh/id_rsa > ~/.ssh/id_rsa.pub`.
-| Add public key to `authorized_keys` | `cat key.pub >> authorized_keys` |
+| Key, change password | `$ ssh-keygen -p [-P old_passphrase] [-N new_passphrase] -f ~/<FILE>`
+| Key, copy to server | `$ ssh-copy-id -n -i ~/<FILE> -p <PORT> <USER>@<IP, DOMAIN NAME>`.
+| Key, generate ED25519 | `$ ssh-keygen -t ed25519 -C "<COMMENT>" -f "<FILE>"` | ED25519 when backward compatibility is not required.
+| Key, generate fingerprint | `ssh-keygen -lf ~/.ssh/key.pub`
+| Key, generate public key from private key | Read a private OpenSSH format file and print an OpenSSH public key to stdout `ssh-keygen -y -f ~/.ssh/id_rsa > ~/.ssh/id_rsa.pub`.
+| Key, generate RSA | `$ ssh-keygen -t rsa -b 4096 -C "<COMMENT>" -f "<FILE>"` | RSA when backward compatibility is required.
+| Server keys, delete all | `rm /etc/ssh/ssh_host_*_key*` |
+| Server keys, generate | `ssh-keygen -A` or `systemctl restart sshdgenkeys.service` |
 
 Ensure permission is read-only to all keys stored locally:
 * `$ chmod 400 <PRIVATE KEY>`
@@ -70,47 +87,47 @@ Ensure permission is read-only to all keys stored locally:
 
 The keys could be `read` and `write` (`6`), but removed `write` in order to prevent accidentally overwriting.
 
-* Change password of a key `$ ssh-keygen` or `$ ssh-keygen -p [-P old_passphrase] [-N new_passphrase] [-f keyfile]`.
-
 ### Client-side
-#### Config
+* Encrypted SOCKS tunnel `-TND`
 
-Connect: `ssh user@server.domain -p 22`
+* `$ chmod 700 ~/.ssh/`
+
+#### Config
+* `~/.ssh/config`
 
 ```
   Host user
-    HostName server.localdomain
+    HostName server.local
     User user
     Port 22
 ```
 Connect: `ssh user`
 
-#### Configuration
-* [~/.ssh/config](../blob/master/fhs/root/.ssh/config)
+* `~/.ssh/sshd_config`
 
-* `HashKnownHosts no`
-* `StrictHostKeyChecking yes`
+```
+HashKnownHosts no
+StrictHostKeyChecking yes
+```
 
-Ensure the path permissions are correct:
-* `$ chmod 700 ~/.ssh/`
-* `$ chmod 400 ~/.ssh/authorized_hosts`
+* `~/.ssh/authorized_hosts`
+  * `chmod 400`
 
-#### Server public key and fingerprint
-* Retrieve the server public key `ssh-keyscan -p <PORT> <SERVER>`.
-* Retrieve the server fingerprint from the public key (OpenSSH >= 7.2) `ssh-keyscan -p <PORT> <SERVER> | ssh-keygen -lf -`.
-* Add the server fingerprint to known hosts `~/.ssh/known_hosts`:
-  * `ssh-keyscan -H -p <PORT> <SERVER> >> ~/.ssh/known_hosts` or
-  * if `HashKnownHosts yes` then re-hash the known hosts `ssh-keygen -Hf ~/.ssh/known_hosts`
-
-#### Login to server
-* `$ ssh -F /<PATH TO ssh_config> -i /<PATH TO PRIVATE KEY> -p <PORT> <USER>@<IP, DOMAIN NAME>`
-* `$ ssh <NAME DEFINED IN ~/.ssh/config>`
+#### Connect to server
+1. Verify server fingerprint
+   * Retrieve the server public key `ssh-keyscan -p <PORT> <SERVER>`.
+   * Retrieve the server fingerprint from the public key (OpenSSH >= 7.2) `ssh-keyscan -p <PORT> <SERVER> | ssh-keygen -lf -`.
+   * Add the server fingerprint to known hosts `~/.ssh/known_hosts`:
+     * `ssh-keyscan -H -p <PORT> <SERVER> >> ~/.ssh/known_hosts` or
+     * if `HashKnownHosts yes` then re-hash the known hosts `ssh-keygen -Hf ~/.ssh/known_hosts`
+2. Login to server. For example:
+   * `ssh user@server.domain -p <PORT>`
+   * `ssh -F /<PATH TO ssh_config> -i /<PATH TO PRIVATE KEY> -p <PORT> <USER>@<IP, DOMAIN NAME>`
+   * `ssh <NAME DEFINED IN ~/.ssh/config>`
 
 # Copy file
-
 Destination must have permission of `user@<IP>`
 `scp -i .ssh/prv/user\@<IP> -P 49999 /path/to/local/file/to.copy user@<IP>:/home/user`
-
 
 # Mount as filesystem
 ```
@@ -119,7 +136,7 @@ sshfs -p <PORT>          \
   -o debug               \
   -o IdentityFile=~/.ssh/prv/key \
   -o UserKnownHostsFile=~/.ssh/known_hosts \
-  user@192.168.1.101:/   \
+  user@<IP>:/   \
   /mnt/
 ```
 

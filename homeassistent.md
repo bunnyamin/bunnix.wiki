@@ -6,26 +6,39 @@
 2. Create a [qemu](qemu) VM for the OS image
 3. Start the VM
 4. Access `http://localhost:8123/`
-5. Setup the [Zwave USB Controller](#zwave-usb-controller)
-6. Add the device controller to Home assistant
-   * In the Home assistent OS: "Settings" > "Devices & Services" > "Add integration" > Select "Z-wave"
-7. [Add device](https://www.home-assistant.io/integrations/zwave_js/)
-   * In the Home assistant OS: "Settings" > "Devices & Services" > "Add integration" > "Add Z-wave device"
+5. Setup controller:
+   * [Zwave USB Controller](#zwave-usb-controller)
+6. Add the device controller in the "Home assistent OS":
+   * "Settings" > "Devices & Services" > "Add integration" > Select "Z-wave"
+7. [Add device](https://www.home-assistant.io/integrations/zwave_js/) in the "Home assistant OS":
+   * "Settings" > "Devices & Services" > "Add integration" > "Add Z-wave device"
 
-## Home assistant Core
+## Home assistant core
 * [Install Home Assistant Core](https://www.home-assistant.io/installation/linux#install-home-assistant-core)
+* Update Home Assistant Core [Common tasks - Core](https://www.home-assistant.io/common-tasks/core/)
+  1. `sudo -u homeassistant -H -s`
+  2. `cd ~`
+  3. `python3 -m venv .`
+  4. `source bin/activate`
+  5. `pip install --upgrade homeassistant`
 
-Follow the official instructions. Enter the Python virtual environment:
+| Home assistant  | Arch Linux
+| --------------- | ----------
+| build-essential | base-devel
+| libatlas        | libatlas (AUR)
+| zlib1g          | zlib
+
+Follow the official instructions.
 1. `sudo -u /home/homeassistant -H -s`
 2. `cd /install/path/homeassistant`
 3. `python3 -m venv .`
 4. `source bin/activate`
+5. `pip3 install homeassistant`
 
 ### Moving an installation
-Moving the installed Home assistant core from one path to another causes a failure
+Moving the installed Home assistant core from one path to another causes failure
 in execution from the new path. The problem is that the original path is written
 into several files. For example, search for `/install/path/homeassistant`
-
 * `grep --text -r '/install/path/homeassistant' /install/path/homeassistant/`
 
 Therefore, after moving the installed Home directory core to a new path, find
@@ -58,7 +71,7 @@ WantedBy=multi-user.target
 
 Fallow the official instructions. Observe the following:
 1. Restore security keys from backup. If no previous security keys exists then
-create new ones and back them up.
+   create new ones and back them up.
 2. Enable "WS Server" in `Menu > Settings > Home Assistant`
 
 # Hardware
@@ -69,19 +82,19 @@ If the user is not root:
 2. Change the group for `/dev/ttyACM0` to `chgrp zwave /dev/ttyACM0`.
 3. Change the permission for `/dev/ttyACM0` to `chmod g+rw /dev/ttyACM0`.
 4. Add the intended user for the VM to group `usermod -aG zwave user`.
-5. If everything works, and the changes are intended to be permanent, create
-   `/etc/udev/rules.d/97-ttyacm.rules`:
-
-       KERNEL=="ttyACM[0-9]", GROUP="zwave", MODE="660"
-   The rule should be applied after reboot.
-   Enable changes directly (?) `udevadm trigger --type=devices --sysname-match=ttyACM[0-9]`
+5. If everything works, and the changes are intended to be permanent, create `/etc/udev/rules.d/97-ttyacm.rules`:
+   * Identify property: `$ udevadm info --attribute-walk --path=$(udevadm info --query=path --name=/dev/ttyACM0)`
+   * Write appropriate Udev rule: `KERNEL=="ttyACM[0-9]", SUBSYSTEM=="tty", SUBSYSTEMS=="usb", ATTRS{idProduct}=="<ID>", ATTRS{idVendor}=="<ID>", GROUP="zwave", MODE="660"`
+   * `udevadm test $(udevadm info --query=path --name=/dev/ttyACM0) 2>&1`
+   * The rule should be applied after reboot.
+   * Enable changes directly `udevadm trigger --type=devices --sysname-match=ttyACM[0-9]`
 
 ### Qemu
 Two parameters are required to pass through the "serial character device", also
 called TTY (teleprinter, teletype, teletypewriter), from the host to the guest:
-* First define the "back end": `-chardev serial,path=/dev/ttyACM0,id=acm`, or
+1. Define the "back end": `-chardev serial,path=/dev/ttyACM0,id=acm`, or
   with a more persistent path `chardev serial,path=/dev/serial/by-id/usb-0000_0000-if00,id=acm`
-* Then define the "front end": `-usb -device usb-serial,chardev=acm`
+2. Define the "front end": `-usb -device usb-serial,chardev=acm`
 
 Note that the parameter "serial" is the new term for "tty" which is deprecated.
 For example,
@@ -132,5 +145,12 @@ In the HA command line:
 If all the tests fail, ensure that there are no firewall rules preventing access to and from the HTTP and HTTPS port.
 If the name lookup fails, then it could indicate a problem with the DNS.
 
-
-
+## `ModuleNotFoundError: No module named 'homeassistant'`
+```
+Started Home Assistant.
+... hass[54144]: Traceback (most recent call last):
+... hass[54144]:   File "/srv/homeassistant/bin/hass", line 5, in <module>
+... hass[54144]:     from homeassistant.__main__ import main
+... hass[54144]: ModuleNotFoundError: No module named 'homeassistant'
+```
+\[Re-\]Install Home assistant.

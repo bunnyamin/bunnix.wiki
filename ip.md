@@ -2,7 +2,7 @@
 | Command | Example | Comment
 | ------- | ------- | -------
 | Add static IP | `# ip addr add 192.168.1.1/24 dev <DEVICE>` | Before assigning IP address, ensure that device interface is [enabled](#device).
-| Add static IP and broadcast | `'# ip addr add 192.168.1.100/24 brd + dev <DEVICE>` | Automatically set the braodcast address. Before assigning IP address, ensure that device interface is [enabled](#device).
+| Add static IP and broadcast | `'# ip addr add 192.168.1.100/24 brd + dev <DEVICE>` | Automatically set the broadcast address. Before assigning IP address, ensure that device interface is [enabled](#device).
 | Delete interface | `# ip addr del 192.168.1.1/24 dev <DEVICE>`
 | Delete all interfaces | `# ip addr flush dev <DEVICE>`
 | List addresses | `# ip addr show`
@@ -38,9 +38,10 @@ The `default` is an alias for `0.0.0.0/0`.
 
 | Command | Example | Comment
 | ------- | ------- | -------
-| Add gateway route | `# ip route add 192.168.0.1 dev <DEVICE>`
-| Add gateway route | `# ip route add default via 192.168.0.101 dev <DEVICE>`
-| Add gateway route | `# ip route add 192.168.0.0/24 via 192.168.0.101 dev <DEVICE>` | Access network `X` via gateway `Y` on Network interface device `Z`.
+| Add gateway | `# ip route add 192.168.0.1 dev <DEVICE>`
+| Add gateway | `# ip route add default via 192.168.0.101 dev <DEVICE>`
+| Add gateway | `# ip route add 192.168.0.0/24 via 192.168.0.101 dev <DEVICE>` | Access network `X` via gateway `Y` on Network interface device `Z`.
+| Del gateway | `# ip route del <IP>/<CIDR>`
 
 ## Error, problem, troubleshooting
 | Error | Cause | Remedy
@@ -55,7 +56,6 @@ The `default` is an alias for `0.0.0.0/0`.
 | List all routing tables in a table layout | `$ routel`
 | List all routing tables (`-r`) in a table layout with unresolved addresses (`-n`) | `$ netstat -rn`
 | List assigned routes | `$ ip route show`
-| Remove route | `# ip route del <IP>/<CIDR>`
 
 ## Subnet
 > The addresses 192.168.1.2 and 192.168.2.1 cannot talk to each other if ... [the] subnet [is] 255.255.255.0. ... . ... [declare] the subnet mask to 255.255.0.0 or change the IP address of the 192.168.2.1 machine to 192.168.1.1 ... . ... Ethernet devices made in the last 10 or so years support auto MDI-X which eliminates the need for a crossover cable. [Answer by Bert May 31 '14 at 16:30](https://askubuntu.com/a/474962) to question [How to connect two ubuntu computers with ethernet cable](https://askubuntu.com/questions/474939/how-to-connect-two-ubuntu-computers-with-ethernet-cable/474962#474962).

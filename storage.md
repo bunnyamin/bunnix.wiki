@@ -31,7 +31,7 @@ After partition:
 * Install [GRUB](grub) [EFI](grub#efi) and [MBR](grub#mbr), and [grub-mkconfig](grub#grub-mkconfig).
 * [Format](#format) and add a label to the filesystem for partition:
   * (2) as `FAT32` with label "ESP" in uppercase because lowercase labels might not work properly with `DOS` or `Windows`,
-  * ~~(3) as `swap` with label of preference~~, deprecated in favour of `swap file`,
+  * ~~(3) as `swap` with label of preference~~, deprecated in favor of `swap file`,
   * (4) as required by any additional partition.
 * Partition (1) `MBR`, `BIOS` should not be formatted. The partition can therefore not be assigned a label because the file system is unformatted.
 
@@ -43,10 +43,10 @@ Make sure mounted devices are unmounted.
 | Fat32   | `mkfs.msdos -F 32 /dev/<DEVICE>`
 | Fat32 label | `dosfslabel /dev/<DEVICE> <NAME>`
 | Destroy filesystem | `wipefs -a /dev/<DEVICE>`, then create a new filesystem over the entire device, and if necesary delete the new filesystem.
-| EXT4 | `mkfs.ext4 /dev/<DEVICE>`
+| EXT4 | `mkfs.ext4 [-L <LABEL>] /dev/<DEVICE>`
 | EXT4 label | `e2label /dev/<DEVICE> <NAME>`
 | Swap | `mkswap /dev/<DEVICE>`
-| Swap label | `swaplabel -L <NAME> /dev/<DEVICE>`
+| Swap label | `swaplabel [-L <LABEL>] /dev/<DEVICE>`
 | Swap "mount" | `swapon <DEVICE>`
 | Swap "umount" | `swapoff -a`
 
@@ -252,17 +252,17 @@ than the high water mark in a zone.
 
 ## File
 
-1. Create a swap file with either `dd` or `fallocate`:
-  * `# dd if=/dev/zero of=/swap bs=512 count=8388608 status=progress`
-    * Where `bs` are bytes to `count` number of times resulting in the 
-      size of the file.
-  * `# fallocate --length 4GiB /swap`.
-2. `# chmod 600 /swap`
-3. `# mkswap /swapfile`
-4. `/swap none swap defaults 0 0 > /etc/fstab`
+1. Create a swap file:
+   * `mkswap -U clear --size 4G --file /swap`
+2. `swapon /swap`
+3. `/swap none swap defaults 0 0 > /etc/fstab`
 
-* The path to the swap file in fstab is required, and not UUID or Label.
+* The path to the swap file in `fstab` is required, and not UUID or Label.
 * Before deleting the swap file, disable it; `# swapoff /swap`.
+
+Is swap active?
+* `cat /proc/swaps`
+* `swapon --show`
 
 # Resize
 ## Extend partition

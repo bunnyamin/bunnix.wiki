@@ -1,11 +1,9 @@
-
-* NFS (Network File System)
+# NFS (Network File System)
 
 Version supported by server and client
 * `cat /proc/fs/nfsd/versions` -> `-2 +3 +4 +4.1 +4.2`.
 * `rpcinfo -p localhost` -> lists `program`, `vers`, `proto`, `port`, `service`.
 
-Unless otherwise specified, all instances in this text assumes version `4`, `4.1`, `4.2`.
 # Source
 * [Mounting the root filesystem via NFS (nfsroot)](https://www.kernel.org/doc/Documentation/filesystems/nfs/nfsroot.txt)
 
@@ -19,25 +17,51 @@ Unless otherwise specified, all instances in this text assumes version `4`, `4.1
 Mount remote point `# mount -t nfs4 <SERVER IP>:/<SOURCE PATH> <TARGET PATH>`.
 
 # Server
-# Configuration
+## Configuration
+* [nfs.conf](../blob/master/fhs/etc/nfs.conf)
+
 ## [exports](../blob/master/fhs/etc/exports)
 
-      # exportfs -v
-      /srv        <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash,fsid=0)
-      /srv/dir_1  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
-      /srv/dir_2  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
+1. Add path to directories to share in [/etc/exports](../blob/master/fhs/etc/exports).
+2. Enable `systemctl status nfs-server`.
+3. Ensure port `2049` is open for NFS server.
 
-      $ showmount -e <IP>
-      Export list for <IP>:
-      /srv/os_y              <IP/CIDR>
-      /srv/os_x              <IP/CIDR>
-      /srv                   <IP/CIDR>
+```
+    # exportfs -v
+    /srv        <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash,fsid=0)
+    /srv/dir_1  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
+    /srv/dir_2  <IP/CIDR>(rw,sync,wdelay,hide,no_subtree_check,sec=sys,secure,no_root_squash,no_all_squash)
+
+    $ showmount -e <IP>
+    Export list for <IP>:
+    /srv/os_y              <IP/CIDR>
+    /srv/os_x              <IP/CIDR>
+    /srv                   <IP/CIDR>
+```
+
+### Debug
+* Verify that the paths are being exported `exportfs -v`.
+* Verify open ports `rpcinfo -p`.
+* Verify that the server port is open `nc -vz <ip> 2049` or `ss -aln`.
+* Verify domain on client and server `nfsidmap -d`, however, not necessary if `idmapping` is disabled.
+* Boot up another technical environment that has `showmount` and other necessary programs installed.
+  For example, the installed client or an OS on USB.
+  * Verify that the paths are being exported and are reachable from remote computer `showmount -e <SERVER IP>`.
+  * Verify that the share can be mounted `mount.nfs4 -v <SERVER IP>:/path /mnt`.
+  * Verify that the client has established a connection to the server `ss -alp | grep :nfs` or `ss -ntp | grep 2049`.
+  * If error `Network is unreachable`, ensure that the network devices are up, NFTables allows connection to the NFS port, and the *client* IP is assigned in `/etc/exports` and *server* IP is assigned as mount address.
+  * If error `No such file or directory`, ensure that the export paths are correctly requested.
 
 ## `idmapd`
 Configuration file [idmapd.conf](../blob/master/fhs/etc/idmapd.conf).
 
 ### Enable or disable
-Disable if running `AUTH_UNIX` (`AUTH_SYS`). Enable if running "complex security". For example, `Kerberos`.
+Disable if running `AUTH_UNIX` (`AUTH_SYS`), or enable if running other security than `sec=sys`, for example `Kerberos`.
+* If running "sys" then note that the user ID on server on client need to be harmonized.
+  That is, ensure UID and GID are same on server and client. For example:
+  * `10000` user group
+  * `10001` user #1
+  * `10002` user #2
 
 * [Why NFSv4 UID mapping breaks with AUTH_UNIX](http://dfusion.com.au/wiki/tiki-index.php?page=Why+NFSv4+UID+mapping+breaks+with+AUTH_UNIX)
 * [idmapd errors about "localdomain", or chown failing on nfs4 mount, with "invalid argument"](https://www.suse.com/support/kb/doc/?id=000018215)
@@ -47,15 +71,10 @@ Disable if running `AUTH_UNIX` (`AUTH_SYS`). Enable if running "complex security
 | server | [/etc/modprobe.d/nfsd.conf](../blob/master/fhs/etc/modprobe.d/nfsd.conf) | `options nfsd.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfsd/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 | client | [/etc/modprobe.d/nfs.conf](../blob/master/fhs/etc/modprobe.d/nfs.conf) | `options nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 
-## Kerberos
-
-## [nfs.conf](../blob/master/fhs/etc/nfs.conf)
-
-## `nfs-common.conf`
-Not necessary.
-
 # Debug
 > [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
+
+Show all NFS shares: `nmap -p 2049 <SERVER IP>`
 
 | Test | Example
 | ---- | -------
@@ -83,7 +102,7 @@ Not necessary.
 | `name_lookup: nfs4_uid_to_name: for 4294967294 failed: Unknown error -2`<br/>`name_lookup: nfs4_gid_to_name: for 4294967294 failed: Unknown error -2` | | Disable [idmapping](#idmapping).
 | `Failed to mount Huge Page File System.`<br/>`Failed to mount POSIX Message Queue File System.`<br/>`Failed to mount Kernel Debug File System.`<br/>`Failed to mount Kernel Trace File System.`<br/>`Failed to mount Temporary Directory (/tmp).`<br/>`Failed to mount Kernel Configuration File System.`<br/>`Failed to start Remount Root and Kernel Files Systems.`<br/> | | Disable [idmapping](#idmapping).
 
-Enable RPC debugging. Recommended to disabled when done.
+Enable and disable RPC debugging.
 
     rpcdebug -m rpc  -s all   # Set all debug flags for RPC.
     rpcdebug -m nfsd -s all   # Set all debug flags for NFS Server.

@@ -1,5 +1,4 @@
 # Network
-
 * [DNS](dns)
 
 ## ARP
@@ -60,7 +59,7 @@ For the return values in the examples, given:
 ## Ping
 | Test | Example
 | ---- | -------
-| Connection three times (`-c3`) and return failed responses (`-O`) while ignoring successful ones (`-q`). | `$ ping -Oqc3 example.org`
+| Connect three times (`-c3`) and return failed responses (`-O`) while ignoring successful ones (`-q`). | `$ ping -Oqc3 example.org`
 
 | Error | Cause | Remedy
 | ----- | ----- | ------
