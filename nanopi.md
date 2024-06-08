@@ -489,36 +489,9 @@ pacman-key --populate archlinuxarm
 ```
 
 #### System update
-Unmount the boot partition because it could cause problems during the system update.
-For example:
-
-* Conflicting with the existing DTB.
-`linux-aarch64: /boot/dtbs/rockchip/rk3568-nanopi-r5c.dtb exists in filesystem`
-
-* Not enough space.
-```
-error: Partition /boot too full: 78626 blocks needed, 0 blocks free
-error: not enough free disk space
-error: failed to commit transaction (not enough free disk space)
-Errors occurred, no packages were upgraded.
-```
-
-If a previous boot directory exits (boot_YYYY-MM-DD) copy it to `boot` before update.
-
-Start the system update:
 * `pacman -Sy archlinux-keyring`
 * `pacman -Syy`
 * `pacman -Syu`
-
-After the update is finished.
-
-1. Rename the boot directory. For example, boot_YYYY-MM-DD
-2. Re-mount the boot partition.
-3. Copy the `rk3568-nanopi-r5c.dtb` from boot_YYYY-MM-DD to the mounted boot.
-  * Ensure it is executable `chmod +x rk3568-nanopi-r5c.dtb`.
-4. Copy from boot_YYYY-MM-DD to the mounted boot.
-  * `Image`
-  * `initramfs-linux.img`
 
 ##### `mkinitcpio`
 * `/etc/mkinitcpio.d/linux-aarch64.preset` uses `/etc/mkinitcpio.conf`

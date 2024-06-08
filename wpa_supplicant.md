@@ -42,6 +42,7 @@ network={
 
 ```
 
+# Debug, error, troubleshooting
 ```
 wlp0s0_ap: EAPOL-4WAY-HS-COMPLETED a1:b2:c3:d4:e5:f6
 wlp0s0_ap: AP-STA-DISCONNECTED a1:b2:c3:d4:e5:f6

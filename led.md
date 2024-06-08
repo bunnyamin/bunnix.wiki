@@ -1,5 +1,5 @@
 
-[LED handling under Linux](https://www.kernel.org/doc/html/latest/leds/leds-class.html)
+* [LED handling under Linux](https://www.kernel.org/doc/html/latest/leds/leds-class.html)
 
 What triggers are supported:
 * `cat /sys/class/leds/red\:power/trigger`

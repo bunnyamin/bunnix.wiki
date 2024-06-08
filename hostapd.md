@@ -33,7 +33,7 @@ device must support a valid interface combination. For example:
 ```
 
 According to the Arch Linux Wiki [Software access point](https://wiki.archlinux.org/title/Software_access_point):
-* "The constraint #channels <= 1 means that your software AP must operate on the
+* "The constraint `#channels <= 1` means that your software AP must operate on the
    same channel as your Wi-Fi client connection; see the channel setting in hostapd.conf below."
 * Two separate virtual interfaces are necessary.
 

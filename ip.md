@@ -2,7 +2,7 @@
 | Command | Example | Comment
 | ------- | ------- | -------
 | Add static IP | `# ip addr add 192.168.1.1/24 dev <DEVICE>` | Before assigning IP address, ensure that device interface is [enabled](#device).
-| Add static IP and broadcast | `'# ip addr add 192.168.1.100/24 brd + dev <DEVICE>` | Automatically set the broadcast address. Before assigning IP address, ensure that device interface is [enabled](#device).
+| Add static IP and broadcast | `# ip addr add 192.168.1.100/24 brd + dev <DEVICE>` | Automatically set the broadcast address. Before assigning IP address, ensure that device interface is [enabled](#device).
 | Delete interface | `# ip addr del 192.168.1.1/24 dev <DEVICE>`
 | Delete all interfaces | `# ip addr flush dev <DEVICE>`
 | List addresses | `# ip addr show`
