@@ -582,7 +582,7 @@ Cases where the wireless device has been lost:
   after a "power off" and "power on" the device was found again.
 * After first boot up, but it was restored after a reboot.
 
-#### Troubleshoot
+#### Errors, troubleshooting
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
 | arch-chroot | `chroot: failed to run command ‘/bin/bash’: Exec format error` | Trying to change root to a different executable environment. For example, from x86-64 to aarch64 | `pacman -S  qemu-user-static-binfmt qemu-user-static` and `systemctl start systemd-binfmt` then `ls -la /proc/sys/fs/binfmt_misc` should list `qemu-aarch64`
@@ -594,11 +594,9 @@ Cases where the wireless device has been lost:
 | boot | `workqueue: name exceeds WQ_NAME_LEN. Truncating to: events_freezable_power_efficien` | Bug | Should be fixed by future kernel updates.
 | boot | `ITS: No ITS available, not enabling LPIs` | Unknown |
 | boot | `cacheinfo: Unable to detect cache hierarchy for CPU 0` | Unknown |
-
 | boot | `gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation` | |
 | boot | `SPI driver max3421-hcd has no spi_device_id for maxim,max3421` | |
 | boot | `dw-apb-uart fe660000.serial: forbid DMA for kernel console` | |
-
 | boot | `r8169 0001:01:00.0: can't read MAC address, setting random one` | |
 | boot | `rtc-hym8563 5-0051: no valid clock/calendar values available` | |
 | boot | `failed to open credentials directory` | |
@@ -671,8 +669,8 @@ than round).
 # Debug
 
 ## Kernel crash
-The system crashes if `wpa_supplicant` and `hostapd` is started together and
-* [[Seems to be a bug]](https://github.com/rtlwifi-linux/rtk_wifi_driver_rtl8822ce/issues/3)
+The system crashes if `wpa_supplicant` and `hostapd` are started together and
+* [\[Seems to be a bug\]](https://github.com/rtlwifi-linux/rtk_wifi_driver_rtl8822ce/issues/3)
 
 Tried
 * All acceptable channels.
