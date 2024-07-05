@@ -496,6 +496,7 @@ pacman-key --populate archlinuxarm
 ##### `mkinitcpio`
 * `/etc/mkinitcpio.d/linux-aarch64.preset` uses `/etc/mkinitcpio.conf`
 * `mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k 6.8.2-1-aarch64-ARCH`
+* `chmod +r /boot/initramfs-linux.img`
 
 Disable hooks:
 * `consolefont`
@@ -585,21 +586,21 @@ Cases where the wireless device has been lost:
 #### Errors, troubleshooting
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
-| arch-chroot | `chroot: failed to run command ‘/bin/bash’: Exec format error` | Trying to change root to a different executable environment. For example, from x86-64 to aarch64 | `pacman -S  qemu-user-static-binfmt qemu-user-static` and `systemctl start systemd-binfmt` then `ls -la /proc/sys/fs/binfmt_misc` should list `qemu-aarch64`
-| boot | `"Bad ARM64 Image magic!"` | Either corrupt or compiled with wrong arch. For example, compiled as "arm" (32) instead of "arm64". |
+| `arch-chroot` | `chroot: failed to run command ‘/bin/bash’: Exec format error` | Trying to change root to a different executable environment. For example, from x86-64 to aarch64 | `pacman -S  qemu-user-static-binfmt qemu-user-static` and `systemctl start systemd-binfmt` then `ls -la /proc/sys/fs/binfmt_misc` should list `qemu-aarch64`
+| Boot | `"Bad ARM64 Image magic!"` | Either corrupt or compiled with wrong arch. For example, compiled as "arm" (32) instead of "arm64". |
 | `Retrieving file: /boot/Image` | `Skipping ArchLinux for failure retrieving kernel`<br />`Boot failed (err=-14)` | The path to the Image file. |
 | Building `initramfs` | `bsdtar: Failed to set default locale` | Unknown | In `/etc/locale-gen` uncomment `C.UTF-8=` and re-generate locals: `locale-gen`.
-| boot | `platform regulatory.0: Direct firmware load for regulatory.db failed with error -2` | | Install package `wireless-regdb`
-| boot | `cfg80211: Process '/usr/bin/set-wireless-regdom' failed with exit code 1.` | | Enable a regulatory domain `/etc/conf.d/wireless-regdom`.
-| boot | `workqueue: name exceeds WQ_NAME_LEN. Truncating to: events_freezable_power_efficien` | Bug | Should be fixed by future kernel updates.
-| boot | `ITS: No ITS available, not enabling LPIs` | Unknown |
-| boot | `cacheinfo: Unable to detect cache hierarchy for CPU 0` | Unknown |
-| boot | `gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation` | |
-| boot | `SPI driver max3421-hcd has no spi_device_id for maxim,max3421` | |
-| boot | `dw-apb-uart fe660000.serial: forbid DMA for kernel console` | |
-| boot | `r8169 0001:01:00.0: can't read MAC address, setting random one` | |
-| boot | `rtc-hym8563 5-0051: no valid clock/calendar values available` | |
-| boot | `failed to open credentials directory` | |
+| Boot | `platform regulatory.0: Direct firmware load for regulatory.db failed with error -2` | | Install package `wireless-regdb`
+| Boot | `cfg80211: Process '/usr/bin/set-wireless-regdom' failed with exit code 1.` | | Enable a regulatory domain `/etc/conf.d/wireless-regdom`.
+| Boot | `workqueue: name exceeds WQ_NAME_LEN. Truncating to: events_freezable_power_efficien` | Bug | Should be fixed by future kernel updates.
+| Boot | `ITS: No ITS available, not enabling LPIs` | Unknown |
+| Boot | `cacheinfo: Unable to detect cache hierarchy for CPU 0` | Unknown |
+| Boot | `gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation` | |
+| Boot | `SPI driver max3421-hcd has no spi_device_id for maxim,max3421` | |
+| Boot | `dw-apb-uart fe660000.serial: forbid DMA for kernel console` | |
+| Boot | `r8169 0001:01:00.0: can't read MAC address, setting random one` | |
+| Boot | `rtc-hym8563 5-0051: no valid clock/calendar values available` | |
+| Boot | `failed to open credentials directory` | |
 
 
 #### Cannot mount root

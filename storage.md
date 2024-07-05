@@ -9,6 +9,11 @@ Device naming convention: `<abbreviated name>_<size>_<year>[_#]`
 | ------- | ------- | -------
 | List block devices | `lsblk -f` | 
 
+Repair filesystem (ext)
+1. Ensure unmounted
+2. `e2fsck -fv /dev/sd?`
+* Also applies to mapped devices, for example `e2fsck -fv /dev/mapper/mapdev`
+
 # Copy disk
 ## Block-level cloning
 `sudo dd if=/dev/sdx of=/sdx.img`

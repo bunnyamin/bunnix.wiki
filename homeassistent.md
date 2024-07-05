@@ -59,7 +59,7 @@ After=network-online.target
 Type=simple
 User=%i
 WorkingDirectory=/home/%i/.homeassistant
-ExecStart=/srv/homeassistant/bin/hass -c "/home/%i/.homeassistant"
+ExecStart=/sub/homeassistant/bin/hass -c "/home/%i/.homeassistant"
 RestartForceExitStatus=100
 
 [Install]
@@ -149,7 +149,7 @@ If the name lookup fails, then it could indicate a problem with the DNS.
 ```
 Started Home Assistant.
 ... hass[54144]: Traceback (most recent call last):
-... hass[54144]:   File "/srv/homeassistant/bin/hass", line 5, in <module>
+... hass[54144]:   File "/sub/homeassistant/bin/hass", line 5, in <module>
 ... hass[54144]:     from homeassistant.__main__ import main
 ... hass[54144]: ModuleNotFoundError: No module named 'homeassistant'
 ```

@@ -10,6 +10,7 @@
 | Delete interface | `# iw dev <dev> del`
 | Connect | `iw dev <DEVICE> connect <SSID>`
 | Channel, list all | `iw <DEVICE> channels`
+| Regulatory database, show | `iw reg get`
 
 | Event | Error | Cause | Remedy
 | ----- | ----- | ----- | ------
