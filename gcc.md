@@ -58,6 +58,7 @@ respectively.
 * [3.17 Options for Directory Search](https://gcc.gnu.org/onlinedocs/gcc/Directory-Options.html)
 
 | Parameter | Comment
+| --------- | -------
 | `-B`      | Defines path for the compiler to binaries, library, include, and data files.
 | `-I`      | Defines path for the linker to a directory containing headers.
 | `-L`      | Defines path for the linker to a directory containing libraries.
@@ -73,6 +74,7 @@ Search paths can be defined as environment variables.
 * [3.22 Environment Variables Affecting GCC](https://gcc.gnu.org/onlinedocs/gcc/Environment-Variables.html)
 
 | Environment variable | Description
+| -------------------- | -----------
 | `LD_LIBRARY_PATH` | Defines path to *shared libraries* for the compiled program, after its compilation. Any static library should be included in the compiled binary.
 | `LIBRARY_PATH` | Defines path to shared and static libraries for GCC before compilation.
 | `PATH` | Defines path to binaries.
@@ -83,6 +85,7 @@ GCC accepts some "implicit variables".
 * [GCC and linking environment variables and flags](https://stackoverflow.com/questions/16044020/gcc-and-linking-environment-variables-and-flags)
 
 | Variable | Description
+| -------- | -----------
 | `AR`     | Defines host path to archive binary. Default is (Binutils) `ar`.
 | `AS`     | Defines host path to assembler binary. Default is (Binutils) `as`.
 | `LD`     | Defines host path to linker binary. Default is (Binutils) `ld`
@@ -124,6 +127,7 @@ The system root defines a path that is prepended to header and library paths. Fo
   * `/path/to/sysroot/usr/include/` and `/path/to/sysroot/usr/lib/`
 
 | Parameter | Comment
+| --------- | -------
 | `--sysroot=""` | Two hyphens
 | `-isysroot ""` | One hyphen and no equal symbol
 
