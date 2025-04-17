@@ -4,21 +4,10 @@
 
 Device naming convention: `<abbreviated name>_<size>_<year>[_#]`
 
-# Information
-| Command | Example | Comment
-| ------- | ------- | -------
-| List block devices | `lsblk -f` | 
-
-Repair filesystem (ext)
-1. Ensure unmounted
-2. `e2fsck -fv /dev/sd?`
-* Also applies to mapped devices, for example `e2fsck -fv /dev/mapper/mapdev`
-
 # Copy disk
 ## Block-level cloning
 `sudo dd if=/dev/sdx of=/sdx.img`
 `sudo dd if=/sdx.img of=/dev/sdy` or `cat /sdx.img > /dev/sdy`
-
 
 The data definition program copies all data 1:1. That is, the size of the
 destination storage device (sdy) has to be the same as the size of the source
@@ -223,7 +212,11 @@ Retrieve all necessary variables.
 | `cat /sys/block/sdb/queue/optimal_io_size`     | 33553920
 | `cat /sys/block/sdb/queue/physical_block_size` | 512
 
-Calculate the correct alignment using the formula `(optimal_io_size + alignment_offset) / physical_block_size)`. Given the query example `(33553920 + 0) / 512 = 65535`. The alignment should start at 32MiB or 65535s where the "s" denotes "sector" to be used as units. See however [storage device alignment — calculate the alignment of subsequent partitions of an optimal aligned 32MiB asked Nov 2 at 14:34 by user212827](https://superuser.com/questions/1264856/storage-device-alignment-calculate-the-alignment-of-subsequent-partitions-of).
+Calculate the correct alignment using the formula
+`(optimal_io_size + alignment_offset) / physical_block_size)`. Given the query
+example `(33553920 + 0) / 512 = 65535`. The alignment should start at 32MiB or
+65535s where the "s" denotes "sector" to be used as units.
+* However, see [storage device alignment — calculate the alignment of subsequent partitions of an optimal aligned 32MiB asked Nov 2 at 14:34 by user212827](https://superuser.com/questions/1264856/storage-device-alignment-calculate-the-alignment-of-subsequent-partitions-of).
 
 # Swap
 Prefer swap files instead of partition, because more adjustable for portable setups.
@@ -268,19 +261,6 @@ than the high water mark in a zone.
 Is swap active?
 * `cat /proc/swaps`
 * `swapon --show`
-
-# Resize
-## Extend partition
-1. Ensure the disk is unmounted
-2. In `parted` or `fdisk`:
-   1. Print the current partitions.
-   2. Note (1) where the partition begins, and (2) where it ends if it is between another partition.
-   3. Delete the partitions within the identified range.
-   4. Create a new partition for that range.
-   5. Exit parted, fdisk.
-   6. `resize2fs /dev/sd?`
-
-The file system should now have been extended.
 
 # Test
 | Command | Example | Comment

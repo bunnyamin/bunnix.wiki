@@ -17,7 +17,7 @@
 
 ## Criteria
 
-    -a, --archive            Archive mode; equals -Dgloprt, that is, no -H,-A,-X.
+    -a, --archive            Archive mode; equals -Dgloprt, note, no -H,-A,-X.
 
     -D                       Same as --devices and --specials.
         --devices            Preserve device files (super-user only).

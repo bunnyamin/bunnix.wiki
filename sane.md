@@ -21,7 +21,7 @@ USB connection requires the IPP protocol, normally designed for network printers
 | List device options | `scanimage -A` -> ``All options specific to device `xerox_mfp:tcp 192.168.0.109': ... ``
 
 # Server
-* SystemD `systemctl start saned.socket`
+* SystemD `systemctl status saned.socket`
 
 ## USB connection
 * `sane-find-scanner` and note the `libusb:000:000`

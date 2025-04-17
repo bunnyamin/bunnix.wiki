@@ -18,3 +18,20 @@
 
 ## Modules
 * [Building External Modules](https://docs.kernel.org/kbuild/modules.html)
+
+# System configuration variable
+* `getconf`
+
+## 5.5
+### Error
+* [Solution for "'multiple definition of yylloc' error #4](https://github.com/BPI-SINOVOIP/BPI-M4-bsp/issues/4)
+```
+/usr/bin/ld: scripts/dtc/dtc-parser.tab.o:(.bss+0x20): multiple definition of `yylloc'; scripts/dtc/dtc-lexer.lex.o:(.bss+0x0): first defined here
+collect2: error: ld returned 1 exit status
+```
+Edit ./scripts/dtc/dtc-lexer-lex.c
+```
+-YYLTYPE yylloc;
++extern YYLTYPE yylloc;
+```
+

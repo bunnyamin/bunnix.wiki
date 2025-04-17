@@ -45,6 +45,6 @@ Alternatively, configure the device on connection:
 * `Ctrl+A` then `k` to kill the process.
 * `Ctrl+A` then `i` for information about connection.
 
-In a separate terminal, conform that the connection is configured as intended:
+In a separate terminal, confirm that the connection is configured as intended:
 * `stty -F /dev/ttyUSB0 -a`
 * The `-a` for human readable output, use `-g` for TTY form.

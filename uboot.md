@@ -4,10 +4,11 @@
 * `booti` ARM64 Image
 * `bootm` fitImage, uImage (legacy)
 
+SYS_LOAD_ADDR = Default address to load the kernel or other "Image" (booti)
+
 # Build
 * [U-Boot](https://github.com/u-boot/u-boot)
 
-## Uboot
 1. `make mrproper`
 2. Export necessary environment variables:
   * `export ARCH=arm64`
@@ -21,7 +22,7 @@
   * `make xconfig`
 4. `make`
 
-The `dtb` files are found in `arch/arm/dts/`.
+The `dtb` files are found in `dts/*`.
 
 # Partition the storage device
 1. Make sure the storage device is unmounted `lslbk -f`
@@ -37,6 +38,16 @@ The `dtb` files are found in `arch/arm/dts/`.
 | Event | Error | Cause | Consequence | Remedy
 | ----- | ----- | ----- | ----------- | ------
 | Compile | `binman: Node '/binman/simple-bin/fit': subnode 'images/@atf-SEQ': Failed to read ELF file: Python: No module named 'elftools'` | | | Install `python-pyelftools`
+
+# Boot configuration
+The standard format for boot configuration files is `extlinux.conf`, as
+handled by U-Boot's "syslinux" (disk) or "pxe boot" (network). The official
+U-Boot documentation " ...recommends that distros generate extlinux.conf rather
+than boot.scr. extlinux.conf is intended to work across multiple bootloaders,
+whereas boot.scr will only work with U-Boot. ..."
+* [README.distro](https://u-boot.readthedocs.io/en/latest/develop/distro.html)
+
+The Linux kernel `CONFIG_BOOTMETH_EXTLINUX=y` enables support for `extlinux/extlinux.conf`.
 
 # Debug
 ## Shell

@@ -61,8 +61,21 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 * Remove all cached packages `paccache -rk0`.
 
 ### [AUR](https://wiki.archlinux.org/index.php/Arch_User_Repository)
-* Make package as normal user `$ makepkg -isrc`.
-* Install package `# pacman -U <package name>.pkg.tar.xz`.
+* Required to be non-root user
+* Download snapshot
+* Make package as normal user `$ makepkg -src`.
+  * `-i` Install or upgrade the package after a successful build using pacman.
+  * `-s` Install missing dependencies using pacman. When build-time or run-time
+         dependencies are not found, pacman will try to resolve them. If
+         successful, the missing packages will be downloaded and installed.
+  * `-r` Upon successful build, remove any dependencies installed by makepkg
+         during dependency auto-resolution and installation when using -s.
+  * `-c` Clean up leftover work files and directories after a successful build.
+
+* Install package requires root `# pacman -U <package name>.pkg.tar.xz`.
+
+If error `==> ERROR: Cannot find the fakeroot binary.`
+* Install `pacman -S base-devel`
 
 ### Mirrorlist
 * The mirrorlist directory `/etc/pacman.d/mirrorlist`.
@@ -443,4 +456,4 @@ If problems occur at the boot up stage then add the arguments `debug` amd `ignor
 | `checking keys in keyring`<br/>`downloading required keys...` | `error: key "CEB167EFB5722BD6" could not be looked up remotely`<br/>`error: required key missing from keyring`<br/>`error: failed to commit transaction (unexpected error)`<br/>`Errors occurred, no packages were upgraded.` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
 | `pacman` | `pacman error: duplicated database entry ...` | Two or more packages are stored in `/var/lib/pacman/local/` | | Remove the older packages `rm -r /var/lib/pacman/local/<PACKAGE>`
 | `pacman` | `<PACKADE> ... exist on filesystem` | | | `pacman -S --overwrite \* <PACKAGE NAME>`
-
+| `Pacman` | `error: failed to commit transaction (conflicting files)` | | `Errors occurred, no packages were upgraded.` | ["Failed to commit transaction (conflicting files)" error](https://wiki.archlinux.org/title/Pacman#%22Failed_to_commit_transaction_(conflicting_files)%22_error)

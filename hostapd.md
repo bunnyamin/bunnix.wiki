@@ -138,7 +138,7 @@ Information about connected stations:
 | `hostapd_cli` | `Could not connect to hostapd - re-trying` | Cannot find the Unix domain socket to connect to HostapD. | Define the variable `ctrl_interface=/var/run/hostapd` in `hostapd.conf`.
 | Connecting to the Host AP | `SME: Authentication request to the driver failed` | | The connecting computer had its own HOST AP running. After disabling it the error disappeared and a connection was established.
 | Waiting for connections | `hostapd[511]: handle_probe_req: send failed` | | 
-| Connected to AP | No Internet access | The problem may be that no DHCP server is not assigned or the firewall is blocking connections | 
+| Connected to AP | No Internet access | The problem may be that no DHCP server is not assigned or the firewall is blocking connections | If DHCP and firewall are correctly configured, the problem can resolve by itself. For example, wait a couple of hours and, or restart server, computer a couple of times.
 
 ## Errors related to invalid channel selection
 If the channel selection is invalid or cannot be determined then the `hostapd`

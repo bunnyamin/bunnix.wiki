@@ -17,9 +17,14 @@ Escape all special characters, that is, `\\x` and \$x`.
 * `-i` interface name
 * `-c` configuration file
 
-| Error | Cause | Remedy
-| ----- | ----- | ------
-| `Failed to connect to non-global ctrl_ifname: wlp0s0 error: No such file or directory` | | Add `ctrl_interface=/var/run/wpa_supplicant` in the beginning of the [/etc/wpa_supplicant/default.conf](../blob/master/fhs/etc/wpa_supplicant/default.conf).
+| Event | Error | Cause | Remedy
+| ----- | ----- | ----- | ------
+| | `Failed to connect to non-global ctrl_ifname: wlp0s0 error: No such file or directory` | | Add `ctrl_interface=/var/run/wpa_supplicant` in the beginning of the [/etc/wpa_supplicant/default.conf](../blob/master/fhs/etc/wpa_supplicant/default.conf).
+| Connected to AP | No Internet access | The problem may be that no DHCP server is not assigned or the firewall is blocking connections | If DHCP and firewall are correctly configured, the problem can resolve by itself. For example, wait a couple of hours and, or restart server, computer a couple of times.
+
+Try stop, hangs, then force reboot PC, after which it works...
+  Cache, emptying?
+
 
 # AP
 WPA supplicant can serve as an access point.

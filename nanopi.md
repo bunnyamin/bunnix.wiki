@@ -366,6 +366,7 @@ label ArchLinuxArm
 EOF
 
 ```
+
 In U-boot shell it is possible to replace or add additional parameters. For example:
 * `setenv bootargs 'console=ttyS0,1500000n8 root=/dev/mmcblk1p4'`
 * `setenv bootargs ${bootargs} console=tty0 earlyprintk=ttyS2,1500000n8 noinitrd video=HDMI-A-1:1920x1080@60`
@@ -384,7 +385,7 @@ The directory structure
     build.script
 ```
 
-The build.script:
+The build script:
 * The `config` files could be found in `arch/arm64/configs/` or
 * copy to that directory from `/path/to/u-boot/configs/nanopi5_linux_defconfig`
 
@@ -415,14 +416,6 @@ Attempting to boot with the compiled Image to ArchLinuxARM fails, regardless
 if its `initramfs` is used or not.
 
 ```
-label ArchLinux
-  kernel /Image
-  fdtdir /dtbs/rockchip/
-  fdt    /dtbs/rockchip/rk3568-nanopi-r5c.dtb
-  append root=PARTUUID=a69bdd02-d479-403c-cb0f1-8209ffb1e16 rootwait rootfstype=ext4 rw init=/usr/lib/systemd/systemd video=HDMI-A-1:1920x1080@60>
-```
-
-```
 [   10.726337] platform fe720000.saradc: deferred probe pending: platform: wait for supplier /i2c@fdd40000/pmic@20/regulators/LDO_REG7
 [   10.727528] platform fe2b0000.mmc: deferred probe pending: platform: wait for supplier /i2c@fdd40000/pmic@20/regulators/LDO_REG5
 [   10.728591] platform hdmi-sound: deferred probe pending: asoc-simple-card: parse error
@@ -438,14 +431,16 @@ label ArchLinux
 1. Mount the root partition `# mount /dev/sd?4 /mnt`
 2. Extract Arch Linux ARM distribution to mount point as root user and not as
 `sudo` in order to preserve the extended attributes and ACL:
-  * `tar -xvf ArchLinuxARM-aarch64-latest.tar -C /mnt`
+  * `tar -xvpf ArchLinuxARM-aarch64-latest.tar -C /mnt`
   * `bsdtar -xpf ArchLinuxARM-aarch64-latest.tar -C /mnt`
   * `sync`
-4. Copy the `rk3568-nanopi-r5c.dtb` from the [compiled kernel](#Compile-kernel) to `/mnt/boot/dtbs/rockchip/`.
-5. Copy or create the `extlinux/extlinux.conf`
+3. Configure boot directory:
+   * `chmod +r /boot/initramfs-linux.img`
    * `Image.gz` loads but fails at root mount?
-  * Permit it to execute `chmod +x rk3568-nanopi-r5c.dtb`.
-6. if pre-configuring the system: `arch-chroot /mnt` and
+4. Copy the `rk3568-nanopi-r5c.dtb` from the [compiled kernel](#Compile-kernel) to `/mnt/boot/dtbs/rockchip/`.
+   * Permit it to execute `chmod +x rk3568-nanopi-r5c.dtb`.
+5. Copy or create the `extlinux/extlinux.conf`
+6. If pre-configuring the system: `arch-chroot /mnt` and
    * [Basic system configuration](#basic-system-configuration)
    * [Initialize key ring](#initialize-key-ring)
    * [System update](#system-update)
@@ -479,7 +474,7 @@ A minimal configuration to expand depending on additional functional requirement
 | `/etc/localtime`   | (base) | A syslink from the [Time Zone Database](https://www.iana.org/time-zones) database to localtime: `$ ln -sf /usr/share/zoneinfo/<region>/<city> /etc/localtime`.
 | `/etc/locale.conf` | (base) | Add locale, for example, `LANG=en_US.UTF-8`.
 | `/etc/locale.gen`  | (base) | Uncomment locale in `locale.gen` and generate [locale.conf](../blob/master/fhs/etc/locale.conf) and resources in `/usr/lib/locale` with `locale-gen`. Remember, any additional language later assigned requires to be uncommented in the `locale.gen` and `locale-gen` re-generated.
-| [/etc/vconsole.conf](../blob/master/fhs/etc/vconsole.conf) | (base) | Add keyboard [loadkeys keymap](keyboard#loadkeys) as `KEYMAP`.
+| [/etc/vconsole.conf](../blob/master/fhs/etc/vconsole.conf) | (base) | Add keyboard [loadkeys keymap](keyboard#loadkeys) as `KEYMAP=<keymap>`.
 
 #### Initialize key ring
 
@@ -489,14 +484,23 @@ pacman-key --populate archlinuxarm
 ```
 
 #### System update
-* `pacman -Sy archlinux-keyring`
+* Back up `cp /boot/dtbs/rockchip/rk3568-nanopi-r5x.dtb /boot/dtbs/rockchip/rk3568-nanopi-r5x.dtb.bkup`
+
 * `pacman -Syy`
+* `pacman -Sy archlinux-keyring`
 * `pacman -Syu`
+
+Ensure:
+* `chmod +x /boot/dtbs/rockchip/rk3568-nanopi-r5x.dtb`
+* `chmod +r /boot/initramfs-linux.img`
+
+Reboot.
 
 ##### `mkinitcpio`
 * `/etc/mkinitcpio.d/linux-aarch64.preset` uses `/etc/mkinitcpio.conf`
 * `mkinitcpio -c /etc/mkinitcpio.conf -g /boot/initramfs-linux.img -k 6.8.2-1-aarch64-ARCH`
 * `chmod +r /boot/initramfs-linux.img`
+* `chmod +r /boot/initramfs-linux-fallback.img`
 
 Disable hooks:
 * `consolefont`
@@ -602,7 +606,6 @@ Cases where the wireless device has been lost:
 | Boot | `rtc-hym8563 5-0051: no valid clock/calendar values available` | |
 | Boot | `failed to open credentials directory` | |
 
-
 #### Cannot mount root
 The error occurs when using the compiled kernel Image without an `initramfs-linux.img`.
 ```
@@ -670,7 +673,7 @@ than round).
 # Debug
 
 ## Kernel crash
-The system crashes if `wpa_supplicant` and `hostapd` are started together and
+The system crashes if `wpa_supplicant` and `hostapd` are started together and it
 * [\[Seems to be a bug\]](https://github.com/rtlwifi-linux/rtk_wifi_driver_rtl8822ce/issues/3)
 
 Tried

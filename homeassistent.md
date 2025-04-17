@@ -20,7 +20,7 @@
   2. `cd ~`
   3. `python3 -m venv .`
   4. `source bin/activate`
-  5. `pip install --upgrade homeassistant`
+  5. `pip3 install --upgrade homeassistant`
 
 | Home assistant  | Arch Linux
 | --------------- | ----------
