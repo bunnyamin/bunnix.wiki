@@ -1,5 +1,5 @@
 # GNU
-* [Building and Installing a Cross-Compiler](https://gcc.gnu.org/onlinedocs/gcc-3.0.4/gcc/Cross-Compiler.html)
+* [GCC online documentation](https://gcc.gnu.org/onlinedocs/)
 
 ## Overviw
 ### Terminology
@@ -55,42 +55,47 @@ An example of a directory structure:
 
 ```
 linux/
-+-- 6.5/
++-- 5.10.235/
+    +-- .compile/arm64-defconfig/
     +-- arm64-defconfig/
     |   +-- include/
-    +-- compile-arm64-defconfig/
     +-- src/
 
 gnu/
 +-- binutils/
 |   +-- 2.36.1/
 |       +-- x86-64+generic+linux-6.x+glibc-2.41/
-|          +-- armv8.2-a-cortex-a76/
-|              +-- bin/
-|              +-- lib/
-|              |   +-- bfd-plugins/
-|              |   +-- ldscripts/
-|              +-- share/
+|           +-- .compile/
+|           |   +-- armv8.2-a-cortex-a76/
+|           +-- armv8.2-a-cortex-a76/
+|               +-- bin/
+|               +-- lib/
+|               |   +-- bfd-plugins/
+|               |   +-- ldscripts/
+|               +-- share/
+|       +-- src/
 +-- gcc/
-    +-- 8.4.0/
+    +-- 11.2.0/
         +-- x86-64+generic+linux-6.x+glibc-2.41/
+        |   +-- .compile/
+        |   |   +-- linux-5.10.235+glibc-2.33+armv8.2-a-cortex-a76/
         |   +-- linux-5.10.235+glibc-2.33+armv8.2-a-cortex-a76/
         |       +-- bootstrap/
-        |           +-- bin/
-        |           +-- include/      (symlink to usr/include)
-        |           +-- lib/          (symlink to usr/lib)
-        |           +-- lib64/        (symlink to usr/lib)
-        |           +-- libexec/
-        |           |   +-- gcc/
-        |           |   |   +-- aarch64-linux-gnu/
-        |           |   |       +-- 8.4.0/
-        |           |   +-- getconf/
-        |           +-- sbin/
-        |           +-- share/
-        |           +-- usr/
-        |           |   +-- include/  (does not seem to be used)
-        |           |   +-- lib/
-        |           +-- var/
+        |       |   +-- bin/
+        |       |   +-- include/      (symlink to usr/include)
+        |       |   +-- lib/          (symlink to usr/lib)
+        |       |   +-- lib64/        (symlink to usr/lib)
+        |       |   +-- libexec/
+        |       |   |   +-- gcc/
+        |       |   |   |   +-- aarch64-linux-gnu/
+        |       |   |   |       +-- 11.2.0/
+        |       |   |   +-- getconf/
+        |       |   +-- sbin/
+        |       |   +-- share/
+        |       |   +-- usr/
+        |       |   |   +-- include/  (does not seem to be used)
+        |       |   |   +-- lib/
+        |       |   +-- var/
         |       +-- sysroot
         |           +-- bin/
         |           +-- etc/
@@ -100,7 +105,7 @@ gnu/
         |           +-- libexec/
         |           |   +-- gcc/
         |           |   |   +-- aarch64-linux-gnu/
-        |           |   |       +-- 8.4.0/
+        |           |   |       +--11.2.0/
         |           |   +-- getconf/
         |           +-- sbin/
         |           +-- share/
@@ -109,7 +114,6 @@ gnu/
         |           |   +-- lib/
         |           |   +-- lib64/    (symlink to usr/lib)
         |           +-- var/
-        +-- compile-aarch64/
         +-- src/
 ```
 
@@ -125,31 +129,31 @@ types of errors:
 * [GCC § LD cannot find modules in path](gcc#ld-cannot-find-modules-in-path)
 
 Most other errors were resolved when the paths were correctly defined.
-* [troubleshooting](#debug,-errors,-troubleshooting)
+* [troubleshooting](#debug-errors-troubleshooting)
 
 ### Configuration variables
 Note that the `make` has been downgraded because of a [bug when compiling `glibc`](#endless-re-executing).
-* If glibc <2.41 then `make` <4.4
+* Basically, if glibc <2.41 then `make` <4.4
 
-[config_binutils-2.34+gcc-8.4.0_glibc-2.31+linux-5.5+aarch64.sh](...)
+[config_binutils-2.36.1+gcc-11.2.0_glibc-2.33+linux-5.10.235+aarch64.sh](...)
 ```
 ARCH_GNU='aarch64'
 ARCH_LNX='arm64'
 GNU_ROOT_DIR='/obj/g/gnu'
 
 OS='linux'
-OS_V='5.5'
+OS_V='5.10.235'
 OS_ROOT_DIR='/obj/l/linux'
 OS_CFG='defconfig'
 
-BINUTILS_V='2.34'
-GCC_V='8.4.0'
-GLIB_V='2.31'
+BINUTILS_V='2.36.1'
+GCC_V='11.2.0'
+GLIB_V='2.33'
 MAKE_V='4.3'
 
-# Define as "generic" if no specific ISA-CPU is the intended target.
+# Define as "generic" if no specific ISA and,or CPU is the intended target.
+# * ISA is more generic than CPU (specific implementation)
 # * Cortex-a76 support since GCC 9
-# * ISA is more generic than CPU (implementation)
 ISA='armv8.2-a'
 CPU='cortex-a76'
 
@@ -205,9 +209,10 @@ SYSROOT_PATH="$TOOLCHAIN_PATH/sysroot/"
 
 GCC_BASE_DIR="$GNU_ROOT_DIR/gcc/$GCC_V/"
 GCC_SRC_DIR="$GCC_BASE_DIR/src/"
-GCC_COMP_DIR="$GCC_BASE_DIR/compile-$ARCH_GNU/"
+GCC_COMP_DIR="$GCC_BASE_DIR/$CHOST_ARCH/.compile/$TOOLCHAIN_V/"
 GCC_BOOTSTRAP_DIR="$GCC_BASE_DIR/$BOOTSTRAP_PATH"
 GCC_BUILD_DIR="$GCC_BASE_DIR/$TOOLCHAIN_PATH"
+GCC_BIN_DIR="$GCC_BUILD_DIR/bin"
 
 BOOTSTRAP_DIR="$GCC_BASE_DIR/$BOOTSTRAP_PATH"
 BOOTSTRAP_BIN_DIR="$BOOTSTRAP_DIR/bin/"
@@ -225,13 +230,13 @@ SYSROOT_LIB64_DIR="$SYSROOT_DIR/$LIB64_PATH/"
 
 BINUTILS_BASE_DIR="$GNU_ROOT_DIR/binutils/$BINUTILS_V/"
 BINUTILS_SRC_DIR="$BINUTILS_BASE_DIR/src/"
-BINUTILS_COMP_DIR="$BINUTILS_BASE_DIR/compile-$ARCH_GNU/"
+BINUTILS_COMP_DIR="$BINUTILS_BASE_DIR/$CHOST_ARCH/.compile/$TARGET_ARCH/"
 BINUTILS_BUILD_DIR="$BINUTILS_BASE_DIR/$CHOST_ARCH/$TARGET_ARCH/"
 BINUTILS_BIN_DIR="$BINUTILS_BUILD_DIR/bin/"
 
 GLIBC_BASE_DIR="$GNU_ROOT_DIR/glibc/$GLIB_V/"
 GLIBC_SRC_DIR="$GLIBC_BASE_DIR/src/"
-GLIBC_COMP_DIR="$GLIBC_BASE_DIR/compile-$ARCH_GNU/"
+GLIBC_COMP_DIR="$GLIBC_BASE_DIR/$CHOST_ARCH/.compile/$TARGET_ARCH/"
 GLIBC_BUILD_DIR="$BOOTSTRAP_DIR/"
 ```
 
@@ -244,12 +249,12 @@ The Linux headers must be built for target architecture. For example aarch64 (ar
 A basic build without any pre-post tests or directory creation.
 ```
 #!/bin/bash
-LNX_VERSION='5.5'
+LNX_VERSION='5.10.235'
 
 LNX_ROOT_DIR='/obj/l/linux/'
 LNX_BASE_DIR="$LNX_ROOT_DIR/$lnx_version/"
 LNX_BUILD_DIR="$LNX_BASE_DIR/$ARCH_LNX/"
-LNX_COMP_DIR="$LNX_BASE_DIR/compile-$ARCH_LNX/"
+LNX_COMP_DIR="$LNX_BASE_DIR/.compile/$ARCH_LNX/"
 LNX_SRC_DIR="$LNX_BASE_DIR/src/"
 
 $MAKE defconfig
@@ -296,7 +301,7 @@ For a list of documented parameters:
 
 ##### In example
 The example documents those parameters used to compile a working cross-compiler.
-* Note the absence of [the `configure` parameter `--root-sysroot`](#the-`configure`-parameter-`--root-sysroot`).
+* Note the absence of [the `configure` parameter `--root-sysroot`](#the-configure-parameter---root-sysroot).
 
 * `--build="$MACHTYPE"`
   defines the architecture on which the compilation is done.
@@ -311,7 +316,7 @@ The example documents those parameters used to compile a working cross-compiler.
   defines the supported specific CPU architecture for which the cross-compiler is used to compile binaries;
   for example `Cortex-a76` support since GCC 9.
 * `--with-sysroot`
-  [defines the system root for toolchain](#the-parameter-`--with-sysroot`).
+  [defines the system root for toolchain](#the-parameter---with-sysroot).
 * `--disable-multilib`
   disables support for executing binaries for other CPU architectures on the
   target CPU architecture.
@@ -366,6 +371,25 @@ binutils/
     +-- lib/
     +-- share/
 ```
+
+###### Gotcha
+If the directories are merged then the "bin" directory will contained both the
+files named
+* with architecture specific prefix `aarch64-linux-gnu-*`,
+  for example `aarch64-linux-gnu-gcc` and `aarch64-linux-gnu-ld`, and
+* without architecture specific prefix, for example `gcc` and `ld`.
+
+This causes a problem during cross-compilation of the Linux kernel:
+1. The path variable is required to be `GCC_BIN_DIR:$BINUTILS_BIN_DIR:$PATH`
+2. The binaries required for the host first searches the `GCC_BIN_DIR`, then
+   `$BINUTILS_BUILD_DIR`
+3. Normally the binaries required for the host would not be found and the search
+   moves on to find the correct binaries in `$PATH`
+4. However, because the generic binary file names exist in the `$BINUTILS_BIN_DIR`
+   they will be used, causing errors such as `as: unrecognized option '--64'`
+
+The implemented solution is to define path as `GCC_BIN_DIR:$PATH` and create
+symbolic links from `aarch64-linux-gnu-*` in `$BINUTILS_BIN_DIR` to `GCC_BIN_DIR`.
 
 ### 2. Build GCC (preparatory)
 * [Installing GCC: Configuration](https://gcc.gnu.org/install/configure.html)
@@ -445,7 +469,7 @@ A basic configuration without any pre-post tests or directory creation. For a mo
 * [3-glibc-preparatory.sh](../blob/master/fhs/obj/gnu/.make/build-cross-compiler/3-glibc-preparatory.sh)
 
 Recommendation:
-* Test for existence of header files before configuration.
+* Test for existence of Linux header files before configuration.
 
 ```
 export PATH="$BOOTSTRAP_BIN_DIR:$PATH"
@@ -596,7 +620,7 @@ For a list of documented parameters:
 * [GCC](gcc#cross-compiler)
 
 # Debug, errors, troubleshooting
-Debugging can be difficult as an incorrect path at an early stage may not cause
+Debugging can be difficult as an incorrect setting at an early stage may not cause
 an error until a later stage.
 
 ## Gotcha
