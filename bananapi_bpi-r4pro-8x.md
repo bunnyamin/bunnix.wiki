@@ -48,6 +48,7 @@ Architecture and routing
 * BPI-R4Pro-8X-BE14-MT76-OpenWRT24.10-DSA-sdcard-251229
 
 | # | Sector Start | Sector Stop | Size    | Name       | Content
+| - | ------------ | ----------- | ------- | ---------- | -------
 | 1 | 34           | 8191        | 4.0 MiB | bl2        | idbloader.img
 | 2 | 8192         | 9215        | 512 KiB | ubootenv   | U-Boot env (empty)
 | 3 | 9216         | 13311       | 2.0 MiB | factory    | Factory data (empty)
@@ -116,7 +117,7 @@ I could not recreate a working partition map and boot process. The approach take
 4. Format the partition 5 to ext4
    `mkfs.ext4 -L root /dev/sd?5`
 5. Make a note of the PARTUUID:
-   `blkid /dev/sdb5`
+   `blkid /dev/sd?5`
 
 # Boot-loader
 ## Copy from BPI-R4Pro-8X-BE14-MT76-OpenWRT (24.10-DSA-251229)
@@ -156,12 +157,10 @@ Test kernel boot:
 `setenv ramdisk_addr_r 0x62000000`
 
 1. Load the Kernel (usually around 20-30MB)
-`ext4load mmc 0:5 ${kernel_addr_r} /boot/Image`      # Linux 7.x-aarch64-ARCH
-`ext4load mmc 0:5 ${kernel_addr_r} /boot/Image.owrt` # Linux 6.6.93
+`ext4load mmc 0:5 ${kernel_addr_r} /boot/Image`
 
 2. Load the Device Tree Blob (the hardware map)
-`ext4load mmc 0:5 ${fdt_addr_r} /boot/dtbs/mediatek/mt7988a-bananapi-bpi-r4-pro-8x-sd.dtb`     # ARM 7.x-aarch64-ARCH
-`ext4load mmc 0:5 ${fdt_addr_r} /boot/dtbs/mediatek/mt7988a-bananapi-bpi-r4-pro-8x-sd-rtc.dtb` # Custom from OpenWRT
+`ext4load mmc 0:5 ${fdt_addr_r} /boot/dtbs/mediatek/mt7988a-bananapi-bpi-r4-pro-8x-sd.dtb`
 
 3. Set the Kernel command line
 `setenv bootargs "console=ttyS0,115200 root=/dev/mmcblk0p5 rw rootwait"`
@@ -176,8 +175,9 @@ The OpenWRT U-boot does not support "sysboot".
 If using initrd:
 * `setenv boot_arch 'setenv kernel_addr_r 0x50000000; setenv fdt_addr_r 0x60000000; setenv ramdisk_addr_r 0x62000000; ext4load mmc 0:5 ${kernel_addr_r} /boot/Image; ext4load mmc 0:5 ${fdt_addr_r} /boot/dtbs/mediatek/mt7988a-bananapi-bpi-r4-pro-8x-sd.dtb; ext4load mmc 0:5 ${ramdisk_addr_r} /boot/uInitrd; setenv bootargs "console=ttyS0,115200 pci=rescan root=/dev/mmcblk0p5 rw rootwait earlycon=uart8250,mmio32,0x11000000"; booti ${kernel_addr_r} ${ramdisk_addr_r} ${fdt_addr_r}'`
 * The NVMe modules are however loaded before the PCI bridge. The kernel command
-  line "pci=rescan" scans the bus after the modules loaded. However, it rescans
+  line `pci=rescan` scans the bus after the modules loaded. However, it rescans
   for all modules. If required to only load specific modules, use initramfs "hooks".
+
 Else:
 * `setenv boot_arch 'setenv kernel_addr_r 0x50000000; setenv fdt_addr_r 0x60000000; ext4load mmc 0:5 ${kernel_addr_r} /boot/Image; ext4load mmc 0:5 ${fdt_addr_r} /boot/dtbs/mediatek/mt7988a-bananapi-bpi-r4-pro-8x-sd.dtb; setenv bootargs "console=ttyS0,115200 root=/dev/mmcblk0p5 rw rootwait earlycon=uart8250,mmio32,0x11000000"; booti ${kernel_addr_r} - ${fdt_addr_r}'`
 
@@ -195,7 +195,7 @@ saveenv
 As if writing (2026-06) the mainline support for the board is still in progress
 and is still not sufficient for the system to boot up. The working approach to
 achieve full support for DTB, SystemD, NVMe and Ethernet ports was to compile
-the official SINOVOIP [BPI-R4Pro-8X-BE14-MT76-OpenWRT (24.10-DSA-251229)](#BPI-R4Pro-8X-BE14-MT76-OpenWRT-(24.10-DSA-251229))
+the official SINOVOIP [BPI-R4Pro-8X-BE14-MT76-OpenWRT (24.10-DSA-251229)](#bpi-r4pro-8x-be14-mt76-openwrt-2410-dsa-251229)
 and use its DTB, firmware, Image, modules.
 
 1. Mount the root partition `mount /dev/sd?5 /mnt`
@@ -204,7 +204,7 @@ and use its DTB, firmware, Image, modules.
   * `tar -xvpf ArchLinuxARM-aarch64-latest.tar -C /mnt` or
   * `bsdtar -xpf ArchLinuxARM-aarch64-latest.tar -C /mnt` and
   * `sync`
-3. `arch-chroot`
+3. `arch-chroot /mnt`
   * Setup the system and install necessary packages:
     * `pacman-key --init`
     * `pacman-key --populate archlinuxarm`
@@ -215,19 +215,16 @@ and use its DTB, firmware, Image, modules.
   * Recommended packages:
     * `pacman --disable-sandbox -S dtc ethtool libgpiod uboot-tools usbtools`
 4. If pre-configuring the system:
-   * [Basic system configuration](#basic-system-configuration)
-   * [Initialize key ring](#initialize-key-ring)
-   * [System update](#system-update)
+   * Basic system configuration
    * Install necessary packages, for example to read manuals, compile, copy files, network.
    * Exit `arch-chroot`
-5. If intending to install on the eMMC (8GB) or SPI NAND (256MB).
+5. If intending to install on the eMMC (8GB) or SPI NAND (256MB) or SSD/NVMe.
    * Copy `ArchLinuxARM-aarch64-latest.tar` or ensure that `rsync` is installed
    * Boot with SD-Card then mount local eMMC or SPI NAND:
      * [Partition](#partition) the eMMC, for example `mmcblk0`
      * Extract Arch Linux Arm to mounted root (step 2 above) or
      * Copy OS from SD to local eMMC `rsync -avxHAXhn --exclude='/mnt' / /mnt`
-     * Remember to update PARTUUID for extlinux!
-6. [BPI-R4Pro-8X-BE14-MT76-OpenWRT (24.10-DSA-251229)](#BPI-R4Pro-8X-BE14-MT76-OpenWRT-(24.10-DSA-251229))]
+6. Build [BPI-R4Pro-8X-BE14-MT76-OpenWRT (24.10-DSA-251229)](#bpi-r4pro-8x-be14-mt76-openwrt-2410-dsa-251229)
    * Copy the Image: `build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/arch/arm64/boot/Image /mnt/boot/`
    * Copy modules:
      * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/packages/ipkg-aarch64_cortex-a53/*/lib/modules/6.6.93/* /mnt/lib/modules/6.6.93/`
@@ -237,6 +234,7 @@ and use its DTB, firmware, Image, modules.
      * `cp build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20241110/mediatek /mnt/lib/firmware/`
    * Copy Aeonsemi AS21xxx module and firmware
      * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/phy-as21xxx/ipkg-aarch64_cortex-a53/as21xxx-firmware/lib/firmware/as21x1x_fw.bin /mnt/lib/firmware/`
+        * May be necessary to create a symbolic link to it from `/mnt/lib/firmware/`
      * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/phy-as21xxx/ipkg-aarch64_cortex-a53/kmod-phy-as21xxx/lib/modules/6.6.93/aeon_as21xxx.ko /mnt/lib/modules/6.6.93/`
    * Build module dependency map `depmod -a 6.6.93`
    * Load modules:
@@ -245,7 +243,7 @@ and use its DTB, firmware, Image, modules.
      * `echo "aeon_as21xxx" > /mnt/etc/modules-load.d/10-ethernet.conf`
      * `echo "nvme" > /mnt/etc/modules-load.d/20-nvme.conf`
      * `echo "nvme" > /mnt/etc/modules-load.d/15-usb.conf`
-   * `arch-chroot`
+   * `arch-chroot /mnt`
      * "Mask" EFI mounting:
        * `systemctl mask efi.mount`
        * `systemctl mask efi.automount`
@@ -253,7 +251,7 @@ and use its DTB, firmware, Image, modules.
        * Add NVMe modules `MODULES=(nvme nvme-core)`
        * `mkinitcpio -k 6.6.93 -g /boot/initramfs-linux.img`
        * Verify `lsinitcpio /boot/initramfs-linux.img | grep -i nvme`
-       * The U-boot does not support initramfs. Create InitRD from InitRamFS:
+       * The OpenWRT U-boot does not support initramfs. Create initrd from initramfs:
        * `mkimage -A arm64 -O linux -T ramdisk -C none -n "Arch Linux ARM initramfs" -d /boot/initramfs-linux.img /boot/uInitrd`
      * Exit `arch-chroot`
 7. `unmount /mnt`
@@ -269,9 +267,9 @@ and use its DTB, firmware, Image, modules.
 ### Build
 Overview:
 1. Do not follow the official documentation
-   * `git pull` or `./scripts/feeds update -a` can introduce errors
+   * `./scripts/feeds update -a` can introduce errors
 2. Build toolchain
-   * Need to patch cmake
+   * Need to [patch cmake](#patch-cmake)
    * Need to fix GCC errors
 3. Compile firmware
 4. Compile Image
@@ -297,7 +295,7 @@ When running code ensure as same user as owner of downloaded repository, for exa
   * Kernel modules / Hardware Monitoring Support / M or *
 2. Update config: `make defconfig`
 3. Build toolchain
-   * Patch cmake
+   * [Patch cmake](#patch-cmake)
    * If running gnu++20 (GCC version 16), either
      * patch GCC errors or
      * fix them when they occur
@@ -343,7 +341,7 @@ Remedy:
 +#endif
 
 ```
-If access to the cmake.cxx source file, test that the patch works:
+If access to the `cmake.cxx` source file, test that the patch works:
 `patch --dry-run build_dir/host/cmake-3.30.5/Source/cmake.cxx -p1 < tools-cmake\ 170-kitware-disable-devirtualization.patch`
 
 #### Fix GCC error
@@ -414,6 +412,9 @@ Name=lanN
 Description=...
 MACAddressPolicy=random
 ```
+
+# System update
+[Todo]
 
 # UART
 An ordinary USB-C cable should suffice:
