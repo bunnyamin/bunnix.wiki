@@ -3,7 +3,7 @@
 * https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/kernel-parameters.txt
 
 Current running kernel parameter configuration
-* `zgrep CONFIG_NFS_FS= /proc/config.gz`
+* `zgrep CONFIG_NFS_FS= /proc/config.gz` -> `CONFIG_NFS_FS=y`
 
 # Debug
 | Command | Example
@@ -20,3 +20,49 @@ Current running kernel parameter configuration
 ## Kernel messages
 Disable unsolicited kernel messages except emergency (Panic):
 * `dmesg -n 1`
+
+# Modules
+Is the devices is controlled by hardware (hard) or a program (soft): `rfkill list`. If the device is
+* "hard-blocked" then it can only be unblocked with the hardware interface, for example a button or switch
+* "soft-blocked" then it can be unblocked with the command `rfkill unblocked <device>`.
+
+```
+0: sunxi-bt: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+1: bluetooth: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+2: phy0: Wireless LAN
+        Soft blocked: no
+        Hard blocked: no
+3: hci0: Bluetooth
+        Soft blocked: no
+        Hard blocked: no
+```
+## Kernel mode settings
+KMS (kernel mode settings)
+
+* `module_name.parameter_name=parameter_value`
+
+`video=HDMI-A-1:1024x768@85`
+
+Test status of display connection:
+* `cat /sys/class/drm/card1-HDMI-A-1/status`
+
+## List modules
+* `modprobe -c`
+
+## Load module
+Temporarily
+* `insmod /path/to/module.ko`
+
+Permanently
+* `echo 'module' > /etc/modules-load.d/name.conf`
+
+### Block modules
+* `/etc/modprobe.d/blacklist.conf`
+
+Prevent a module from being loaded either as:
+* `blacklist <module>` The module could still be loaded as a dependency of another module that is not blacklisted.
+* `install <module> /bin/true`

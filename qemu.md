@@ -3,6 +3,24 @@
 but still holding `Ctrl`, then press `C`. A prompt should appear `(qemu)` in to
 which the command `quit` ends the VM instance.
 
+
+## Change root
+Change root with a different ISA architecture
+* [\[HOW-TO\] chrooting into ARM enviorment](https://archlinuxarm.org/forum/viewtopic.php?f=30&t=9294)
+
+Arch Linux packages:
+* `qemu-user-static` QEMU static user mode emulation
+* `qemu-user-static-binfmt` Binary format rules for QEMU static user mode emulation
+
+`systemctl start systemd-binfmt.service`
+
+`ls /proc/sys/fs/binfmt_misc/` should list `qemu-aarch64`
+
+1. `sudo mount /dev/sd?? /mnt`
+2. `cp /usr/bin/qemu-aarch64-static /mnt/usr/bin`
+4. `aarch-chroot` enter the new root environment
+5. `uname -m` should return `aarch64` if successfully entered an emulated ARM64 environment
+
 ## Disk image
 The `qemuu-img` can create (`create`) a disk image in a specific format (`-f`)
 as a file of a specific size. For example:

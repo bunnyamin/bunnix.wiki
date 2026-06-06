@@ -5,7 +5,7 @@
 | ------------ | -------
 | Arch Linux | [sane](https://www.archlinux.org/packages/extra/x86_64/sane/)
 | Arch Linux | [sane-airscan](https://archlinux.org/packages/extra/x86_64/sane-airscan/)
-| Arch Linux | [xsane-gimp](https://www.archlinux.org/packages/extra/x86_64/xsane-gimp/)
+| ~~Arch Linux | [xsane-gimp](https://www.archlinux.org/packages/extra/x86_64/xsane-gimp/)~~
 
 * Arch Linux Wiki [SANE](https://wiki.archlinux.org/index.php/SANE)
 * Arch Linux Wiki [SANE/Scanner-specific problems](https://wiki.archlinux.org/index.php/SANE/Scanner-specific_problems)

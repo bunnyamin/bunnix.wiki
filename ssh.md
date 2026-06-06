@@ -2,9 +2,19 @@
 # Server
 ## Configuration
 * [/etc/ssh/sshd_config](../blob/master/fhs/etc/ssh/sshd_config)
-* `sshd -t` "Test mode. Only check the validity of the configuration file and
-   sanity of the keys.  This is useful for updating SSHD reliably as
-   configuration options may change.".
+  * `sshd -t` "Test mode. Only check the validity of the configuration file and
+    sanity of the keys.  This is useful for updating SSHD reliably as
+    configuration options may change.".
+  * `HostKeyAlgorithms ...` Algorithm used to verify host
+  * `KexAlgorithms ...` Algorithm used to exchange keys
+  * `PermitRootLogin no`
+  * `PasswordAuthentication no`
+  * `PermitEmptyPasswords no`
+  * `PubkeyAuthentication yes`
+  * `AuthenticationMethods publickey`
+
+* [/etc/ssh/ssh_config](../blob/master/fhs/etc/ssh/ssh_config)
+  * `KexAlgorithms ...` Algorithm used to exchange keys
 
 ### Connection
 Keep connection alive; prevent freezing.
@@ -30,8 +40,8 @@ the server sends messages to the client console.
 ### SystemD
 * `/lib/systemd/system/sshd.service`
 
-The `systemctl enable sshd.socket` only invokes SSH when a connection is
-attempted to be established. As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management)
+~~The `systemctl enable sshd.socket` only invokes SSH when a connection is
+attempted to be established. As described in [Arch Linux Wiki article on SSH](https://wiki.archlinux.org/index.php/OpenSSH#Daemon_management)~~
 > OpenSSH 8.0p1-3 has removed support for the `/systemd/system/sshd.socket` due to it being susceptible to denial of service.
 
 | Event | Error | Cause | Remedy
@@ -46,34 +56,38 @@ attempted to be established. As described in [Arch Linux Wiki article on SSH](ht
 * [SSH Tips and why ProxyJump is awesome](https://blog.ktz.me/ssh-tips-and-tricks/)
 
 ## One-to-one connection
-### Server-side
-1. Configure the server `.ssh/sshd_config`
-2. Login to the user client account that is to use SSH on the server.
-   * Create file `.ssh/authorized_keys` if it does not exist.
-   * Create the key pairs if not using an existing key pair.
-3. Add the user's public key to `~/.ssh/authorized_keys` for the user's account on the server.
-   * If no terminal access to the server and the client at the same time:
-     * `ssh-copy-id -i ~/.ssh/pub/key user@<SERVER IP>`
-   * If terminal access to the server and the client at the same time:
-     * Create or overwrite existing file `cat <PUBLIC KEY> > ~/.ssh/authorized_keys`
-     * Append to existing file `cat <PUBLIC KEY> >> ~/.ssh/authorized_keys`
-     * Open file and paste the public key into it. Each row represents a public key.
-       The format for each row is the same as the public key: `ssh-ed25519 <PUBLIC KEY> <COMMENT>`
-4. Ensure server keys are generated for each algorithm used.
-  * Directory `/etc/ssh/`
-  * If one or more key types already exist, and is to be updated, remove them and
-    then re-generate new keys.
-    * `ssh-keygen -A` or `systemctl restart sshdgenkeys.service`
-5. Print the applicable server key. For example:
-   * `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`
+1. Configure the server:
+   * The user account that is allowed to login remotely and
+   * `.ssh/sshd_config` to accept key algorithms
+   * `.ssh/ssh_config` to accept key algorithms
+   * Ensure server keys are generated for each algorithm allowed.
+     * Directory `ls /etc/ssh/`
+     * If one or more key types already exist, and is to be updated, remove them and then re-generate new keys.
+       * `ssh-keygen -A` or `systemctl restart sshdgenkeys.service`
+   * Print the applicable server key. For example:
+     * `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`
+2. On client, create the key pairs if not using an existing key pair.
+   * The public key needs to be copied to the server.
+3. If the user has no previous public key access to the server:
+   * On server, temporarily disable `PubkeyAuthentication` and enable `PasswordAuthentication` to allow the user to login from client to server using password.
+4. Copy the public key file to the server:
+   1. Login to user account on server and create file `.ssh/authorized_keys` if it does not exist.
+   2. On client, `ssh-copy-id -i ~/.ssh/key.pub [-p <PORT>] user@<SERVER IP>`
+      * Ensure that the public key filename ends with "pub" and is in the same directory as the private key.
+5. Copy the public key content to the server:
+   * Create or overwrite existing file `cat <PUBLIC KEY> > ~/.ssh/authorized_keys`
+   * Append to existing file `cat <PUBLIC KEY> >> ~/.ssh/authorized_keys`
+   * Open `.ssh/authorized_keys` and paste the public key into it. Each row represents a public key.
+     The format for each row is the same as the public key: `ssh-ed25519 <PUBLIC KEY> <COMMENT>`
 
 #### Key
 * [SSH keys](https://wiki.archlinux.org/index.php/SSH_keys)
 
 | Command | Example | Comment
 | ------- | ------- | -------
+| Key. supported algorithms | `$ ssh -Q <"kex" for key exhange, "key" for host keys>`
 | Key, change password | `$ ssh-keygen -p [-P old_passphrase] [-N new_passphrase] -f ~/<FILE>`
-| Key, copy to server | `$ ssh-copy-id -n -i ~/<FILE> -p <PORT> <USER>@<IP, DOMAIN NAME>`.
+| Key, copy to server | `$ ssh-copy-id -i ~/<FILE> -p <PORT> <USER>@<IP, DOMAIN NAME>`.
 | Key, generate ED25519 | `$ ssh-keygen -t ed25519 -C "<COMMENT>" -f "<FILE>"` | ED25519 when backward compatibility is not required.
 | Key, generate fingerprint | `ssh-keygen -lf ~/.ssh/key.pub`
 | Key, generate public key from private key | Read a private OpenSSH format file and print an OpenSSH public key to stdout `ssh-keygen -y -f ~/.ssh/id_rsa > ~/.ssh/id_rsa.pub`.
@@ -166,4 +180,4 @@ SSH with `-X` or `-Y`
 | [login](#login) | `Agent admitted failure to sign using the key.<br/>debug1: No more authentication methods to try.</br/>Permission denied (publickey).` | | `ssh -T <~/.ssh/config name, alias>`, and make sure the `IdentityFile` path to the public key is correct.
 | [login](#login) | `No route to host.` | `The server is down`. For example, sleeping. | Restart the server.
 | `ssh -p user@server` | `Connection refused` | Ensure that the IP and port is not restricted in `/etc/ssh/sshd_config` and is not blocked by firewall rules.
-
+| `ssh-copy-id ...` | `/usr/bin/ssh-copy-id: ERROR: Unable to negotiate with <IP> port <PORT>: no matching host key type found. Their offer: <EMPTY, or specific algorithm>` | Client-server "HostKeyAlgorithms" mismatch | Add at least one algorithm on the server or client that both accept.

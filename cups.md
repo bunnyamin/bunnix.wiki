@@ -55,7 +55,9 @@
    * When prompted for login, try the credentials for `root`.
 3. Connection:
    * Available connections can be found with `lpinfo -v`
-   * Provide a valid connection, for example `ipp://192.168.0.10/ipp/print`
+   * Provide a valid connection, for example
+     * `ipp://192.168.0.10/ipp/print`
+     * `ipp://192.168.0.10/printers/<NAME OF PRINTER ON SERVER>`
 4. Select driver
    * PPD are obsolete, when possible use IPP Everywhere.
       1. Locate the latest driver PPD file.

@@ -14,7 +14,8 @@ Version supported by server and client
 | [RFC7862 (Network File System (NFS) Version 4 Minor Version 2 Protocol, 201001, PROPOSED STANDARD)](https://tools.ietf.org/html/rfc7862) | Updated by [RFC8178](https://tools.ietf.org/html/rfc8178) -- which refers back to [RFC5661](https://tools.ietf.org/html/rfc5661).
 
 # Client
-Mount remote point `# mount -t nfs4 <SERVER IP>:/<SOURCE PATH> <TARGET PATH>`.
+* Mount remote point: `# mount -t nfs4 <SERVER IP>:/<SOURCE PATH> <TARGET PATH>`
+* Mounting in fstab: `<nfs-server ip>:/exported-dir  /local-dir nfs _netdev,x-systemd.automount,rw,noatime,async,nfsvers=4,minorversion=2,rsize=1048576,wsize=1048576,hard,namlen=255,timeo=600,retrans=2  0 0`
 
 # Server
 ## Configuration
@@ -72,7 +73,7 @@ Disable if running `AUTH_UNIX` (`AUTH_SYS`), or enable if running other security
 | client | [/etc/modprobe.d/nfs.conf](../blob/master/fhs/etc/modprobe.d/nfs.conf) | `options nfs.nfs4_disable_idmapping=<0, 1>` | `cat /sys/module/nfs/parameters/nfs4_disable_idmapping` -> `<N, Y, "No such file or directory">`
 
 # Debug
-> [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
+* [archlinux netboot diskless node/system, systemd on NFS (v4) fails, rpc.idmapd -- user212827 -- asked Dec 8 at 16:21](https://unix.stackexchange.com/questions/409768/archlinux-netboot-diskless-node-system-systemd-on-nfs-v4-fails-rpc-idmapd)
 
 Show all NFS shares: `nmap -p 2049 <SERVER IP>`
 
@@ -88,19 +89,20 @@ Show all NFS shares: `nmap -p 2049 <SERVER IP>`
 
 # Error, problem, troubleshooting
 
-| Error | Cause | Remedy
-| ----- | ----- | ------
-| `exportfs[1092]: exportfs: Failed to resolve [hostname]` | | Add `hostname` to [/etc/hosts](../blob/master/fhs/etc/hosts), for example, `192.168.1.2  localhost.localdomain  hostname`.
-| `Failed to start GSSAPI Proxy Daemon.` | | Define [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf).
-| `mount.nfs: Protocol not supported` | Attempting to mount [NFS exports](#exports) in the path of the `NFS root`, for example, if `export "/srv"` and `export "/srv/x"` then `mount <IP>:/srv/x`. | Mount the relative path `mount <IP>:/x`.
-| `NFS4ERR_BADOWNER (Error Code 10039)` | This error is returned when an owner or owner_group attribute value or the who field of an ACE within an ACL attribute value cannot be translated to a local representation. [RFC7530](https://tools.ietf.org/html/rfc7530), [RFC5661](https://tools.ietf.org/html/rfc5661), [RFC7862](https://tools.ietf.org/html/rfc7862). | 
-| `NFS4ERR_SYMLINK (Error Code 10029)` | The current filehandle designates a symbolic link when the current operation does not allow a symbolic link as the target. [RFC7530](https://tools.ietf.org/html/rfc7530), [RFC5661](https://tools.ietf.org/html/rfc5661), [RFC7862](https://tools.ietf.org/html/rfc7862). | 
-| `NFS4ERR_NOENT (Error Code 2)` | This indicates no such file or directory. The file system object referenced by the name specified does not exist. | The error could be expected. The current filehandle is assumed to refer to a regular directory a named attribute directory. `LOOKUPP` assigns the filehandle for its parent directory to be the current filehandle. If there is no parent directory, an `NFS4ERR_NOENT` error must be returned. Therefore, `NFS4ERR_NOENT` will be returned by the server when the current filehandle is at the root or top of the server's file tree. [RFC7530](https://tools.ietf.org/html/rfc7530), [RFC5661](https://tools.ietf.org/html/rfc5661), [RFC7862](https://tools.ietf.org/html/rfc7862).
-| `rpc.idmapd: Skipping configuration file "/etc/idmapd.conf": No such file or directory.` | | Define [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf).
-| `clnt_create: RPC: Program not registered` | | Reboot.
-| `nss_getpwnam: name '0' does not map into domain 'localdomain'` | | Disable [idmapping](#idmapping).
-| `name_lookup: nfs4_uid_to_name: for 4294967294 failed: Unknown error -2`<br/>`name_lookup: nfs4_gid_to_name: for 4294967294 failed: Unknown error -2` | | Disable [idmapping](#idmapping).
-| `Failed to mount Huge Page File System.`<br/>`Failed to mount POSIX Message Queue File System.`<br/>`Failed to mount Kernel Debug File System.`<br/>`Failed to mount Kernel Trace File System.`<br/>`Failed to mount Temporary Directory (/tmp).`<br/>`Failed to mount Kernel Configuration File System.`<br/>`Failed to start Remount Root and Kernel Files Systems.`<br/> | | Disable [idmapping](#idmapping).
+| Event | Error | Cause | Remedy
+| ----- | ----- | ----- | ------
+|       | `exportfs[1092]: exportfs: Failed to resolve [hostname]` | | Add `hostname` to [/etc/hosts](../blob/master/fhs/etc/hosts), for example, `192.168.1.2  localhost.localdomain  hostname`.
+|       | `Failed to start GSSAPI Proxy Daemon.` | | Define [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf).
+|       | `mount.nfs: Protocol not supported` | Attempting to mount [NFS exports](#exports) in the path of the `NFS root`, for example, if `export "/srv"` and `export "/srv/x"` then `mount <IP>:/srv/x`. | Mount the relative path `mount <IP>:/x`.
+|       | `NFS4ERR_BADOWNER (Error Code 10039)` | This error is returned when an owner or owner_group attribute value or the who field of an ACE within an ACL attribute value cannot be translated to a local representation. [RFC7530](https://tools.ietf.org/html/rfc7530), [RFC5661](https://tools.ietf.org/html/rfc5661), [RFC7862](https://tools.ietf.org/html/rfc7862). | 
+|       | `NFS4ERR_SYMLINK (Error Code 10029)` | The current filehandle designates a symbolic link when the current operation does not allow a symbolic link as the target. [RFC7530](https://tools.ietf.org/html/rfc7530), [RFC5661](https://tools.ietf.org/html/rfc5661), [RFC7862](https://tools.ietf.org/html/rfc7862). | 
+|       | `NFS4ERR_NOENT (Error Code 2)` | This indicates no such file or directory. The file system object referenced by the name specified does not exist. | The error could be expected. The current filehandle is assumed to refer to a regular directory a named attribute directory. `LOOKUPP` assigns the filehandle for its parent directory to be the current filehandle. If there is no parent directory, an `NFS4ERR_NOENT` error must be returned. Therefore, `NFS4ERR_NOENT` will be returned by the server when the current filehandle is at the root or top of the server's file tree. [RFC7530](https://tools.ietf.org/html/rfc7530), [RFC5661](https://tools.ietf.org/html/rfc5661), [RFC7862](https://tools.ietf.org/html/rfc7862).
+|       | `rpc.idmapd: Skipping configuration file "/etc/idmapd.conf": No such file or directory.` | | Define [/etc/idmapd.conf](../blob/master/fhs/etc/idmapd.conf).
+|       | `clnt_create: RPC: Program not registered` | | Server side: Confirm the NFS server is running. If server is running and error still persists, on client side: Reboot.
+|       | `nss_getpwnam: name '0' does not map into domain 'localdomain'` | | Disable [idmapping](#idmapping).
+|       | `name_lookup: nfs4_uid_to_name: for 4294967294 failed: Unknown error -2`<br/>`name_lookup: nfs4_gid_to_name: for 4294967294 failed: Unknown error -2` | | Disable [idmapping](#idmapping).
+|       | `Failed to mount Huge Page File System.`<br/>`Failed to mount POSIX Message Queue File System.`<br/>`Failed to mount Kernel Debug File System.`<br/>`Failed to mount Kernel Trace File System.`<br/>`Failed to mount Temporary Directory (/tmp).`<br/>`Failed to mount Kernel Configuration File System.`<br/>`Failed to start Remount Root and Kernel Files Systems.`<br/> | | Disable [idmapping](#idmapping).
+| `showmount -e 192.168.0.1` | `clnt_create: RPC: Unable to receive` | Determine precise cause, for example | `rpcinfo -p 192.168.0.1` -> `192.168.0.1: RPC: Remote system error - No route to host`
 
 Enable and disable RPC debugging.
 

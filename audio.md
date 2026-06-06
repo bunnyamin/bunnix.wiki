@@ -80,6 +80,16 @@ card 0: PCH [HDA Intel PCH], device 9: HDMI 3 [HDMI 3]
 
 * `aplay -D plughw:<CARD>,<DEVICE> /usr/share/sounds/alsa/Noise.wav`
 
+# PipeWire
+
+Start server as systemctl service:
+* `systemctl --user enable --now pipewire`
+It may take a minute or so before taking effect.
+
+## Assign bluetooth devices as default sink
+`/sub/user/sub/.config/pipewire/pipewire.conf`
+* Have not tried: default.configured.audio.sink = { "name": "your_device_name" }
+
 # Pulseaudio
 
 * freedesktop.org [www/ Software/ PulseAudio/ Documentation/ User/ The Perfect Setup](https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/PerfectSetup/)
@@ -89,9 +99,11 @@ card 0: PCH [HDA Intel PCH], device 9: HDMI 3 [HDMI 3]
 * `~/.config/pulse/`
 * `/etc/pulse/`
 
-## Remote
+## Assign bluetooth devices as default sink
+Change the Profile for onboard audio from "Analog Stereo Duplex" to "Analaog Stereo Output".
 
-https://archlinux.org/packages/extra/x86_64/socat/
+## Remote
+* https://archlinux.org/packages/extra/x86_64/socat/
 
 * Ensure that the RTP module is installed for Pulseaudio on server and client.
 * On server, copy `/etc/pulse/default.pa` to `~/.config/pulse/` from where to stream audio.
@@ -113,9 +125,10 @@ https://archlinux.org/packages/extra/x86_64/socat/
 
 ## Error, problem, troubleshoot
 
-| Error | Cause | Remedy
-| ----- | ----- | ------
-| Distortion, crackling reverb echo | The sound driver cannot handle the PulseAudio timer-based scheduling, which allows for better latency management and reduced CPU usage. | Disable timer-based scheduling and enable the classic interrupt-driven approach. In `/etc/pulse/default.pa`, add `tsched=0` to the line where `load-module module-udev-detect`, that is, `load-module module-udev-detect tsched=0` (see answer by [heftig 2011-04-19 10:57:50 to question concerning "PULSEAUDIO Crackling / Distortion"](https://bbs.archlinux.org/viewtopic.php?pid=921029#p921029)).
-| No sound | Unknown, "glitch"? | Go trough all relevant sound channels and mute, un-mute them.
-
+| Event | Error | Cause | Consequence | Remedy
+| ----- | ----- | ----- | ----------- | ------
+| | Distortion, crackling reverb echo | | | The sound driver cannot handle the PulseAudio timer-based scheduling, which allows for better latency management and reduced CPU usage. | Disable timer-based scheduling and enable the classic interrupt-driven approach. In `/etc/pulse/default.pa`, add `tsched=0` to the line where `load-module module-udev-detect`, that is, `load-module module-udev-detect tsched=0` (see answer by [heftig 2011-04-19 10:57:50 to question concerning "PULSEAUDIO Crackling / Distortion"](https://bbs.archlinux.org/viewtopic.php?pid=921029#p921029)).
+| | No sound | Unknown, "glitch"? | | | Go trough all relevant sound channels and mute, un-mute them.
+| `pactl info` | `Connection failure: Connection refused` | Invalid configuration files. | Cannot start pulseaudio. | Remove configuration files in `~/.config/pulse/*`.
+| `systemctl start --user pulseaudio` | `... stat('/etc/pulse/default.pa.d'): No such file or directory` | The directory is missing. | No identified consequences. | `mkdir -p /etc/pulse/default.pa.d`
 

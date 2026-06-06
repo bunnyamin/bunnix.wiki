@@ -5,10 +5,12 @@
 | Package | Arch Linux
 | ------- | ---------
 | Daemons for the bluetooth protocol stack | [bluez](https://archlinux.org/packages/extra/x86_64/bluez/)
-| Tools to manage Bluetooth devices for Linux | [bluez-tools](https://archlinux.org/packages/extra/x86_64/bluez-tools/)
+| A set of tools to manage Bluetooth devices for Linux | [bluez-tools](https://archlinux.org/packages/extra/x86_64/bluez-tools/)
+| Development and debugging utilities for the bluetooth protocol stack | [bluez-utils](https://archlinux.org/packages/extra/x86_64/bluez-utils/)
 | Bluetooth support for PulseAudio | [pulseaudio-bluetooth](https://archlinux.org/packages/extra/x86_64/pulseaudio-bluetooth/)
 
 # `bluetoothctl`
+* `systemctl enable --now bluetooth`
 
 Add and trust device:
 1. `power on` controller

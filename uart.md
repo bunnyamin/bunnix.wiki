@@ -48,3 +48,14 @@ Alternatively, configure the device on connection:
 In a separate terminal, confirm that the connection is configured as intended:
 * `stty -F /dev/ttyUSB0 -a`
 * The `-a` for human readable output, use `-g` for TTY form.
+
+## picocom
+`picocom -b 115200 /dev/ttyUSB0`
+`picocom -b 115200 /dev/ttyACM0`
+
+# SystemD
+`systemctl status serial-getty@ttyUSB0`
+
+# Misc notes
+Using the CP2102N USB to UART bridge:
+* https://www.tspi.at/2023/05/27/cp2102basics.html#gsc.tab=0

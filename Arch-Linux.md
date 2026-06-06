@@ -27,24 +27,27 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 5. Connect to the Internet
    * [Wireless](network#wireless)
 6. Adjust system clock
-   * `[timedatectl](systemd#timedatectl)`
+   * [timedatectl](systemd#timedatectl)
 7. Select pacman [mirrorlist](#mirrorlist)
-8. `[pacstrap](#pacstrap)`
+8. [pacstrap](#pacstrap)
 9. `genfstab -U /mnt >> /mnt/etc/fstab`
     * This could be done after changed root, however see [Fstab](fstab) for possible problems.
 10. Change root `arch-chroot /mnt`
 11. Install [packages](#package) necessary for [configuration](#configuration).
 12. [Configure basic](#basic) installation.
-13. Before reboot:
+13. Populate keyring `pacman-key --populate archlinux`
+14. Before reboot:
     * Assign password for root [user](user).
     * Configure not-root [user](user).
+      * Change UID and GID if necessary, for example custom ID for NFS.
     * If the internet connection will be lost after reboot, install all minimum necessary [packages](#package).
-14. Reboot.
-15. Expand [basic configuration](#basic) as needed:
+15. Reboot
+16. Expand [basic configuration](#basic) as needed:
     * [bumblebee](#bumblebee)
     * [diskless node, workstation](#diskless-node-workstation-system)
     * [kvm](kvm)
     * [server](#server)
+    * [wayland](#wayland)
     * [xorg](#xorg)
 
 ## Pacman
@@ -59,11 +62,14 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
 * Remove specific package (`-R`), and its dependencies (`-s`) and configuration files (`-n`) `pacman -Rns <package name>`.
 * Remove all cached (`-cc`) packages `pacman -Scc`.
 * Remove all cached packages `paccache -rk0`.
+* Force re-installation of all installed packages `pacman -Syu $(pacman -Qq)`.
+
 
 ### [AUR](https://wiki.archlinux.org/index.php/Arch_User_Repository)
 * Required to be non-root user
-* Download snapshot
-* Make package as normal user `$ makepkg -src`.
+1. Download snapshot
+2. Extract the content and enter directory
+3. Make package as normal user `$ makepkg -src`.
   * `-i` Install or upgrade the package after a successful build using pacman.
   * `-s` Install missing dependencies using pacman. When build-time or run-time
          dependencies are not found, pacman will try to resolve them. If
@@ -72,10 +78,13 @@ Always do a quick comparison to the official Arch Linux [Installation guide](htt
          during dependency auto-resolution and installation when using -s.
   * `-c` Clean up leftover work files and directories after a successful build.
 
-* Install package requires root `# pacman -U <package name>.pkg.tar.xz`.
+4. Install package requires root `# pacman -U <package name>.pkg.tar.xz`.
 
 If error `==> ERROR: Cannot find the fakeroot binary.`
 * Install `pacman -S base-devel`
+
+If error `==> ERROR: PKGBUILD does not exist.`
+* Enter source code directory.
 
 ### Mirrorlist
 * The mirrorlist directory `/etc/pacman.d/mirrorlist`.
@@ -98,20 +107,26 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 ### Audio
 | package | description
 | ------- | -----------
-| [alsa-card-profiles](https://archlinux.org/packages/extra/x86_64/alsa-card-profiles/) | ALSA card profiles shared by PulseAudio.
-| [alsa-lib](https://archlinux.org/packages/extra/x86_64/alsa-lib/) | An alternative implementation of Linux sound support.
-| [alsa-topology-conf](https://archlinux.org/packages/extra/any/alsa-topology-conf/) | ALSA topology configuration files.
-| [alsa-utils](https://archlinux.org/packages/extra/x86_64/alsa-utils/) | Advanced Linux Sound Architecture - Utilities.
-| [alsa-ucm-conf](https://archlinux.org/packages/extra/any/alsa-ucm-conf/) | ALSA Use Case Manager configuration (and topologies).
-| [asoundconf (AUR)](https://aur.archlinux.org/packages/asoundconf) | Utility to read and change the user's ALSA library configuration.
-| [libpulse](https://archlinux.org/packages/extra/x86_64/libpulse/) | A featureful, general-purpose sound server (client library). Includes `pactl`.
-| [pulseaudio](https://www.archlinux.org/packages/extra/x86_64/pulseaudio/) | A featureful, general-purpose sound server.
-| [pulseaudio-alsa](https://archlinux.org/packages/extra/x86_64/pulseaudio-alsa/) | ALSA Configuration for PulseAudio.
-| [pulseaudio-bluetooth](https://archlinux.org/packages/extra/x86_64/pulseaudio-bluetooth/) | Bluetooth support for PulseAudio.
-| [pulseaudio-jack](https://archlinux.org/packages/extra/x86_64/pulseaudio-jack/) | Jack support for PulseAudio. For example, 3.5 mm jacks.
-| [pulseaudio-rtp](https://archlinux.org/packages/extra/x86_64/pulseaudio-rtp/) | RTP and RAOP support for PulseAudio.
+| [pipewire](https://archlinux.org/packages/?name=pipewire) | Low-latency audio/video router and processor
+| [pipewire-alsa](https://archlinux.org/packages/extra/x86_64/pipewire-alsa/) | Low-latency audio/video router and processor - ALSA configuration
+| [pipewire-audio](https://archlinux.org/packages/extra/x86_64/pipewire-audio/) | Low-latency audio/video router and processor - Audio support
+| [pipewire-jack](https://archlinux.org/packages/extra/x86_64/pipewire-jack/) | Low-latency audio/video router and processor - JACK replacement
+| [pipewire-pulse](https://archlinux.org/packages/extra/x86_64/pipewire-pulse/) | Low-latency audio/video router and processor - PulseAudio replacement
+| [wireplumber](https://archlinux.org/packages/extra/x86_64/wireplumber/) | Session / policy manager implementation for PipeWire
+| ~~[alsa-card-profiles](https://archlinux.org/packages/extra/x86_64/alsa-card-profiles/) | ALSA card profiles shared by PulseAudio.~~
+| ~~[alsa-lib](https://archlinux.org/packages/extra/x86_64/alsa-lib/) | An alternative implementation of Linux sound support.~~
+| ~~[alsa-topology-conf](https://archlinux.org/packages/extra/any/alsa-topology-conf/) | ALSA topology configuration files.~~
+| ~~[alsa-utils](https://archlinux.org/packages/extra/x86_64/alsa-utils/) | Advanced Linux Sound Architecture - Utilities.~~
+| ~~[alsa-ucm-conf](https://archlinux.org/packages/extra/any/alsa-ucm-conf/) | ALSA Use Case Manager configuration (and topologies).~~
+| ~~[asoundconf (AUR)](https://aur.archlinux.org/packages/asoundconf) | Utility to read and change the user's ALSA library configuration.~~
+| ~~[libpulse](https://archlinux.org/packages/extra/x86_64/libpulse/) | A featureful, general-purpose sound server (client library). Includes `pactl`.~~
+| ~~[pulseaudio](https://www.archlinux.org/packages/extra/x86_64/pulseaudio/) | A featureful, general-purpose sound server.~~
+| ~~[pulseaudio-alsa](https://archlinux.org/packages/extra/x86_64/pulseaudio-alsa/) | ALSA Configuration for PulseAudio.~~
+| ~~[pulseaudio-bluetooth](https://archlinux.org/packages/extra/x86_64/pulseaudio-bluetooth/) | Bluetooth support for PulseAudio.~~
+| ~~[pulseaudio-jack](https://archlinux.org/packages/extra/x86_64/pulseaudio-jack/) | Jack support for PulseAudio. For example, 3.5 mm jacks.~~
+| ~~[pulseaudio-rtp](https://archlinux.org/packages/extra/x86_64/pulseaudio-rtp/) | RTP and RAOP support for PulseAudio.~~
 | [pavucontrol](https://archlinux.org/packages/extra/x86_64/pavucontrol/) | PulseAudio Volume Control.
-| [pulsemixer](https://archlinux.org/packages/community/any/pulsemixer/) | CLI and curses mixer for pulseaudio.
+| ~~[pulsemixer](https://archlinux.org/packages/community/any/pulsemixer/) | CLI and curses mixer for pulseaudio.~~
 
 ### Connection
 | package | description
@@ -167,10 +182,6 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | ------- | -----------
 | [xf86-input-libinput](https://www.archlinux.org/packages/extra/x86_64/xf86-input-libinput/) | Generic input driver for the `X.Org` server based on `libinput`. Should obsolete `xf86-input-synaptics`. The `libinput` library requires regular [users](user) to be members of the group "input" in order to allow access to input devices.
 | [xf86-input-synaptics](https://www.archlinux.org/packages/extra/x86_64/xf86-input-synaptics/) | Synaptics driver for notebook touchpads. Not necessary?; see `xf86-input-libinput`.
-| [xorg-xrandr](https://www.archlinux.org/packages/extra/x86_64/xorg-xrandr/) | Primitive command line interface to RandR extension.
-| [xorg-server](https://www.archlinux.org/packages/testing/x86_64/xorg-server/) | Xorg X server.
-| [xorg-xinit](https://www.archlinux.org/packages/extra/x86_64/xorg-xinit/) | X.Org initialisation program.
-| [xorg-xinput](https://www.archlinux.org/packages/extra/x86_64/xorg-xinput/) | Small commandline tool to configure devices ([xinput](xinput)).
 
 ### Miscellaneous
 | package | description
@@ -408,12 +419,33 @@ A SYN scan that results in "filtered", which can be because of a firewall.
 * Attempt to determine the status of the port `nmap -sV <SERVER IP>` or `nmap -A <SERVER IP>`
 * Attempt to bypass the firewall `nmap --tcp-flags SYN,FIN <SERVER IP>`
 
+## Wayland
+Expanded from the [basic configuration](#basic).
+
+| package | description
+| ------- | -----------
+| [egl-gbm](https://archlinux.org/packages/extra/x86_64/egl-gbm/) | The GBM EGL external platform library
+| [hyprland](https://archlinux.org/packages/extra/x86_64/hyprland/) | a highly customizable dynamic tiling Wayland compositor
+| [tofi](https://github.com/philj56/tofi) | An extremely fast and simple dmenu / rofi replacement for wlroots-based Wayland compositors such as Sway....
+| [waybar](https://wiki.archlinux.org/title/waybar) | Highly customizable Wayland bar for Sway and Wlroots based compositors
+| [wayvnc](https://wiki.archlinux.org/title/wayvnc) | VNC server for wlroots-based Wayland compositors
+
 ## Xorg
 Expanded from the [basic configuration](#basic).
+
+| package | description
+| ------- | -----------
+| [xorg-server](https://www.archlinux.org/packages/testing/x86_64/xorg-server/) | Xorg X server.
+| [xorg-server-common](https://archlinux.org/packages/extra/x86_64/xorg-server-common/) | Xorg server common files
+| [xorg-xinit](https://www.archlinux.org/packages/extra/x86_64/xorg-xinit/) | X.Org initialisation program.
+| [xorg-xinput](https://www.archlinux.org/packages/extra/x86_64/xorg-xinput/) | Small commandline tool to configure devices ([xinput](xinput)).
+| [xorg-xrandr](https://www.archlinux.org/packages/extra/x86_64/xorg-xrandr/) | Primitive command line interface to RandR extension.
+| [xorg-xwayland](https://archlinux.org/packages/extra/x86_64/xorg-xwayland/) | run X clients under wayland
 
 | file | package | configure
 | ---- | ------- | ---------
 | [/etc/X11/xorg.conf.d/00-keyboard.conf](../blob/master/fhs/etc/X11/xorg.conf.d/00-keyboard.conf) | (xorg) | Configure input devices: [keyboard](keyboard#xorg).
+
 
 # General installation upgrade
 Careful, read all instructions before upgrade:
@@ -441,6 +473,8 @@ Observed from `4.14.15-1-ARCH` upgrade `4.15.9-1-ARCH` to `4.17.2-1-ARCH`. The `
     systemd-timesyncd.service active: no
                      RTC in local TZ: no
 [Re-adjust the system clock](systemd#timedatectl) `# timedatectl set-ntp true`.
+* If not `set-ntp` then error could occur, for example `ERROR: Clock skew detected. File ... has a time stamp 1.0557s in the future.`
+* `set-ntp`requires package `ntp`to work: `systemctl enable --now ntpd`
 
 # Debug
 If problems occur at the boot up stage then add the arguments `debug` amd `ignore_loglevel` to the linux parameter in `grub.cfg`.
@@ -453,7 +487,31 @@ If problems occur at the boot up stage then add the arguments `debug` amd `ignor
 | `pacman -S <package>` | `error: lib__: signature from "Author <author@arhclinux.org>" is unknown truest`<br/>`FIile /var/cache/pacman/pkg/lib__.pkg.tar.xz is corrupted (invalid or corrupted package (PGP signature))` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
 | `pacman -S <package>` | `error: failed to init transaction (unable to lock database)`<br/>`error: could not lock database: File exists`<br/>`if you're sure a package manager is not already running, you can remove /var/lib/pacman/db.lck` | | | Remove file `rm /var/lib/pacman/db.lck`.
 | `pacman -Syu` | `Failed to sync all databases` (unable to lock database) | Database corruption or failure to close the database. For example, due to power failure during system update. | Cannot resume update | `rm /var/lib/pacman/db.lck`
+| `pacman -Syu` | `warning: <package>: local (<version 2>) is newer than <package> (<version 1>)` | Unknown | Unknown | `pacman -Syuu` then `pacman -Syu`
 | `checking keys in keyring`<br/>`downloading required keys...` | `error: key "CEB167EFB5722BD6" could not be looked up remotely`<br/>`error: required key missing from keyring`<br/>`error: failed to commit transaction (unexpected error)`<br/>`Errors occurred, no packages were upgraded.` | | | Update archlinux certificates `# pacman -Sy archlinux-keyring`.
 | `pacman` | `pacman error: duplicated database entry ...` | Two or more packages are stored in `/var/lib/pacman/local/` | | Remove the older packages `rm -r /var/lib/pacman/local/<PACKAGE>`
 | `pacman` | `<PACKADE> ... exist on filesystem` | | | `pacman -S --overwrite \* <PACKAGE NAME>`
-| `Pacman` | `error: failed to commit transaction (conflicting files)` | | `Errors occurred, no packages were upgraded.` | ["Failed to commit transaction (conflicting files)" error](https://wiki.archlinux.org/title/Pacman#%22Failed_to_commit_transaction_(conflicting_files)%22_error)
+| `pacman` | `installing libxml2 (2.14.2-2) breaks dependency 'libxml2.so=2-64' required by rest` | | `Errors occurred, no packages were upgraded.` | `pacman -Rns rest` remove specific package (`-R`), and its dependencies (`-s`) and configuration files
+| `pacman` | `error: restricting filesystem access failed because Landlock is not supported by the kernel!`<br/>`error: switching to sandbox user 'alpm' failed!`<br/>`error: failed to synchronize all databases (failed to retrieve some files)` | | | Uncomment `#DisableSandboxFilesystem` in `/etc/pacman.conf` OR run pacman with `--disable-sandbox`
+
+## error while loading shared libraries: libgpgme.so.11: cannot open shared object file: No such file or directory
+When updated `gpgme-1.24.3-2` to `gpgmepp-2.0.0-2`.
+Ensure that the latest libgpgme is used:
+* `ldd $(which pacman)` -> `libgpgme.so.11 => /usr/lib/libgpgme.so.11 (0x0000ffff7fef0000)`
+* Create a symbolic link (I think this was the solution, confirm)
+
+
+## error: failed to commit transaction (conflicting files)`
+* ["Failed to commit transaction (conflicting files)" error](https://wiki.archlinux.org/title/Pacman#%22Failed_to_commit_transaction_(conflicting_files)%22_error)
+
+1. Verify that no package owns the file
+* `pacman -Qo /path/to/conflicting/file`
+  `error: No package owns /path/to/conflicting/file`
+2. Rename the file
+3. Update system
+   * If update successful then conflicting files can be safely deleted
+
+## error: failed to commit transaction (invalid or corrupted package)
+Populate the keyring:
+* `pacman-key --populate archlinux`
+

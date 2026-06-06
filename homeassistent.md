@@ -13,7 +13,9 @@
 7. [Add device](https://www.home-assistant.io/integrations/zwave_js/) in the "Home assistant OS":
    * "Settings" > "Devices & Services" > "Add integration" > "Add Z-wave device"
 
-## Home assistant core
+## Home assistant core - Deprecated (2025-05-22)
+* [Deprecating Core and Supervised installation methods, and 32-bit systems](https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/)
+
 * [Install Home Assistant Core](https://www.home-assistant.io/installation/linux#install-home-assistant-core)
 * Update Home Assistant Core [Common tasks - Core](https://www.home-assistant.io/common-tasks/core/)
   1. `sudo -u homeassistant -H -s`
@@ -28,7 +30,7 @@
 | libatlas        | libatlas (AUR)
 | zlib1g          | zlib
 
-Follow the official instructions.
+Follow the official instructions:
 1. `sudo -u /home/homeassistant -H -s`
 2. `cd /install/path/homeassistant`
 3. `python3 -m venv .`
@@ -73,6 +75,11 @@ Fallow the official instructions. Observe the following:
 1. Restore security keys from backup. If no previous security keys exists then
    create new ones and back them up.
 2. Enable "WS Server" in `Menu > Settings > Home Assistant`
+
+Unzip new version.
+Point to it from systemd/system/zwave-ui-js.service
+reload daemon
+restart zwave
 
 # Hardware
 ## Zwave USB Controller

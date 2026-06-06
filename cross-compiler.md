@@ -133,7 +133,7 @@ Most other errors were resolved when the paths were correctly defined.
 
 ### Configuration variables
 Note that the `make` has been downgraded because of a [bug when compiling `glibc`](#endless-re-executing).
-* Basically, if glibc <2.41 then `make` <4.4
+* Basically, if glibc <2.41 then use `make` <4.4
 
 [config_binutils-2.36.1+gcc-11.2.0_glibc-2.33+linux-5.10.235+aarch64.sh](...)
 ```
@@ -142,7 +142,8 @@ ARCH_LNX='arm64'
 GNU_ROOT_DIR='/obj/g/gnu'
 
 OS='linux'
-OS_V='5.10.235'
+OS_V='5.10-opi5max'
+KERNEL_V='5.10.235'
 OS_ROOT_DIR='/obj/l/linux'
 OS_CFG='defconfig'
 
@@ -285,6 +286,7 @@ $BINUTILS_SRC_DIR/configure             \
   --with-cpu="$SUPPORTED_CPU"           \
   --with-sysroot="$SYSROOT_DIR"         \
   --with-build-sysroot="$BUILDROOT_DIR" \
+  --disable-gprofng                     \
   --disable-multilib                    \
   --disable-nls                         \
   --disable-shared                      \
@@ -298,6 +300,13 @@ $MAKE \
 For a list of documented parameters:
 * `$BINUTILS_SRC_DIR/configure --help`
 * [GCC](gcc#common-installation-paths)
+
+`--disable-gprofng`
+* Performance tools to optimize development. If the target is
+  not being used for development then this functionality could be disabled.
+* If compiling with GCC 15.1.1 (20250425) then errors are thrown
+  `too many arguments to function...` because GCC 15.1.1 applies a more stricter
+  type checking.
 
 ##### In example
 The example documents those parameters used to compile a working cross-compiler.
@@ -481,7 +490,7 @@ $GLIBC_SRC_DIR/configure              \
   --host="$TARGET"                    \
   --with-binutils="$BINUTILS_BIN_DIR" \
   --with-headers="$SYSROOT_INC_DIR"   \
-  --enable-kernel="$OS_V"             \
+  --enable-kernel="$KERNEL_V"         \
   --enable-shared                     \
   --enable-static                     \
   --enable-threads='posix'            \
@@ -549,7 +558,7 @@ $GLIBC_SRC_DIR/configure               \
   --host="$TARGET"                     \
   --with-binutils="$BINUTILS_BIN_DIR"  \
   --with-headers="$SYSROOT_INC_DIR"    \
-  --enable-kernel="$OS_V"              \
+  --enable-kernel="$KERNEL_V"          \
   --enable-add-ons                     \
   --enable-default-pie                 \
   --enable-shared                      \
@@ -572,6 +581,20 @@ $MAKE --debug=v          \
 For a list of documented parameters:
 * `$GLIBC_SRC_DIR/configure --help`
 * See also [GCC](gcc#common-installation-paths)
+
+##### Version >=2.38
+`libcrypt` is disabled by default.
+
+    [The GNU C Library version 2.38 is now available](https://lists.gnu.org/archive/html/info-gnu/2023-07/msg00010.html)
+    Deprecated and removed features, and other changes affecting compatibility:
+    * libcrypt is no longer built by default; one may use the "--enable-crypt"
+      option to build libcrypt.  libcrypt is likely to be removed from the
+      GNU C Library in a future release, so it is recommended that
+      applications port away from it to an alternative such as libxcrypt.
+
+The [GCC complete build](#6-build-gcc-complete) `--enable-libsanitizer` is
+dependent on `libcrypt`; either disable it or compile `libxcrypt` and symbolic
+link it as `libcrypt.h`.
 
 ### 6. Build GCC (complete)
 Use the complete glibc to build GCC for the target architecture.
@@ -606,6 +629,7 @@ $GCC_SRC_DIR/configure                            \
   --enable-deterministic-build                    \
   --enable-shared                                 \
   --enable-threads='posix'                        \
+  --disable-libsanitizer                          \
   --disable-multiarch                             \
   --disable-multilib                              \
   --disable-werror
@@ -618,6 +642,10 @@ For a list of documented parameters:
 * `$GLIBC_SRC_DIR/configure --help`
 * [GCC](gcc#common-installation-paths)
 * [GCC](gcc#cross-compiler)
+
+`--disable-libsanitizer`
+* Debugging tools to detect memory leaks during development. If the target is
+  not being used for development then this functionality could be disabled.
 
 # Debug, errors, troubleshooting
 Debugging can be difficult as an incorrect setting at an early stage may not cause
@@ -632,7 +660,8 @@ or `aarch64-linux-gnu-g++`.
 ### `Linux write error: No space left on device`
 The error is not caused by the compiler but could occur during compilation
 if the temporary directory is full.
-* Verify that the `/tmp` mount is not at 100 % use `df -h`.
+* Verify that the `/tmp` mount is not at 100 %
+* `df -h` show mounted devices and amongst other things their available space in percentage.
 
 ### `configure: error: cannot compute suffix of object files: cannot compile`
 ```

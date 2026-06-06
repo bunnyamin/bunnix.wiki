@@ -48,7 +48,13 @@ respectively.
     `--with-native-system-header-dir=/different_include` becomes
     `/home/user/sysroot/different_include`
   * `--with-local-prefix`
-     Do not specify /usr as the --with-local-prefix!
+     Do not specify /usr as the `--with-local-prefix`!
+* `--disable-bootsrap`
+    Bootstrapping GCC means building it multiple times to ensure correctness.
+    When cross-compiling GCC to run on a different host, a full bootstrap is
+    complex because stages 2 and 3 would need to run on the host system.
+    Disabling bootstrap builds GCC only once. This is generally fine if you trust
+    your build environment and initial cross-compiler.
 
 ## Make
 * [Environment variables](#environment-variables) that can be passed directly to make.
@@ -136,6 +142,28 @@ If both `-isysroot` and `--sysroot` are defined then they are prepended to the
 header and library path respectively.
 
 # Debugging, errors, troubleshooting
+
+## Building GCC requires GMP 4.2+, MPFR 3.1.0+ and MPC 0.8.0+
+The error should be resolved by explicitly defining:
+* `--with-gmp-include=/path/to/directory/`  and `--with-gmp-lib=/path/to/directory/`
+* `--with-mpc-include=/path/to/directory/`  and `--with-mpc-lib=/path/to/directory/`
+* `--with-mpfr-include=/path/to/directory/` and `--with-mpfr-lib=/path/to/directory/`
+That is, the path to the directory where the header file and lib.so file resides respectively.
+However, the error persisted and the `config.log` documented
+```
+/usr/include/gnu/stubs.h:7:11: fatal error: gnu/stubs-32.h: No such file or directory
+    7 | # include <gnu/stubs-32.h>
+```
+despite explicitly defining `--disable-multiarch` and `--disable-multilib`, and
+building in an exclusively 64-bit environment.
+
+Executing `./contrib/download_prerequisites` resolved the issue, as it installed
+all the necessary packages in the source root directory.
+* The script requires `wget`
+* It must be run from the source root directory
+
+It should be possible to symbolically link to the packages, for example
+* `ln -s /path/to/gmp /path/to/gcc/source/gmp`
 
 ## C compiler cannot create executables
 Compilation fails because of error:

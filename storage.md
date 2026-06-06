@@ -7,10 +7,10 @@ Device naming convention: `<abbreviated name>_<size>_<year>[_#]`
 # Copy disk
 ## Block-level cloning
 `sudo dd if=/dev/sdx of=/sdx.img`
-`sudo dd if=/sdx.img of=/dev/sdy` or `cat /sdx.img > /dev/sdy`
+`sudo dd if=/sdx.img of=/dev/sd?` or `cat /sdx.img > /dev/sd?`
 
 The data definition program copies all data 1:1. That is, the size of the
-destination storage device (sdy) has to be the same as the size of the source
+destination storage device (sd?) has to be the same as the size of the source
 device (sdx).
 
 The only found method to clone part of a disk requires the creation of a sparse
@@ -191,7 +191,6 @@ For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php
     2       2.00MiB  514MiB    512MiB    fat32               esp   boot, esp
     3       514MiB   1538MiB   1024MiB   linux-swap(v1)      swap
     4       1538MiB  20479MiB  18941MiB  ext4                data
-
 
 
 ## Verify alignment of partitions

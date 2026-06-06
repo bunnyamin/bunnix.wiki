@@ -48,6 +48,9 @@ The "boot" partition must:
 * contain a `boot.cmd`
 
 ### Create
+1. Make sure the storage device is unmounted `lslbk -f`
+2. Ensure the beginning of the device is empty `dd if=/dev/zero of=/dev/sd? bs=1M count=20`
+
 The first partition starts at 16MB (32768 sectors for 512 byte sectors)
 
 ```
@@ -422,9 +425,6 @@ if its `initramfs` is used or not.
 [   10.729327] platform fdc20000.syscon:io-domains: deferred probe pending: platform: wait for supplier /i2c@fdd40000/pmic@20/regulators/SWITCH_REG1
 [   10.730575] platform fe0a0000.hdmi: deferred probe pending: platform: wait for supplier /i2c@fdd40000/pmic@20/regulators/LDO_REG9
 ```
-#### Build initramfs
-* Todo?
-
 ### Arch Linux Arm
 * [Generic AArch64 Installation](https://archlinuxarm.org/platforms/armv8/generic)
 
@@ -452,6 +452,7 @@ if its `initramfs` is used or not.
    * Copy `ArchLinuxARM-aarch64-latest.tar` or ensure that `rsync` is installed
      * When booted with SD-Card then mount local MMC.
      * Copy OS from SD to local MMC `rsync -avxHAXhn --exclude='/mnt' / /mnt`
+       * Note "n" dry-run
 8. `unmount /mnt`
 
 The system should boot.
@@ -484,14 +485,15 @@ pacman-key --populate archlinuxarm
 ```
 
 #### System update
-* Back up `cp /boot/dtbs/rockchip/rk3568-nanopi-r5x.dtb /boot/dtbs/rockchip/rk3568-nanopi-r5x.dtb.bkup`
+* Back up `cp /boot/dtbs/rockchip/rk3568-nanopi-r5x.dtb /boot/dtbs/rockchip/rk3568-nanopi-r5x.dtb.bkup-<YY-MM>`
+* Back up `/boot/Image`
 
 * `pacman -Syy`
 * `pacman -Sy archlinux-keyring`
 * `pacman -Syu`
 
 Ensure:
-* `chmod +x /boot/dtbs/rockchip/rk3568-nanopi-r5x.dtb`
+* ~~`chmod +x /boot/dtbs/rockchip/rk3568-nanopi-r5x.dtb`~~ Not necessary
 * `chmod +r /boot/initramfs-linux.img`
 
 Reboot.
@@ -676,7 +678,7 @@ than round).
 The system crashes if `wpa_supplicant` and `hostapd` are started together and it
 * [\[Seems to be a bug\]](https://github.com/rtlwifi-linux/rtk_wifi_driver_rtl8822ce/issues/3)
 
-Tried
+Tried:
 * All acceptable channels.
 * Disabling kernel module `bluetooth`.
 * Using `wpa_supplicant` as a host AP.

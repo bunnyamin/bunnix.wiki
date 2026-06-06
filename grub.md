@@ -16,6 +16,12 @@ UEFI requires `GPT`, which BIOS can handle, while BIOS require `MBR`, which UEFI
 # Install
 
 ## EFI
+
+Is in EFI and what arch
+cat /sys/firmware/efi/fw_platform_size -> 32 or 64
+
+If external drive, need to arch-chroot before grub-install
+
 The computer must be in [UEFI boot mode](boot#uefi) when installing *GRUB* for *EFI*. The file system must be `vfat` or `fat32`.
 
 `grub-install --debug --target=x86_64-efi --efi-directory=/boot/esp --removable --recheck --bootloader-id=grub`

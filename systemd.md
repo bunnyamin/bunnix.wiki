@@ -19,6 +19,52 @@
 Control the system locale and keyboard [layout](keyboard#layout) settings.
 * `localectl set-x11-keymap <layout>`
 
+# Boot loader
+* Part of SystemD
+* Only EFI boot
+
+1. Verify if system is in UEFI mode by confirming presence of
+   * `efivar --list` or `ls /sys/firmware/efi/efivars`.
+2. Mount the boot ESP drive
+3. `bootctl install`
+   * Creates the EFI and loader directories.
+
+Example of boot as the install directory:
+```
+/boot/
++-- EFI/
++-- loader/
+|   +-- entries/
+|   |   +-- archlinux.conf
+|   |   +-- archlinux-fallback.conf
+|   +-- keys/
+|   +-- entries.srel
+|   +-- loader.conf
+|   +-- random-seed
++-- initramfs-linux.img
++-- initramfs-linux.img
++-- initramfs-linux-fallback.img
++-- vmlinuz-linux
+```
+
+## Installing when arch-chroot
+* [As of systemd v257 bootctl does not create the UEFI boot entry in NVRAM
+  when running in pid namespace, for example as is the case for arch-chroo.](https://wiki.archlinux.org/title/Systemd-boot)
+
+A work around is to install the boot loader from the non-chroot environment:
+* [AdelKS](https://github.com/systemd/systemd/issues/36174#issuecomment-2779947061)
+  on [\[bootctl\] Regression: Silent failure to create EFI boot entry from within chroot #36174](https://github.com/systemd/systemd/issues/36174)
+```
+bootctl --esp-path=/mnt/boot install
+arch-chroot /mnt
+bootctl install
+```
+
+Note # If ESP path is mounted to a sub-directory then entry conf had problem
+finding the initramfs and vmlinuz.
+* `/boot/esp` as mount point
+* Next time, try `../vmlinuz-linux`
+
 # NetworkD
 * `systemd-networkd` enables `systemd-networkd-wait-online.service`
 * Create configuration files in `/etc/systemd/network/`
@@ -28,11 +74,50 @@ Control the system locale and keyboard [layout](keyboard#layout) settings.
 
 Delete a started device (link): `networkctl delete <LINK>`
 
+## AP
+Example configuration:
+```
+[Match]
+Name=device_ap
+WLANInterfaceType=ap
+
+[Link]
+RequiredForOnline=routable
+
+[Network]
+ConfigureWithoutCarrier=false
+
+DHCPServer=true
+
+IPv4Forwarding=true
+
+Address=192.168.2.2/24
+
+[DHCPServer]
+ServerAddress=192.168.2.2/24
+
+PoolOffset=2
+PoolSize=20
+EmitDNS=yes
+DNS=1.1.1.1 4.4.4.4 8.8.8.8 ...
+
+```
+
+### Debug, error, troubleshooting
+
+#### Connected to AP but no Internet access
+The device is connected to the AP and responds to ping. From the device:
+- ping an IP address if it fails then the problem is routing, NAT or firewall
+- ping a domain name if it fails then the problem is DNS
+
 ## DHCP Server
 SystemD NetworkD can handle IP forwarding instead of [DHCPD](dhcpd)
 * Start the DHCP Server `DHCPServer=yes` under the section `[Network]`
 * `[DHCPServer]` to configure, for example:
    * `Poolsize=20`
+
+Clean DHCP server leases
+* `/var/lib/systemd/network/dhcp-server-lease/<device name>`
 
 ### Netboot
 * Debug `tcpdump -i enp1s0 -nn -s0 -v -A udp port 67`
@@ -171,6 +256,14 @@ Create a configuration
 | `systemctl start resolvconf-pull-resolved` | `start-limit-hit` | Unknown | Edit the service file: `After=network-online.target`
 
 # TimesyncD
+* https://www.ntppool.org/en/
+
+`/etc/systemd/timesyncd.conf`
+
+`systemctl status systemd-timesyncd`
+`systemctl start/restart systemd-timesyncd`
+
+`timedatectl show-timesync --all`
 
 # `timedatectl`
 Display current system time.
@@ -193,19 +286,33 @@ Force NTP synchronization.
 * `systemd-analyze plot > overview.svg`
 * `systemctl reset-failed` fix references to missing unit files
 
-## Auto-mount
-### [fstab](../blob/master/fhs/etc/fstab)
-When inserting the device, auto-mount it. When removing the device, auto-unmount it.
+## Auto-mount storage device
+* When the storage device in inserted then auto-mount it
+* When removing the device then auto-unmount it
 
-The distinct behavior from [unit.mount, unit.automount](#unitmount-unitautomount) is important. If attempting to access the mount point when the device is not mounted, the program accessing the mount point as is, for example, an empty directory.
+Two methods:
+* [x-systemd.automount](#x-systemd.automount) - on failure, do nothing
+* [unit.mount, unit.automount](#unitmount-unitautomount) - on failure, raise error
+
+### `x-systemd.automount`
+When accessing the mount point and the device is not available then content of
+the mount point is accessed, usually an empty directory, i.e. no error is raised.
+
+For example, in [fstab](../blob/master/fhs/etc/fstab):
+```
+UUID=<UUID>  /<MOUNT-POINT> ext4  rw,noatime,discard,noauto,x-systemd.automount  0 1
+```
+
+In order for the change to take effect:
+* `sudo systemctl daemon-reload`
+* `sudo systemctl restart remote-fs.target`
+* `sudo systemctl restart local-fs.target`
 
 ### `unit.mount`, `unit.automount`
-Whether the device is inserted or not, when accessing the device, attempt to mount it. If the device is not inserted then the program attempting to access the device may return with error.
-
-The distinct behavior from [Fstab](#fstab) is important. If attempting to access the mount point when the device is not mounted, the program accessing the mount point will not find any valid storage, that is, not even an empty mount point.
+When accessing the mount point and the device is not available then an error is raised.
 
 ## On login, logout
-1. Create a unit file in ` /etc/system/user/<UNIT>`
+1. Create a unit file in ` /etc/systemd/user/<UNIT>`
    * with `ExecStart` and `ExecStop`
    * If the execution requires root privileges then execute with `=+` "full privileges". For example:
        * `ExecStart=+/usr/bin/bash -c "echo 'heartbeat' > /sys/class/leds/red:power/trigger`
