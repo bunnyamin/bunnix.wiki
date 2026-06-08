@@ -45,6 +45,18 @@ Architecture and routing
 | 6    | mxl_lan5@eth2  | 10G LAN Shared  | MxL86252C Port 6 -> ds-mux@0 (GPIO 54) | RJ45: Aeonsemi PHYSFP+: SFP Cage 1
 
 # Partition
+* Hardware
+
+| block        | Device       | Size   | Comment
+| ------------ | ------------ | ------ | -------
+| `mtdblock0`  | SPI NAND     | 256 MB | Initial bootloader
+| `mtdblock1`  | SPI NAND     | 256 MB | Initial bootloader
+| `mtdblock2`  | SPI NAND     | 256 MB | Initial bootloader
+| `mtdblock3`  | SPI NAND     | 256 MB | Initial bootloader
+| `mmcblk?`    | eMMC         | 8 GB   | Requires to be set by DIP switch
+| `ubiblock0_4`| SPI NAND UBI | 256 MB | Initial bootloader
+
+
 * BPI-R4Pro-8X-BE14-MT76-OpenWRT24.10-DSA-sdcard-251229
 
 | # | Sector Start | Sector Stop | Size    | Name       | Content
@@ -88,7 +100,7 @@ Name  Position      Description
 main  0x670000.dtb  Main board DTB – contains most hardware (CPU, PCIe, Ethernet, I2C, etc.) but no MMC node.
 emmc  0x67E000.dtb  Overlay that configures mmc0 for eMMC (8‑bit, HS400).
 rtc   0x67F000.dtb  Overlay to enable the RTC (pcf8563).
-sd    0x680000.dtb  Overlay that configures mmc0 for SD card (4‑bit, CD pin, etc.). This is what you need.
+sd    0x680000.dtb  Overlay that configures mmc0 for SD card (4‑bit, CD pin, etc.).
 wifi  0x681000.dtb  Overlays for WiFi regulators and PCIe WiFi nodes
 ```
 
@@ -213,9 +225,9 @@ and use its DTB, firmware, Image, modules.
     * `pacman --disable-sandbox -Syu`
     * `pacman --disable-sandbox -S linux-firmware-mediatek linux-firmware-other libgpiod`
   * Recommended packages:
-    * `pacman --disable-sandbox -S dtc ethtool libgpiod uboot-tools usbtools`
+    * `pacman --disable-sandbox -S dtc ethtool i2c-tools libgpiod uboot-tools usbtools`
 4. If pre-configuring the system:
-   * Basic system configuration
+   * [Basic system configuration](#basic-system-configuration)
    * Install necessary packages, for example to read manuals, compile, copy files, network.
    * Exit `arch-chroot`
 5. If intending to install on the eMMC (8GB) or SPI NAND (256MB) or SSD/NVMe.
@@ -238,11 +250,14 @@ and use its DTB, firmware, Image, modules.
      * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/phy-as21xxx/ipkg-aarch64_cortex-a53/kmod-phy-as21xxx/lib/modules/6.6.93/aeon_as21xxx.ko /mnt/lib/modules/6.6.93/`
    * Build module dependency map `depmod -a 6.6.93`
    * Load modules:
-     * Test: `modprobe nvme`
-     * Test: `modprobe aeon_as21xxx`
+     * Test: `modprobe <modulenmae without the KO extension>"`
+     * `echo "i2c_mux_pca954x" > /etc/modprobe.d/05-rtc.conf`
+     * `echo "rtc_pcf8563" >> /etc/modprobe.d/05-rtc.conf`
      * `echo "aeon_as21xxx" > /mnt/etc/modules-load.d/10-ethernet.conf`
+     * `echo "xhci-mtk-hcd" > /mnt/etc/modules-load.d/15-usb.conf`
+     * `echo "usb-storage" >> /mnt/etc/modules-load.d/15-usb.conf`
      * `echo "nvme" > /mnt/etc/modules-load.d/20-nvme.conf`
-     * `echo "nvme" > /mnt/etc/modules-load.d/15-usb.conf`
+     * `echo "nfs" > /mnt/etc/modules-load.d/30-nfs.conf`
    * `arch-chroot /mnt`
      * "Mask" EFI mounting:
        * `systemctl mask efi.mount`
@@ -261,6 +276,27 @@ and use its DTB, firmware, Image, modules.
 9. Full [system update](#system-update) to the latest Linux kernel but with risk
    that boot will fail or break NVMe or Ethernet.
 
+#### Package
+| package | description
+| ------- | -----------
+| ... | ...
+
+#### Basic system configuration
+A minimal configuration to expand depending on additional functional requirements:
+* Enable NTP system clock: `systemctl enable --now systemd-timesyncd`
+* Change root password
+* Remove user "alarm", add users
+
+| file | package | configure
+| ---- | ------- | ---------
+| `/etc/adjtime`     | (base) | Adjust the hardware clock from the system clock with the assumption that the hardware clock is in UTC: `hwclock --systohc --utc`
+| `/etc/hostname`    | (base) | Edit file in a text editor; add `<hostname>`. Alternatively, use [SystemD](systemd) `hostnamectl set-hostname <hostname>`
+| `/etc/hosts`       | (base) | Edit file in a text editor: `127.0.0.1 <hostname>.localdomain <hostname>`
+| `/etc/localtime`   | (base) | A syslink from the [Time Zone Database](https://www.iana.org/time-zones) database to localtime: `ln -sf /usr/share/zoneinfo/<region>/<city> /etc/localtime`
+| `/etc/locale.conf` | (base) | Add locale, for example, `LANG=en_US.UTF-8`.
+| `/etc/locale.gen`  | (base) | Uncomment locale in `locale.gen` and generate [locale.conf](../blob/master/fhs/etc/locale.conf) and resources in `/usr/lib/locale` with `locale-gen`. Remember, any additional language later assigned requires to be uncommented in the `locale.gen` and `locale-gen` re-generated.
+| [/etc/vconsole.conf](../blob/master/fhs/etc/vconsole.conf) | (base) | Add keyboard [loadkeys keymap](keyboard#loadkeys) as `KEYMAP=<keymap>`.
+
 ## BPI-R4Pro-8X-BE14-MT76-OpenWRT (24.10-DSA-251229)
 * [BPI-R4PRO-8X-OPENWRT-V24.10.0-Master-Devel](https://github.com/BPI-SINOVOIP/BPI-R4PRO-8X-OPENWRT-V24.10.0-Master-Devel)
 
@@ -276,6 +312,8 @@ Overview:
 5. Compile modules
 6. Compile out-of-tree module and firmware
    * as21xxx
+
+All modules must be replaced if compiling modules that requires re-compiling the kernel image.
 
 On Arch Linux with GCC version 16.1.1 2026-04-30:
 * `pacman -S --needed base-devel git bzip2 gawk gettext grep libunistring unzip which python perl wget subversion rsync time`
@@ -293,6 +331,35 @@ When running code ensure as same user as owner of downloaded repository, for exa
 * Enable NVMe support
   * Kernel modules / Block devices: kmod-nvme / M or *
   * Kernel modules / Hardware Monitoring Support / M or *
+* Enable NFSv4 support:
+  * Kernel modules / Filesystems / Network File Systems:
+    * NFS filesystem client support (kmod-fs-nfs)
+    * NFS4 filesystem client support (kmod-fs-nfs-v4)
+  * Fine tuning NFSv4 support: `kernel_menuconfig`
+    * File systems / Network File Systems
+      ```
+      <M>   NFS client support
+      < >     NFS client support for NFS version 2
+      <M>     NFS client support for NFS version 3
+      [ ]       NFS client support for the NFSv3 ACL protocol extension
+      <M>     NFS client support for NFS version 4
+      [ ]     Provide swap over NFS support
+      [*]   NFS client support for NFSv4.1
+      [*]     NFS client support for NFSv4.2
+      (kernel.org) NFSv4.1 Implementation ID Domain (NEW)
+      [*]     NFSv4.1 client support for migration
+      [ ]   Use the legacy NFS DNS resolver (NEW)
+      [ ]   NFS: Disable NFS UDP protocol support
+      [*]   NFS: Enable support for the NFSv4.2 READ_PLUS operation
+      <M>   NFS server support
+      [ ]     NFS server support for NFS version 2 (DEPRECATED)
+      [ ]     NFS server support for the NFSv3 ACL protocol extension
+      [*]     NFS server support for NFS version 4
+      [*]   NFSv4.1 server support for pNFS block layouts
+      [*]   NFSv4.1 server support for pNFS SCSI layouts
+      [*]   NFSv4.1 server support for pNFS Flex File layouts
+      [*]   NFSv4.2 inter server
+      ```
 2. Update config: `make defconfig`
 3. Build toolchain
    * [Patch cmake](#patch-cmake)
@@ -366,6 +433,9 @@ The toolchain, host tools, and non‑kernel packages should remain.
 ```
 depmod -a 6.6.93
 depmod: WARNING: could not open modules.order at /lib/modules/6.6.93: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/6.6.93: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/6.6.93: No such file or directory
+
 depmod: ERROR: Invalid modules.builtin line: 8250.ko
 
 depmod: ERROR: Invalid modules.builtin line: 8250_base.ko
@@ -380,6 +450,7 @@ depmod: ERROR: Invalid modules.builtin line: 8021q.ko
 ```
 Remedy:
 * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/modules.builtin /mnt/lib/modules/6.6.93/`
+* `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/modules.builtin.modinfo /mnt/lib/modules/6.6.93/`
 * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/modules.order /mnt/lib/modules/6.6.93/`
 
 # Network
@@ -414,7 +485,7 @@ MACAddressPolicy=random
 ```
 
 # System update
-[Todo]
+\[Todo\]
 
 # UART
 An ordinary USB-C cable should suffice:
