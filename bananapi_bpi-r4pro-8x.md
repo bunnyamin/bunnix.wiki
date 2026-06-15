@@ -2,47 +2,68 @@
 * [Banana Pi BPI-R4 Pro Wifi7 Router board design with Mediatek MT7988A](https://docs.banana-pi.org/en/BPI-R4_Pro/BananaPi_BPI-R4_Pro)
 * [MediaTek Filogic 880](https://www.mediatek.com/products/broadband-wifi/mediatek-filogic-880)
 
-| Hardware           | Implementation
-| ------------------ | -------
-| Chipset            | MediaTek MT7988A (Filogic 880)
-| CPU                | Quad-core Arm Cortex-A73, 1.8GHz processor
-| RAM                | 8GB DDR4
-| M.2 E-Key 2230 (2x)| PCIe3.0 1-lane interface for NVME SSD
+| Hardware            | Implementation                       | Comment
+| ------------------- | ------------------------------------ | -------
+| Chipset             | MediaTek MT7988A (Filogic 880)       |
+| CPU                 | Quad-core Arm Cortex-A73, 1.8GHz     |
+| SD RAM              | 8GB DDR4                             |
+| Internal storage    | 8GB eMMC Flash                       |
+| Internal storage    | 256 MB SPI-NAND Flash                |
+| M.2 E-Key 2230      | PCIe 3.0 1-lane, shared CN15         | For NVME SSD
+| M.2 E-Key 2230      | PCIe 3.0 1-lane, shared CN18         | For NVME SSD
+| M.2 B-Key           | USB 3.2 only                         | Intended for 4G/5G Cellular Module
+| M.2 B-Key           | USB 3.2 PCIe 3.0 1-lane, shared CN13 | Intended for 4G/5G Cellular Module
+| M.2 B-Key           | USB 3.2 PCIe 3.0 1-lane, shared CN14 | Intended for 4G/5G Cellular Module
+| USB                 | USB 2.0 Type A                       |
+| USB                 | USB 3.2 Type A                       |
+| Debug               | USB-UART Type C                      | For on board debug console
+| GPIO                | 2x13 PIN Header                      | For expanding application
+| PWM                 | PH-3-PIN Headers                     | For 5V PWM-controlled fan
+| PWM (2x)            | 2.54mm 4-PIN Headers                 | For 12V PWM-controlled fan
+| RTC                 | CR1220                               |
+| Button              | WPS-key                              |
+| Button              | RST-key                              | Reset key
+| SD-card             | Micro SD                             |
+| DC                  | 5521, 12V/14V                        | DC-power input
 
 ## Network
+### Ethernet
 Hardware and driver mapping
-| Group    | DTB Interface Name | OS Renamed To     | Speed   | Driver / Underlying Hardware
-| -------- | ------------------ | ----------------- | ------- | ----------------------------
-| CPU Link | eth0               | eth0              | 10Gbps  | mtk_soc_eth (Internal link to MT7530)
-| CPU Link | eth1               | lan               | 10Gbps  | mtk_soc_eth (Direct link to WAN Mux)
-| CPU Link | eth2               | eth2              | 10Gbps  | mtk_soc_eth (Internal link to MxL86252C)
-| 1G LAN   | lan0@eth0          | lan5@eth0         | 1Gbps   | MediaTek MT7530 (Internal PHY)
-| 1G LAN   | lan3@eth0          | lan3@eth0         | 1Gbps   | MediaTek MT7530 (Internal PHY)
-| 2.5G LAN | mxl_lan0@eth2      | lan1@eth2         | 2.5Gbps | MaxLinear MxL86252C (Internal GPY PHY)
-| 2.5G LAN | mxl_lan1@eth2      | lan2@eth2         | 2.5Gbps | MaxLinear MxL86252C (Internal GPY PHY)
-| 2.5G LAN | mxl_lan2@eth2      | mxl_lan2@eth2     | 2.5Gbps | MaxLinear MxL86252C (Internal GPY PHY)
-| 2.5G LAN | mxl_lan3@eth2      | lan4@eth2         | 2.5Gbps | MaxLinear MxL86252C (Internal GPY PHY)
-| 10G WAN  | eth1 (Mux Ch0)     | lan               | 10Gbps  | Aeonsemi AS21xxx (phy@28)
-| 10G WAN  | eth1 (Mux Ch1)     | lan               | 10Gbps  | SFP+ Module (sfp2 / sfp@5f)
-| 10G LAN  | mxl_lan5@eth2 (Mux Ch1)| mxl_lan5@eth2 | 10Gbps  | Aeonsemi AS21xxx (phy@24)
-| 10G LAN  | mxl_lan5@eth2 (Mux Ch0)| mxl_lan5@eth2 | 10Gbps  | SFP+ Module (sfp1 / sfp@57)
+| Group    | DTB Interface Name | OS Renamed To     | Gbps| Driver, Underlying Hardware
+| -------- | ------------------ | ----------------- | --- | ---------------------------
+| CPU Link | eth0               | eth0              | 10  | mtk_soc_eth (Internal link to MT7530)
+| CPU Link | eth1               | lan               | 10  | mtk_soc_eth (Direct link to WAN Mux)
+| CPU Link | eth2               | eth2              | 10  | mtk_soc_eth (Internal link to MxL86252C)
+| 1G LAN   | lan0@eth0          | lan5@eth0         | 1G  | MediaTek MT7530 (Internal PHY)
+| 1G LAN   | lan3@eth0          | lan3@eth0         | 1G  | MediaTek MT7530 (Internal PHY)
+| 2.5G LAN | mxl_lan0@eth2      | lan1@eth2         | 2.5 | MaxLinear MxL86252C (Internal GPY PHY)
+| 2.5G LAN | mxl_lan1@eth2      | lan2@eth2         | 2.5 | MaxLinear MxL86252C (Internal GPY PHY)
+| 2.5G LAN | mxl_lan2@eth2      | mxl_lan2@eth2     | 2.5 | MaxLinear MxL86252C (Internal GPY PHY)
+| 2.5G LAN | mxl_lan3@eth2      | lan4@eth2         | 2.5 | MaxLinear MxL86252C (Internal GPY PHY)
+| 10G WAN  | eth1 (Mux Ch0)     | lan               | 10  | Aeonsemi AS21xxx (phy@28)
+| 10G WAN  | eth1 (Mux Ch1)     | lan               | 10  | SFP+ Module (sfp2 / sfp@5f)
+| 10G LAN  | mxl_lan5@eth2 (Mux Ch1)| mxl_lan5@eth2 | 10  | Aeonsemi AS21xxx (phy@24)
+| 10G LAN  | mxl_lan5@eth2 (Mux Ch0)| mxl_lan5@eth2 | 10  | SFP+ Module (sfp1 / sfp@57)
 
 Port numbered from left (1) to right, where the last right port is next to DC12V connection.
 
 Architecture and routing
-| RJ45 | Interface Name | Logical Type    | Intermediary Switch / Mux | Physical Endpoint
+| 8P8C | Interface Name | Logical Type    | Intermediary Switch / Mux | Physical Endpoint
 | ---- | -------------- | --------------- | ------------------------- | -----------------
 | -    | eth0           | CPU Master Port | None (Direct to Switch)   | SoC Internal -> MT7530 Switch
-| 7    | eth1 (lan)     | 10G WAN Shared  | ethernet-mux@1 (GPIO 3)   | RJ45: Aeonsemi PHYSFP+: SFP Cage 2
+| 7    | eth1 (lan)     | 10G WAN Shared  | ethernet-mux@1 (GPIO 3)   | 8P8C: Aeonsemi PHYSFP+: SFP Cage 2
 | -    | eth2           | CPU Master Port | None (Direct to Switch)   | SoC Internal -> MxL86252C Switch
 | 5    | lan0@eth0      | 1G User Port    | MediaTek MT7530           | MT7530 Port 0
-| -    | lan3@eth0      | 1G User Port    | MediaTek MT7530           | MT7530 Port 3
+| -    | lan3@eth0      | 1G User Port    | MediaTek MT7530           | MT7530 Port 3 (Probably the FPC Connector)
 | 1    | mxl_lan0@eth2  | 2.5G User Port  | MaxLinear MxL86252C       | MxL86252C Port 0
 | 2    | mxl_lan1@eth2  | 2.5G User Port  | MaxLinear MxL86252C       | MxL86252C Port 1
 | 3    | mxl_lan2@eth2  | 2.5G User Port  | MaxLinear MxL86252C       | MxL86252C Port 2
 | 4    | mxl_lan3@eth2  | 2.5G User Port  | MaxLinear MxL86252C       | MxL86252C Port 3
 | -    | mxl_lan4@eth2  | Disabled in DTB | MaxLinear MxL86252C       | MxL86252C Port 4 (Unused)
-| 6    | mxl_lan5@eth2  | 10G LAN Shared  | MxL86252C Port 6 -> ds-mux@0 (GPIO 54) | RJ45: Aeonsemi PHYSFP+: SFP Cage 1
+| 6    | mxl_lan5@eth2  | 10G LAN Shared  | MxL86252C Port 6 -> ds-mux@0 (GPIO 54) | 8P8C: Aeonsemi PHYSFP+: SFP Cage 1
+
+### Wi-fi
+2x mini PCIe slots with PCIe 3.0 2-lane interface for Wi-Fi NIC.
 
 # Partition
 * Hardware
@@ -224,7 +245,7 @@ and use its DTB, firmware, Image, modules.
     * `pacman --disable-sandbox -Sy archlinux-keyring`
     * `pacman --disable-sandbox -Syu`
     * `pacman --disable-sandbox -S linux-firmware-mediatek linux-firmware-other libgpiod`
-  * Recommended packages:
+  * Optional packages:
     * `pacman --disable-sandbox -S dtc ethtool i2c-tools libgpiod uboot-tools usbtools`
 4. If pre-configuring the system:
    * [Basic system configuration](#basic-system-configuration)
@@ -238,26 +259,28 @@ and use its DTB, firmware, Image, modules.
      * Copy OS from SD to local eMMC `rsync -avxHAXhn --exclude='/mnt' / /mnt`
 6. Build [BPI-R4Pro-8X-BE14-MT76-OpenWRT (24.10-DSA-251229)](#bpi-r4pro-8x-be14-mt76-openwrt-2410-dsa-251229)
    * Copy the Image: `build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/arch/arm64/boot/Image /mnt/boot/`
-   * Copy modules:
-     * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/packages/ipkg-aarch64_cortex-a53/*/lib/modules/6.6.93/* /mnt/lib/modules/6.6.93/`
+   * [Copy modules](#module-paths) and "builtin" metadata:
      * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/modules.builtin /mnt/lib/modules/6.6.93/`
+     * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/modules.builtin.modinfo /mnt/lib/modules/6.6.93/`
      * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/modules.order /mnt/lib/modules/6.6.93/`
    * Copy firmware:
      * `cp build_dir/target-aarch64_cortex-a53_musl/linux-firmware-20241110/mediatek /mnt/lib/firmware/`
    * Copy Aeonsemi AS21xxx module and firmware
      * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/phy-as21xxx/ipkg-aarch64_cortex-a53/as21xxx-firmware/lib/firmware/as21x1x_fw.bin /mnt/lib/firmware/`
         * May be necessary to create a symbolic link to it from `/mnt/lib/firmware/`
-     * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/phy-as21xxx/ipkg-aarch64_cortex-a53/kmod-phy-as21xxx/lib/modules/6.6.93/aeon_as21xxx.ko /mnt/lib/modules/6.6.93/`
+     * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/phy-as21xxx/aeon_as21xxx.ko /mnt/lib/modules/6.6.93/`
    * Build module dependency map `depmod -a 6.6.93`
    * Load modules:
      * Test: `modprobe <modulenmae without the KO extension>"`
-     * `echo "i2c_mux_pca954x" > /etc/modprobe.d/05-rtc.conf`
-     * `echo "rtc_pcf8563" >> /etc/modprobe.d/05-rtc.conf`
-     * `echo "aeon_as21xxx" > /mnt/etc/modules-load.d/10-ethernet.conf`
-     * `echo "xhci-mtk-hcd" > /mnt/etc/modules-load.d/15-usb.conf`
-     * `echo "usb-storage" >> /mnt/etc/modules-load.d/15-usb.conf`
-     * `echo "nvme" > /mnt/etc/modules-load.d/20-nvme.conf`
-     * `echo "nfs" > /mnt/etc/modules-load.d/30-nfs.conf`
+     * `echo "pwm-fan"         >  /mnt/etc/modules-load.d/02-fan.conf`
+     * `echo "i2c_mux_pca954x" >  /mnt/etc/modprobe.d/05-rtc.conf`
+     * `echo "rtc_pcf8563"     >> /mnt/etc/modprobe.d/05-rtc.conf`
+     * `echo "aeon_as21xxx"    >  /mnt/etc/modules-load.d/10-ethernet.conf`
+     * `echo "xhci-mtk-hcd"    >  /mnt/etc/modules-load.d/15-usb.conf`
+     * `echo "usb-storage"     >> /mnt/etc/modules-load.d/15-usb.conf`
+     * `echo "cdc-acm"         >> /mnt/etc/modules-load.d/15-usb.conf` for USB serial devices, e.g ttyACM0
+     * `echo "nvme"            >  /mnt/etc/modules-load.d/20-nvme.conf`
+     * `echo "nfs"             >  /mnt/etc/modules-load.d/30-nfs.conf`
    * `arch-chroot /mnt`
      * "Mask" EFI mounting:
        * `systemctl mask efi.mount`
@@ -268,18 +291,13 @@ and use its DTB, firmware, Image, modules.
        * Verify `lsinitcpio /boot/initramfs-linux.img | grep -i nvme`
        * The OpenWRT U-boot does not support initramfs. Create initrd from initramfs:
        * `mkimage -A arm64 -O linux -T ramdisk -C none -n "Arch Linux ARM initramfs" -d /boot/initramfs-linux.img /boot/uInitrd`
-     * Exit `arch-chroot`
+   * Exit `arch-chroot`
 7. `unmount /mnt`
 8. The system should boot, with working NVMe and Ethernet.
    * User account and password: alarm
    * Root password: root
 9. Full [system update](#system-update) to the latest Linux kernel but with risk
    that boot will fail or break NVMe or Ethernet.
-
-#### Package
-| package | description
-| ------- | -----------
-| ... | ...
 
 #### Basic system configuration
 A minimal configuration to expand depending on additional functional requirements:
@@ -306,14 +324,15 @@ Overview:
    * `./scripts/feeds update -a` can introduce errors
 2. Build toolchain
    * Need to [patch cmake](#patch-cmake)
-   * Need to fix GCC errors
+   * Need to [fix GCC errors](#fix-gcc-error)
 3. Compile firmware
-4. Compile Image
-5. Compile modules
+4. Compile Image and kernel modules
+5. ~~Compile OpenWRT IPT-packages of kernel modules~~
 6. Compile out-of-tree module and firmware
    * as21xxx
 
 All modules must be replaced if compiling modules that requires re-compiling the kernel image.
+* May need to clean before rebuild to avoid conflicts moving modules to built-in or vice versa
 
 On Arch Linux with GCC version 16.1.1 2026-04-30:
 * `pacman -S --needed base-devel git bzip2 gawk gettext grep libunistring unzip which python perl wget subversion rsync time`
@@ -323,21 +342,129 @@ When running code ensure as same user as owner of downloaded repository, for exa
 * `sudo -u nobody sh -c '...' # Requires "user" sudo permission for "su"`
 
 1. Configure kernel
-* `make menuconfig`
-* Enable `devtmpfs`, necessary for SystemD
-  * Global build settings / Kernel build options /
-    * Enables devtmpfs support `CONFIG_DEVTMPFS=y`
-    * Automatically mounts devtmpfs on /dev `CONFIG_DEVTMPFS_MOUNT=y`
-* Enable NVMe support
-  * Kernel modules / Block devices: kmod-nvme / M or *
-  * Kernel modules / Hardware Monitoring Support / M or *
-* Enable NFSv4 support:
-  * Kernel modules / Filesystems / Network File Systems:
-    * NFS filesystem client support (kmod-fs-nfs)
-    * NFS4 filesystem client support (kmod-fs-nfs-v4)
-  * Fine tuning NFSv4 support: `kernel_menuconfig`
-    * File systems / Network File Systems
-      ```
+* Enable necessary for full SystemD support (`kernel_menuconfig`)
+  ```
+  General setup
+    [*] Control Group support  --->
+      [*]   Memory controller
+      [*]   IO controller
+      [*]   CPU controller  --->
+      [*]   PIDs controller
+      [*]   Device controller
+    [*] Namespaces support  --->
+      [*]   UTS namespace
+      [*]   IPC namespace
+      [*]   User namespace
+      [*]   PID Namespaces
+      [*]   Network namespace (NEW)
+    [*] Configure standard kernel features (expert users)  --->
+      [*]   open by fhandle syscalls
+  Device Drivers  --->
+    Generic Driver Options  --->
+      [*] Maintain a devtmpfs filesystem to mount at /dev # DEVTMPFS
+      [*]   Automount devtmpfs at /dev, after the kernel mounted the rootfs # DEVTMPFS_MOUNT
+  File systems
+    <M> Kernel automounter support (supports v3, v4 and v5)
+    Pseudo filesystems  --->
+    [*] Tmpfs virtual memory file system support (former shm fs)
+    [*]   Tmpfs POSIX Access Control Lists
+  ```
+* Enable Docker support (`kernel_menuconfig`):
+  ```
+  General setup
+    [*] Namespaces support ---> # Same as SystemD
+  [*] Networking support  --->
+    Networking options  --->
+      [*] Network packet filtering framework (Netfilter)  --->
+        Core Netfilter Configuration  --->
+          <*> Netfilter connection tracking support
+          -*- Network Address Translation support
+          <*> Netfilter nf_tables support
+          [*]   Netfilter nf_tables netdev tables support
+          < >   Netfilter nf_tables number generator module
+          <*>   Netfilter nf_tables conntrack module
+          <*>   Netfilter nf_tables hardware flow offload module
+          <*>   Netfilter nf_tables log module
+          < >   Netfilter nf_tables limit module
+          <*>   Netfilter nf_tables masquerade support
+          < >   Netfilter nf_tables redirect support
+          <*>   Netfilter nf_tables nat module
+          < >   Netfilter nf_tables tunnel module
+          < >   Netfilter nf_tables quota module
+          <M>   Netfilter nf_tables reject support
+          <M>   Netfilter x_tables over nf_tables module
+          < >   Netfilter nf_tables hash module
+          < >   Netfilter nf_tables socket match support
+          < >   Netfilter nf_tables tproxy support
+          < >   Netfilter packet duplication support
+          < >   Netfilter nf_tables netdev packet duplication support
+          < >   Netfilter nf_tables netdev packet forwarding support
+          <M> Netfilter Xtables support (required for ip_tables)
+          <M>   MASQUERADE target support (NEW)
+          <M>   "addrtype" address type match support
+          < >   "conntrack" connection tracking match support
+        IP: Netfilter Configuration  --->
+          <M> IP tables support (required for filtering/masq/NAT)
+          <M>   iptables NAT support (NEW)
+      <*> 802.1d Ethernet Bridging
+  Device Drivers
+    [*] Network device support  --->
+      <M>     Virtual ethernet pair device
+  File systems
+    <*> Overlay filesystem support
+  ```
+* Enable KVM and hardware virtualization support:
+  ```
+  [*] Virtualization  --->
+    [*]   Kernel-based Virtual Machine (KVM) support  --->
+  Device Drivers  --->
+    [*] Block devices  --->
+      <M>   Virtio block driver
+    [*] Network device support  --->
+      <M>     MAC-VLAN support
+      <M>       MAC-VLAN based tap driver
+      <M>     Universal TUN/TAP device driver support
+    [*] VHOST drivers  --->
+      <M>   Host kernel accelerator for virtio net
+  ```
+* Enable NF tables support:
+  * If `nf_conntrack` then disable patch:
+    * `target/linux/mediatek/patches-6.6/613-netfilter-optional-tcp-window-check.patch`
+    * `feeds/mtk_openwrt_feed/autobuild/unified/filogic/24.10/files/target/linux/mediatek/patches-6.6/613-netfilter-optional-tcp-window-check.patch`
+    * `feeds/mtk_openwrt_feed/21.02/files/target/linux/mediatek/patches-5.4/999-2700-netfilter_optional_tcp_window_check.patch`
+    * Remove or rename, for example add suffix ".DISABLED"
+    * Necessary to avoid kernel warning messages
+  ```
+  [*] Networking support  --->
+    Networking options  --->
+      [*] Network packet filtering framework (Netfilter)  --->
+        Core Netfilter Configuration  --->
+          <*> Netfilter connection tracking support
+          <*> Netfilter nf_tables support                         # Built-in so available at boot
+          [*]   Netfilter nf_tables netdev tables support         # For early packet dropping
+          < >   Netfilter nf_tables number generator module (NEW)
+          <*>   Netfilter nf_tables conntrack module (NEW)        # Statful rules, e.g. "established connections"
+          <*>   Netfilter nf_tables hardware flow offload module  # Performance, uses MT PPE chip
+          <*>   Netfilter nf_tables log module (NEW)              # Enables debugging rules
+          < >   Netfilter nf_tables limit module (NEW)
+          <*>   Netfilter nf_tables masquerade support (NEW)
+          < >   Netfilter nf_tables redirect support (NEW)
+          <*>   Netfilter nf_tables nat module
+          < >   Netfilter nf_tables tunnel module
+          < >   Netfilter nf_tables quota module (NEW)
+          <M>   Netfilter nf_tables reject support (NEW)  # "Reject" otherwise only support for "drop"
+          < >   Netfilter nf_tables hash module (NEW)
+          < >   Netfilter nf_tables socket match support
+          < >   Netfilter nf_tables tproxy support
+          < >   Netfilter packet duplication support (NEW)
+          < >   Netfilter nf_tables netdev packet duplication support (NEW)
+          < >   Netfilter nf_tables netdev packet forwarding support (NEW)
+          <*> Netfilter flow table module
+  ```
+* Enable NFSv4 support (`kernel_menuconfig`):
+  ```
+  File systems
+    Network File Systems
       <M>   NFS client support
       < >     NFS client support for NFS version 2
       <M>     NFS client support for NFS version 3
@@ -359,19 +486,69 @@ When running code ensure as same user as owner of downloaded repository, for exa
       [*]   NFSv4.1 server support for pNFS SCSI layouts
       [*]   NFSv4.1 server support for pNFS Flex File layouts
       [*]   NFSv4.2 inter server
-      ```
+  ```
+* Enable DM-mod (`kernel_menuconfig`):
+  ```
+  Cryptographic API
+    Block ciphers
+      # Select for Luks, at least AES
+    Length-preserving ciphers and modes
+      <M> XTS (XOR Encrypt XOR with ciphertext stealing)
+    Hashes, digests, and MACs
+      # Select for Luks, at least SHA-2 and -3
+    Accelerated Cryptographic Algorithms for CPU (arm64)
+      # Select accelerations for the chosen ciphers, hash functions
+  Device Drivers
+    [*] Multiple devices driver support (RAID and LVM)  --->
+      <M>   Device mapper support
+      <M>     Crypt target support` for Luks
+  ```
+* Enable USB serial drivers and other USB peripherals:
+  ```
+  Device Drivers  --->
+    [*] USB support  --->
+    <M>   Support for Host-side USB
+    <M>   USB Modem (CDC ACM) support
+    <M>   USB Mass Storage support
+    <M>     USB Attached SCSI
+    <M>   USB Serial Converter support  --->
+      <M>   USB Winchiphead CH341 Single Port Serial Driver
+      <M>   USB CP210x family of UART Bridge Controllers
+      <M>   USB FTDI Single Port Serial Driver
+      <M>   USB Prolific 2303 Single Port Serial Driver
+    <*> MMC/SD/SDIO card support  --->
+  ```
 2. Update config: `make defconfig`
 3. Build toolchain
    * [Patch cmake](#patch-cmake)
    * If running gnu++20 (GCC version 16), either
      * patch GCC errors or
-     * fix them when they occur
+     * [fix them](#fix-gcc-error) when they occur
    * `make toolchain/compile V=sc`
 4. Build firmware: `make package/firmware/linux-firmware/compile V=sc`
-5. Build image: `make target/linux/compile -j1 V=sc`
-6. Build modules: `make package/kernel/linux/compile -j1 V=sc`
-   * `build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/packages/ipkg-aarch64_cortex-a53/`
+5. Build image and kernel modules: `make target/linux/compile -j1 V=sc`
+6. ~~Build OpenWRT IPT-package of kernel modules: `make package/kernel/linux/compile -j1 V=sc`~~
+   This could cause compile errors when customizing the kernel config
 7. Build out-of-tree firmware and modules: `make package/kernel/as21xxx/compile -j1 V=sc`
+
+#### Module paths
+The kernel modules can be found in different places, of which two are relevance:
+1. The raw original modules with debugging symbols and human-readable text strings describing kernel panics.
+  * `build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/drivers`
+  * `build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/gpio-button-hotplug`
+  Methods to find and copy all modules:
+  * `find build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/ -type f -name '*.ko' -exec cp -t /mnt/lib/modules/6.6.93/ {} +`
+  * `find build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/linux-6.6.93/ -type f -name '*.ko' -print0 | xargs -0 cp -t /mnt/lib/modules/6.6.93/`
+
+2. The modules stripped of symbols and metadata for OpenWRT packages:
+  * `build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/packages/ipkg-aarch64_cortex-a53/`
+  Copy all modules:
+  * `cp build_dir/target-aarch64_cortex-a53_musl/linux-mediatek_filogic/packages/ipkg-aarch64_cortex-a53/*/lib/modules/6.6.93/* /mnt/lib/modules/6.6.93/`
+
+For non-OpenWRT-distros the original modules should be preferred.
+
+Another location that should be noted; all modules prepared during build.
+* `staging_dir/target-aarch64_cortex-a53_musl/root-mediatek/lib/modules/6.6.93`
 
 #### Patch CMake
 Error:
@@ -455,19 +632,19 @@ Remedy:
 
 # Network
 
-| RJ45 | Interface Name | Description                | `Property=OF_FULLNAME=`
+| 8P8C | Interface Name | Description                | `Property=OF_FULLNAME=`
 | ---- | -------------- | -------------------------- | -----------------
 | -    | eth0           | Internal link to MT7530.   | `/soc/ethernet@15100000/mac@0`
 | -    | mxl_lan4@eth2  | None                       | Disabled in DTB
 | -    | eth2           | Internal link to MxL86252C | `/soc/ethernet@15100000/mac@2`
 | -    | lan3@eth0      | Internal 1G SWITCH         | `/soc/switch@15020000/ports/port@3`
-| 1    | mxl_lan0@eth2  | 2.5G LAN RJ45              | `/soc/ethernet@15100000/mdio-bus/switch@16/ports/port@0`
-| 2    | mxl_lan1@eth2  | 2.5G LAN RJ45              | `/soc/ethernet@15100000/mdio-bus/switch@16/ports/port@1`
-| 3    | mxl_lan2@eth2  | 2.5G LAN RJ45              | `/soc/ethernet@15100000/mdio-bus/switch@16/ports/port@2`
-| 4    | mxl_lan3@eth2  | 2.5G LAN RJ45              | `/soc/ethernet@15100000/mdio-bus/switch@16/ports/port@3`
-| 5    | lan0@eth0      | 1G User Port               | `/soc/switch@15020000/ports/port@0`
-| 6    | mxl_lan5@eth2  | 10G LAN RJ45               | `/soc/ethernet@15100000/mdio-bus/switch@16/ports/port@6`
-| 7    | eth1           | 10G WAN RJ45               | `soc/ethernet@15100000/mac@1`
+| 1    | mxl_lan0@eth2  | 2.5G LAN                   | `/soc/ethernet@15100000/mdio-bus/switch@16/ports/port@0`
+| 2    | mxl_lan1@eth2  | 2.5G LAN                   | `/soc/ethernet@15100000/mdio-bus/switch@16/ports/port@1`
+| 3    | mxl_lan2@eth2  | 2.5G LAN                   | `/soc/ethernet@15100000/mdio-bus/switch@16/ports/port@2`
+| 4    | mxl_lan3@eth2  | 2.5G LAN                   | `/soc/ethernet@15100000/mdio-bus/switch@16/ports/port@3`
+| 5    | lan0@eth0      | 1G User                    | `/soc/switch@15020000/ports/port@0`
+| 6    | mxl_lan5@eth2  | 10G LAN                    | `/soc/ethernet@15100000/mdio-bus/switch@16/ports/port@6`
+| 7    | eth1           | 10G WAN                    | `soc/ethernet@15100000/mac@1`
 
 Query property name:
 * `udevadm info -q property -p /sys/class/net/<interface>`
@@ -483,12 +660,38 @@ Name=lanN
 Description=...
 MACAddressPolicy=random
 ```
+# Fan
+Confirm fan is working:
+* `cat /sys/class/thermal/cooling_device0/cur_state` should return 1, 2 or 3
 
 # System update
 \[Todo\]
 
 # UART
+Terminal settings
+* Baud=115200
+* Data bits: 8bit
+* Parity: none
+* Stop: 1bit
+* Flow control: none
+
 An ordinary USB-C cable should suffice:
 * [\[BPI-R4 Pro\]USB TypC Debug Console connector](https://forum.banana-pi.org/t/bpi-r4-pro-usb-typc-debug-console-connector/26204/6)
 * `picocom -b 115200 /dev/ttyACM0`
 
+## Ensure consistent baud rate
+If disconnecting from UART and then reconnecting the console may no longer work.
+
+1. Identify active console:
+* `cat /sys/class/tty/console/active` -> `ttyS0`
+2. Create directory:
+* `mkdir -p /etc/systemd/system/serial-getty@ttyS0.service.d`
+3. Create file
+   ```
+   Service]
+   ExecStart=
+   ExecStart=-/sbin/agetty -L -o '-p -- \\u' 115200 %I $TERM
+   ```
+4. Start service
+   `systemctl daemon-reload`
+   `systemctl restart serial-getty@ttyS0.service`

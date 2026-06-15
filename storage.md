@@ -55,13 +55,14 @@ Make sure mounted devices are unmounted.
 ### Fdisk
 
 1. `fdisk /dev/sd?` - Enter the program Fdisk interactive session.
-2. `o` - To remove any existing partitions
-3. `p` - Conform that all partitions have been deleted by printing out information on current partitions
-4. `n` - Create a new partition
-5. `p` - Select it as a primary partition
-6. `1` - Select it as the first partition on the device
-7. `4096` - For the beginning of the first sector and accept the default for the last sector
-8. `w` - Write the changes to the device and exit
+2. `g` Create a new empty GPT partition table
+3. `o` To remove any existing partitions
+4. `p` Conform that all partitions have been deleted by printing out information on current partitions
+5. `n` Create a new partition
+6. `p` Select it as a primary partition
+7. `1` Select it as the first partition on the device
+8. `4096` For the beginning of the first sector and accept the default for the last sector
+9. `w` Write the changes to the device and exit
 
 ### Gdisk
 For a [Hybrid UEFI GPT + BIOS GPT/MBR boot](https://wiki.archlinux.org/index.php/Multiboot_USB_drive#Hybrid_UEFI_GPT_.2B_BIOS_GPT.2FMBR_boot), partitions 1-3 are required as minimum.
@@ -252,7 +253,7 @@ than the high water mark in a zone.
 1. Create a swap file:
    * `mkswap -U clear --size 4G --file /swap`
 2. `swapon /swap`
-3. `/swap none swap defaults 0 0 > /etc/fstab`
+3. `/swap none swap defaults 0 0 >> /etc/fstab`
 
 * The path to the swap file in `fstab` is required, and not UUID or Label.
 * Before deleting the swap file, disable it; `# swapoff /swap`.

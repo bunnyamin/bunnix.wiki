@@ -1,4 +1,5 @@
-# CUPS (Common Unix Printing System)
+# Package
+CUPS (Common Unix Printing System)
 | Distribution | Package
 | ------------ | -------
 | Arch Linux | [cups](https://www.archlinux.org/packages/extra/x86_64/cups/)
@@ -7,24 +8,74 @@
 * [CUPS documentation](https://www.cups.org/documentation.html)
 * [OpenPrinting](https://github.com/OpenPrinting/cups/)
 
-## SystemD
+SystemD
 * `systemctl start cups.service`
 
-## Web interface
+# Configuration
 * `/etc/cups/cupsd.conf`
 
-1. Address
-   * `Listen <HOST IP or NAME>:631`
-   * `DefaultEncryption IfRequested`
-      When prompted for username and password, provide the credentials of a user
-      on the server.
+## Network
+Identify printer IP or MAC.
+
+### Server
+Enable acces from local clients to server CUPS:
+1. Configure `/etc/cups/cupsd.conf`
+   ```
+   Listen <CLIENT IP>:631
+   DefaultEncryption Basic
+   DefaultEncryption Never # Prevent redirection to HTTPS
+   <Location />
+       Order allow,deny
+       Allow @LOCAL
+   </Location>
+  <Location /admin>
+    Encryption Never # Prevent redirection to HTTPS
+    AuthType Default
+    Require user @SYSTEM
+    Order allow,deny
+    Allow @LOCAL
+  </Location>
+  <Location /admin/conf>
+    AuthType Default
+    Require user @SYSTEM
+    Order allow,deny
+    Allow @LOCAL
+  </Location>
+```
 2. Enable remote admin `cupsctl --remote-admin`
-3. Enter location `http://<HOST IP or NAME>:631`.
 
-## Configure printer
+Available connections can be found with
+* `lpinfo -l -v`
+It may however not show the printer IP.
 
-### Add printer
-#### CLI
+### Client
+* Install CUPS
+* Configure using Web interface or CLI
+  * Login to local CUPS (localhost) and add printer at target IP
+* Setup up drivers and other necessary settings
+
+### Web interface
+1. Enter location `http://<CLIENT IP or NAME>:631`.
+  * When prompted for username and password, provide the credentials of a
+    user on the server, usually root for administration.
+  * Section: "Administration" and either
+    * Command: "Find new printers"
+    * Command: Add printer
+      * Provide a valid connection, for example
+        * `lpd://XXXY00000000Z00/BINARY_P1` Deprecated
+        * `ipp://<PRINTER IP>/ipp/print`
+        * `ipp://<PRINTER IP>/printers/<NAME OF PRINTER ON SERVER>`
+2. Add name, description and location information
+   * Share This Printer: Yes (only necessary on server not clients)
+3. Select driver
+   * PPD are obsolete, unless necessary use "IPP Everywhere".
+      1. Locate the latest driver PPD file.
+      2. Copy the PPD file `$ cp device.ppd /usr/share/cups/model/`.
+   * Make: Generic
+   * Model: IPP Everywhere
+4. Copy CUPS and, or LPD wrappers to `/usr/lib/cups/filter/`
+
+### CLI
 * `lpadmin -o printer-is-shared=true -p <NAME> -D "<DESCRIPTION>" -L "<LOCATION>" -E -v "ipp://<SERVER IP>/ipp/print" -m everywhere`
 * If PPD: `-P` printer PPD file, for example, `/usr/share/cups/model/generic_lp3000.ppd`.
   CUPS copies the PPD, modifies it and uses the modified version stored at `/etc/cups/ppd/sslc460fw.ppd`.
@@ -49,46 +100,6 @@
 | Queue, remove last job | `lprm` | (Did not work.)
 | Queue, remove job | `lprm <JOB NUMBER>`
 
-#### Web interface
-1. Section: Administration
-2. Command: Add printer
-   * When prompted for login, try the credentials for `root`.
-3. Connection:
-   * Available connections can be found with `lpinfo -v`
-   * Provide a valid connection, for example
-     * `ipp://192.168.0.10/ipp/print`
-     * `ipp://192.168.0.10/printers/<NAME OF PRINTER ON SERVER>`
-4. Select driver
-   * PPD are obsolete, when possible use IPP Everywhere.
-      1. Locate the latest driver PPD file.
-      2. Copy the PPD file `$ cp device.ppd /usr/share/cups/model/`.
-      3. Copy CUPS wrappers to `/usr/lib/cups/filter/`
-   * Make: Generic
-     Model: IPP Everywhere
-
-### Share printers
-#### Server
-* `cupsctl --share-printers` on same subnet
-* `cupsctl --share-printers --remote-any` on any subnet
-
-* `/etc/cups/cupsd.conf`
-```
-Listen <HOST IP or NAME>:631`
-<Location />
-    Order allow,deny
-    Allow all    # or
-    Allow @LOCAL # only local or specify what addresses are allow:
-    Allow localhost
-    Allow 192.168.0.*
-</Location>
-```
-#### Client
-* Install CUPS
-* Configure CUPS
-* Setup up drivers and other necessary settings.
-* Add printer to the IPP address `ipp://<LOCALHOST IP or NAME>/ipp/print`
-* `lpadmin -p <PRINTER NAME> -E -v ipp://<SERVER IP or NAME>:631/ipp/print -m everywhere`
-
 # Error, problem, troubleshooting
 * Enable `LogLevel debug` in `/etc/cups/cupsd.conf`
 * Then `tail -n 100 -f /var/log/cups/error_log`
@@ -96,16 +107,16 @@ Listen <HOST IP or NAME>:631`
 Confirm settings were created correctly:
 * `/etc/cups/printers.conf`
 
-| Error | Cause |Remedy
-| ----- | ----- | ------
-| `CUPS "No viable font found"` | | Install a viable font, for example, `ttf-dejavu`.
-| `File "/usr/lib/cups/filter/rastertospl" not available: No such file or directory` | | Install from `<DEVICE DRIVER DIRECTORY>/rastertospl /usr/lib/cups/filter/`.
-| `Unable to execute gs program: No such file or directory` | | Install `ghostscript`.
-| `Forbidden You cannot access this page.` | `cupsctl --remote-admin`
-| `Unable to launch Ghostscript: gs: No such file or directory` | | Install Ghostscript.
-| `HTTP_STATE_WAITING Closing for error 32 (Broken pipe)` | | On server: `lpadmin -p <PRINTER NAME> -v "ipp://<NAME>._ipp._tcp.local/" -E -m everywhere` On client: `lpadmin -p <PRINTER NAME> -v ipp://<SERVER IP or NAME>:631/ipp/print -E -m everywhere`
-| Server not available | | Edit `/etc/cups/cupsd.conf` update `listen` to correct hostname.
-| `lpadmin: Unable to create PPD: Printer does not support required IPP attributes or document formats` | The IP to printer is wrong. |
-
-
+| Event | Error | Cause |Remedy
+| ----- | ----- | ----- | ------
+|       | `CUPS "No viable font found"` | | Install a viable font, for example, `ttf-dejavu`.
+|       | `File "/usr/lib/cups/filter/rastertospl" not available: No such file or directory` | | Install from `<DEVICE DRIVER DIRECTORY>/rastertospl /usr/lib/cups/filter/`.
+|       | `Unable to execute gs program: No such file or directory` | | Install `ghostscript`.
+|       | `Forbidden You cannot access this page.` | `cupsctl --remote-admin`
+|       | `Unable to launch Ghostscript: gs: No such file or directory` | | Install Ghostscript.
+|       | `HTTP_STATE_WAITING Closing for error 32 (Broken pipe)` | | On server: `lpadmin -p <PRINTER NAME> -v "ipp://<NAME>._ipp._tcp.local/" -E -m everywhere` On client: `lpadmin -p <PRINTER NAME> -v ipp://<SERVER IP or NAME>:631/ipp/print -E -m everywhere`
+|       | Server not available | | Edit `/etc/cups/cupsd.conf` update `listen` to correct hostname.
+|       | `lpadmin: Unable to create PPD: Printer does not support required IPP attributes or document formats` | The IP to printer is wrong. |
+| WUI Modify printer |  `Printer drivers and raw queues are deprecated and will stop working in a future version of CUPS.` | | Use IPP Everywhere (TM), not Generic IPP
+| WUI Modify printer | CIPS unable to modify printer Cannot change printer-is-shared for remote queues. | Local client attempts to share network printer | Do not share network printers locally
 

@@ -5,7 +5,8 @@
 | Group. add user | `usermod -aG <GROUP NAME> <USER NAME>`
 | Group, add user | `gpasswd -a <USER NAME> <GROUP NAME>`
 | Group, change UID | `groupmod -g <UNSIGNED INT 32-BIT> <GROUP NAME>`
-| Group, create | `groupadd [-g GID] <GROUP NAME>`
+| Group, create | `groupadd [-g GID] <GROUP NAME>` | Do not use for system group
+| Group, create | `groupadd -r <GROUP NAME>` | Use for system groups
 | Group, delete | `groupdel <GROUP NAME>`
 | Group, remove user| `gpasswd --delete <USER NAME> <GROUP NAME>`
 | Group, rename | `groupmod -n <GROUP_NAME_NEW GROUP_NAME_CURRENT>`

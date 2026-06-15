@@ -1,6 +1,4 @@
-# Overview
-
-## Home assistant OS
+# Home assistant OS
 1. Download the Home assistant OS image
    * [Install Home Assistant Operating System](https://www.home-assistant.io/installation/linux)
 2. Create a [qemu](qemu) VM for the OS image
@@ -13,7 +11,42 @@
 7. [Add device](https://www.home-assistant.io/integrations/zwave_js/) in the "Home assistant OS":
    * "Settings" > "Devices & Services" > "Add integration" > "Add Z-wave device"
 
-## Home assistant core - Deprecated (2025-05-22)
+# Home Assistant Container (Docker)
+* [Install Home Assistant Container](https://www.home-assistant.io/installation/linux#install-home-assistant-container)
+* Arch Linux install package docker
+
+Download the docker image
+* `sudo docker pull ghcr.io/home-assistant/home-assistant:stable`
+
+## SystemD
+* [Home Assistant Community: Autostart using systemd](https://community.home-assistant.io/t/autostart-using-systemd/199497)
+* `/etc/systemd/system/homeassistant@homeassistant.service`
+
+```
+[Unit]
+Description=Home Assistant (docker)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Restart=always
+RestartSec=3
+ExecStart=/usr/bin/docker run --name=home-assistant-%i \
+  -v /home/%i/.homeassistant/:/config \
+  -v /etc/localtime:/etc/localtime:ro \
+  --net=host \
+  --device /dev/zw090:/dev/zw090 \
+  ghcr.io/home-assistant/home-assistant:stable
+
+
+ExecStop=/usr/bin/docker stop -t 2 home-assistant-%i
+ExecStopPost=/usr/bin/docker rm -f home-assistant-%i
+
+[Install]
+WantedBy=multi-user.target
+```
+
+# Home assistant core - Deprecated (2025-05-22)
 * [Deprecating Core and Supervised installation methods, and 32-bit systems](https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/)
 
 * [Install Home Assistant Core](https://www.home-assistant.io/installation/linux#install-home-assistant-core)
@@ -37,7 +70,7 @@ Follow the official instructions:
 4. `source bin/activate`
 5. `pip3 install homeassistant`
 
-### Moving an installation
+## Moving an installation
 Moving the installed Home assistant core from one path to another causes failure
 in execution from the new path. The problem is that the original path is written
 into several files. For example, search for `/install/path/homeassistant`
@@ -48,7 +81,7 @@ and replace all references to the old path with the new path. For example,
 
 * `find /new/path/homeassistant -type f -exec sed -i 's|/install/path/homeassistant|/new/path/homeassistant|g' {} \;`
 
-### SystemD
+## SystemD
 * Community guides [Autostart using systemd](https://community.home-assistant.io/t/autostart-using-systemd/199497)
 
 Create the service file `/etc/systemd/system/homeassistant@<USER>.service`
@@ -61,40 +94,65 @@ After=network-online.target
 Type=simple
 User=%i
 WorkingDirectory=/home/%i/.homeassistant
-ExecStart=/sub/homeassistant/bin/hass -c "/home/%i/.homeassistant"
+ExecStart=/home/homeassistant/bin/hass -c "/home/%i/.homeassistant"
 RestartForceExitStatus=100
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-### Z-wave
+# Z-wave
 * [Z-Wave JS UI](https://zwave-js.github.io/zwave-js-ui/)
 
 Fallow the official instructions. Observe the following:
 1. Restore security keys from backup. If no previous security keys exists then
    create new ones and back them up.
-2. Enable "WS Server" in `Menu > Settings > Home Assistant`
+2. Enable "WS Server": `Home Assistant: Settings: Devices & services`
+   * If first time: `+ Add integration`
+   * If device already added: Select "Z-Wave" and "Migrate or reconfigure"
+     * If same device new settings: "Reconfigure the current adapter"
+       * Update the Server Websocket: `ws://<SERVER IP>:3000`
+     * If new device: "Migrate to a new adapter"
 
-Unzip new version.
-Point to it from systemd/system/zwave-ui-js.service
-reload daemon
-restart zwave
+## Docker
+* Download the latest image `docker pull zwavejs/zwave-js-ui:latest`
+
+### SystemD
+```
+[Unit]
+Description=Z-Wave JS UI (docker)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Restart=always
+RestartSec=3
+ExecStart=/usr/bin/docker run --name=zwave-js-ui \
+  -p 8091:8091 \
+  -p 3000:3000 \
+  --device=/dev/zw090:/dev/zw090 \
+  -v /home/zwave/:/usr/src/app/store \
+  zwavejs/zwave-js-ui:latest
+
+ExecStop=/usr/bin/docker stop -t 2 zwave-js-ui
+ExecStopPost=/usr/bin/docker rm -f zwave-js-ui
+
+[Install]
+WantedBy=multi-user.target
+```
 
 # Hardware
 ## Zwave USB Controller
+* Most likely kernel module dependency: CP210x
+
 ### Add necessary permission
-If the user is not root:
-1. Create a group `groupadd zwave`, or reuse an existing group.
-2. Change the group for `/dev/ttyACM0` to `chgrp zwave /dev/ttyACM0`.
-3. Change the permission for `/dev/ttyACM0` to `chmod g+rw /dev/ttyACM0`.
-4. Add the intended user for the VM to group `usermod -aG zwave user`.
-5. If everything works, and the changes are intended to be permanent, create `/etc/udev/rules.d/97-ttyacm.rules`:
-   * Identify property: `$ udevadm info --attribute-walk --path=$(udevadm info --query=path --name=/dev/ttyACM0)`
-   * Write appropriate Udev rule: `KERNEL=="ttyACM[0-9]", SUBSYSTEM=="tty", SUBSYSTEMS=="usb", ATTRS{idProduct}=="<ID>", ATTRS{idVendor}=="<ID>", GROUP="zwave", MODE="660"`
-   * `udevadm test $(udevadm info --query=path --name=/dev/ttyACM0) 2>&1`
-   * The rule should be applied after reboot.
-   * Enable changes directly `udevadm trigger --type=devices --sysname-match=ttyACM[0-9]`
+Create a udev rule: `/etc/udev/rules.d/97-ttyacm.rules`:
+1. Identify property: `$ udevadm info --attribute-walk --path=$(udevadm info --query=path --name=/dev/ttyACM0)`
+2. `SUBSYSTEM=="tty", SUBSYSTEMS=="usb", ATTRS{idVendor}=="0658", ATTRS{idProduct}=="0200", GROUP="zwave", MODE="660", SYMLINK+="zw090"`
+   * `SYMLINK+="zw090"` creates a custom symlink ID, e.g. `/dev/by-id/zw090`
+3. `udevadm test $(udevadm info --query=path --name=/dev/ttyACM0) 2>&1`
+4. The rule should be applied after reboot.
+   * Enable changes directly `udevadm trigger --type=devices`
 
 ### Qemu
 Two parameters are required to pass through the "serial character device", also

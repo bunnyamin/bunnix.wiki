@@ -94,6 +94,7 @@ attempted to be established. As described in [Arch Linux Wiki article on SSH](ht
 | Key, generate RSA | `$ ssh-keygen -t rsa -b 4096 -C "<COMMENT>" -f "<FILE>"` | RSA when backward compatibility is required.
 | Server keys, delete all | `rm /etc/ssh/ssh_host_*_key*` |
 | Server keys, generate | `ssh-keygen -A` or `systemctl restart sshdgenkeys.service` |
+| Server keys, fingerprint | `ssh-keygen -lf /etc/ssh/ssh_host_<ALGO>_key.pub` |
 
 Ensure permission is read-only to all keys stored locally:
 * `$ chmod 400 <PRIVATE KEY>`

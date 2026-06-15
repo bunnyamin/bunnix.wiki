@@ -113,20 +113,20 @@ Assign `-d` to allow installation to a non-mountpoint directory.
 | [pipewire-jack](https://archlinux.org/packages/extra/x86_64/pipewire-jack/) | Low-latency audio/video router and processor - JACK replacement
 | [pipewire-pulse](https://archlinux.org/packages/extra/x86_64/pipewire-pulse/) | Low-latency audio/video router and processor - PulseAudio replacement
 | [wireplumber](https://archlinux.org/packages/extra/x86_64/wireplumber/) | Session / policy manager implementation for PipeWire
-| ~~[alsa-card-profiles](https://archlinux.org/packages/extra/x86_64/alsa-card-profiles/) | ALSA card profiles shared by PulseAudio.~~
-| ~~[alsa-lib](https://archlinux.org/packages/extra/x86_64/alsa-lib/) | An alternative implementation of Linux sound support.~~
-| ~~[alsa-topology-conf](https://archlinux.org/packages/extra/any/alsa-topology-conf/) | ALSA topology configuration files.~~
-| ~~[alsa-utils](https://archlinux.org/packages/extra/x86_64/alsa-utils/) | Advanced Linux Sound Architecture - Utilities.~~
-| ~~[alsa-ucm-conf](https://archlinux.org/packages/extra/any/alsa-ucm-conf/) | ALSA Use Case Manager configuration (and topologies).~~
-| ~~[asoundconf (AUR)](https://aur.archlinux.org/packages/asoundconf) | Utility to read and change the user's ALSA library configuration.~~
-| ~~[libpulse](https://archlinux.org/packages/extra/x86_64/libpulse/) | A featureful, general-purpose sound server (client library). Includes `pactl`.~~
-| ~~[pulseaudio](https://www.archlinux.org/packages/extra/x86_64/pulseaudio/) | A featureful, general-purpose sound server.~~
-| ~~[pulseaudio-alsa](https://archlinux.org/packages/extra/x86_64/pulseaudio-alsa/) | ALSA Configuration for PulseAudio.~~
-| ~~[pulseaudio-bluetooth](https://archlinux.org/packages/extra/x86_64/pulseaudio-bluetooth/) | Bluetooth support for PulseAudio.~~
-| ~~[pulseaudio-jack](https://archlinux.org/packages/extra/x86_64/pulseaudio-jack/) | Jack support for PulseAudio. For example, 3.5 mm jacks.~~
-| ~~[pulseaudio-rtp](https://archlinux.org/packages/extra/x86_64/pulseaudio-rtp/) | RTP and RAOP support for PulseAudio.~~
+| ~~[alsa-card-profiles](https://archlinux.org/packages/extra/x86_64/alsa-card-profiles/)~~ | ~~ALSA card profiles shared by PulseAudio.~~
+| ~~[alsa-lib](https://archlinux.org/packages/extra/x86_64/alsa-lib/)~~ | ~~An alternative implementation of Linux sound support.~~
+| ~~[alsa-topology-conf](https://archlinux.org/packages/extra/any/alsa-topology-conf/)~~ | ~~ALSA topology configuration files.~~
+| ~~[alsa-utils](https://archlinux.org/packages/extra/x86_64/alsa-utils/)~~ | ~~Advanced Linux Sound Architecture - Utilities.~~
+| ~~[alsa-ucm-conf](https://archlinux.org/packages/extra/any/alsa-ucm-conf/)~~ | ~~ALSA Use Case Manager configuration (and topologies).~~
+| ~~[asoundconf (AUR)](https://aur.archlinux.org/packages/asoundconf)~~ | ~~Utility to read and change the user's ALSA library configuration.~~
+| ~~[libpulse](https://archlinux.org/packages/extra/x86_64/libpulse/)~~ | ~~A featureful, general-purpose sound server (client library). Includes `pactl`.~~
+| ~~[pulseaudio](https://www.archlinux.org/packages/extra/x86_64/pulseaudio/)~~ | ~~A featureful, general-purpose sound server.~~
+| ~~[pulseaudio-alsa](https://archlinux.org/packages/extra/x86_64/pulseaudio-alsa/)~~ | ~~ALSA Configuration for PulseAudio.~~
+| ~~[pulseaudio-bluetooth](https://archlinux.org/packages/extra/x86_64/pulseaudio-bluetooth/)~~ | ~~Bluetooth support for PulseAudio.~~
+| ~~[pulseaudio-jack](https://archlinux.org/packages/extra/x86_64/pulseaudio-jack/)~~ | ~~Jack support for PulseAudio. For example, 3.5 mm jacks.~~
+| ~~[pulseaudio-rtp](https://archlinux.org/packages/extra/x86_64/pulseaudio-rtp/)~~ | ~~RTP and RAOP support for PulseAudio.~~
 | [pavucontrol](https://archlinux.org/packages/extra/x86_64/pavucontrol/) | PulseAudio Volume Control.
-| ~~[pulsemixer](https://archlinux.org/packages/community/any/pulsemixer/) | CLI and curses mixer for pulseaudio.~~
+| ~~[pulsemixer](https://archlinux.org/packages/community/any/pulsemixer/)~~ | ~~CLI and curses mixer for pulseaudio.~~
 
 ### Connection
 | package | description
@@ -426,7 +426,7 @@ Expanded from the [basic configuration](#basic).
 | ------- | -----------
 | [egl-gbm](https://archlinux.org/packages/extra/x86_64/egl-gbm/) | The GBM EGL external platform library
 | [hyprland](https://archlinux.org/packages/extra/x86_64/hyprland/) | a highly customizable dynamic tiling Wayland compositor
-| [tofi](https://github.com/philj56/tofi) | An extremely fast and simple dmenu / rofi replacement for wlroots-based Wayland compositors such as Sway....
+| [tofi](https://github.com/philj56/tofi) | An extremely fast and simple dmenu / rofi replacement for wlroots-based Wayland compositors such as Sway...
 | [waybar](https://wiki.archlinux.org/title/waybar) | Highly customizable Wayland bar for Sway and Wlroots based compositors
 | [wayvnc](https://wiki.archlinux.org/title/wayvnc) | VNC server for wlroots-based Wayland compositors
 
@@ -474,7 +474,9 @@ Observed from `4.14.15-1-ARCH` upgrade `4.15.9-1-ARCH` to `4.17.2-1-ARCH`. The `
                      RTC in local TZ: no
 [Re-adjust the system clock](systemd#timedatectl) `# timedatectl set-ntp true`.
 * If not `set-ntp` then error could occur, for example `ERROR: Clock skew detected. File ... has a time stamp 1.0557s in the future.`
-* `set-ntp`requires package `ntp`to work: `systemctl enable --now ntpd`
+* `set-ntp` requires a NTP-service
+  * Ensure enabled `systemctl status systemd-timesyncd`
+  * For more advanced NTP-requirements: Install package `ntp`: `systemctl enable --now ntpd`
 
 # Debug
 If problems occur at the boot up stage then add the arguments `debug` amd `ignore_loglevel` to the linux parameter in `grub.cfg`.

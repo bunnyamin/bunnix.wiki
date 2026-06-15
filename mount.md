@@ -1,5 +1,9 @@
 # imn
 
+losetup --find --show /path/to/img
+losetup --detach /dev/loop0
+
+
 * `fdisk -lu /path/to/img`
 * Note the value of "Start" defined as cylinders
 * Note the value of "Units" defined as bytes
