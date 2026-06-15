@@ -41,7 +41,8 @@ Enable acces from local clients to server CUPS:
     Order allow,deny
     Allow @LOCAL
   </Location>
-```
+  ```
+
 2. Enable remote admin `cupsctl --remote-admin`
 
 Available connections can be found with

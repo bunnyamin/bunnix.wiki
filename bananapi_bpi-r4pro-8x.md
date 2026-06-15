@@ -683,9 +683,9 @@ An ordinary USB-C cable should suffice:
 If disconnecting from UART and then reconnecting the console may no longer work.
 
 1. Identify active console:
-* `cat /sys/class/tty/console/active` -> `ttyS0`
+* `cat /sys/class/tty/console/active` -> `ttySX`
 2. Create directory:
-* `mkdir -p /etc/systemd/system/serial-getty@ttyS0.service.d`
+* `mkdir -p /etc/systemd/system/serial-getty@ttySX.service.d`
 3. Create file
    ```
    Service]
@@ -694,4 +694,4 @@ If disconnecting from UART and then reconnecting the console may no longer work.
    ```
 4. Start service
    `systemctl daemon-reload`
-   `systemctl restart serial-getty@ttyS0.service`
+   `systemctl restart serial-getty@ttySX.service`

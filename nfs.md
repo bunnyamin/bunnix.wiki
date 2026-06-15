@@ -102,7 +102,9 @@ Show all NFS shares: `nmap -p 2049 <SERVER IP>`
 |       | `nss_getpwnam: name '0' does not map into domain 'localdomain'` | | Disable [idmapping](#idmapping).
 |       | `name_lookup: nfs4_uid_to_name: for 4294967294 failed: Unknown error -2`<br/>`name_lookup: nfs4_gid_to_name: for 4294967294 failed: Unknown error -2` | | Disable [idmapping](#idmapping).
 |       | `Failed to mount Huge Page File System.`<br/>`Failed to mount POSIX Message Queue File System.`<br/>`Failed to mount Kernel Debug File System.`<br/>`Failed to mount Kernel Trace File System.`<br/>`Failed to mount Temporary Directory (/tmp).`<br/>`Failed to mount Kernel Configuration File System.`<br/>`Failed to start Remount Root and Kernel Files Systems.`<br/> | | Disable [idmapping](#idmapping).
-| `showmount -e 192.168.0.1` | `clnt_create: RPC: Unable to receive` | Determine precise cause, for example | `rpcinfo -p 192.168.0.1` -> `192.168.0.1: RPC: Remote system error - No route to host`
+| `showmount -e 192.168.0.1` | `clnt_create: RPC: Unable to receive` | Determine precise cause, for example: `rpcinfo -p 192.168.0.1` -> `192.168.0.1: RPC: Remote system error - No route to host`<br/>`rpcinfo -p 192.168.0.1` -> `192.168.0.1: RPC: Remote system error - Connection refused`| 
+| `mount -t nfs4 ...` | `mount.nfs4: failed to prepare mount: No such device` | Kernel is missing nfsv4 drivers | 
+
 
 Enable and disable RPC debugging.
 
