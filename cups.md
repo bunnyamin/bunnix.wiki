@@ -25,23 +25,23 @@ Enable acces from local clients to server CUPS:
    DefaultEncryption Basic
    DefaultEncryption Never # Prevent redirection to HTTPS
    <Location />
-       Order allow,deny
-       Allow @LOCAL
+     Order allow,deny
+     Allow @LOCAL
    </Location>
-  <Location /admin>
-    Encryption Never # Prevent redirection to HTTPS
-    AuthType Default
-    Require user @SYSTEM
-    Order allow,deny
-    Allow @LOCAL
-  </Location>
-  <Location /admin/conf>
-    AuthType Default
-    Require user @SYSTEM
-    Order allow,deny
-    Allow @LOCAL
-  </Location>
-  ```
+   <Location /admin>
+     Encryption Never # Prevent redirection to HTTPS
+     AuthType Default
+     Require user @SYSTEM
+     Order allow,deny
+     Allow @LOCAL
+   </Location>
+   <Location /admin/conf>
+     AuthType Default
+     Require user @SYSTEM
+     Order allow,deny
+     Allow @LOCAL
+   </Location>
+   ```
 
 2. Enable remote admin `cupsctl --remote-admin`
 
